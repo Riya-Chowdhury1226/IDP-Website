@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - IDP Education</title>
+    
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../assets/css/idp-style.css?v=2025.1.9">
+    <link rel="stylesheet" href="../assets/css/advanced-features.css?v=2025.1.9">
+    
+    <!-- 2025 Destination Page CSS (for consistent header styling) -->
+    <link rel="stylesheet" href="../assets/css/study-destination-2025.css?v=2025.1.9">
+    <style>
+        :root {
+            --primary-color: #8B5CF6;
+            --primary-hover: #7C3AED;
+            --text-primary: #111827;
+            --text-secondary: #6B7280;
+            --background-color: #F9FAFB;
+            --surface-card: #FFFFFF;
+            --border-color: #E5E7EB;
+        }
+
+        body {
+            background-color: var(--background-color);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .login-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .login-container {
+            display: grid;
+            grid-template-columns: minmax(auto, 448px) minmax(auto, 448px);
+            gap: 2rem;
+            width: 100%;
+            max-width: 1024px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .login-card, .benefits-card {
+            background: var(--surface-card);
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 2.5rem;
+            height: fit-content;
+            width: 100%;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .login-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.75rem;
+            line-height: 1.1;
+            white-space: nowrap;
+            text-align: center;
+            width: 100%;
+        }
+
+        .login-header h1::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 48px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+            opacity: 0.3;
+            transform: translateX(-50%);
+        }
+
+        .login-header p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.6;
+            margin: 0.5rem 0 0 0;
+            max-width: 320px;
+            display: none;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper,
+        .password-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input,
+        .password-wrapper input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-primary);
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            height: 48px;
+        }
+
+        .password-wrapper input {
+            padding-right: 48px;
+        }
+        
+        .input-wrapper input.error,
+        .password-wrapper input.error {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+
+        .input-wrapper input.error:focus,
+        .password-wrapper input.error:focus {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+        }
+
+        .input-wrapper input:focus,
+        .password-wrapper input:focus {
+            border-color: #6366F1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            outline: none;
+        }
+        
+        .input-wrapper input.error,
+        .password-wrapper input.error {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+
+        .input-wrapper input.error:focus,
+        .password-wrapper input.error:focus {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+        }
+
+        .password-wrapper input {
+            padding-right: 3rem;
+        }
+
+        .password-wrapper input::placeholder {
+            color: #94A3B8;
+            letter-spacing: normal;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            padding: 8px;
+            width: 32px;
+            height: 32px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            border-radius: 6px;
+            z-index: 2;
+        }
+        
+        .password-toggle:hover {
+            color: var(--primary-color);
+            background-color: rgba(139, 92, 246, 0.05);
+        }
+        
+        .password-toggle.active {
+            color: var(--primary-color);
+            background-color: rgba(139, 92, 246, 0.05);
+        }
+
+        .password-toggle i {
+            font-size: 16px;
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .password-toggle i {
+            font-size: 1.25rem;
+            transition: all 0.2s ease;
+        }
+
+        .password-toggle:active i {
+            transform: scale(0.9);
+        }
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            padding: 0.5rem;
+            color: #64748B;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+            width: 36px;
+            height: 36px;
+            z-index: 2;
+        }
+        
+        .password-toggle:hover {
+            background: rgba(99, 102, 241, 0.1);
+            color: #4F46E5;
+        }
+        
+        .password-toggle.active {
+            color: #4F46E5;
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .password-toggle:hover {
+            background: rgba(99, 102, 241, 0.1);
+            color: #6366F1;
+        }
+
+        .password-toggle i {
+            font-size: 1.25rem;
+        }
+
+        .forgot-password {
+            color: #6366F1;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9375rem;
+            transition: color 0.2s ease;
+        }
+
+        .forgot-password:hover {
+            color: #4F46E5;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            border: 1.5px solid #E2E8F0;
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .remember-me input[type="checkbox"]:checked {
+            background: #6366F1;
+            border-color: #6366F1;
+        }
+
+        .remember-me input[type="checkbox"]:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 12px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .remember-me label {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            cursor: pointer;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+
+        .remember-me input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1rem;
+            height: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.25rem;
+            margin-right: 0.5rem;
+            cursor: pointer;
+            position: relative;
+            background: white;
+        }
+
+        .remember-me input[type="checkbox"]:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .remember-me input[type="checkbox"]:checked::after {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 1px;
+            width: 4px;
+            height: 8px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .remember-me label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            color: var(--primary-color);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .forgot-password:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+
+        .btn-sign-in {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-sign-in:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-sign-in:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            color: #DC2626;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        .error {
+            border-color: #DC2626 !important;
+        }
+
+        .or-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1.5rem 0;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .or-divider::before,
+        .or-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: var(--border-color);
+        }
+
+        .or-divider::before {
+            margin-right: 1rem;
+        }
+
+        .or-divider::after {
+            margin-left: 1rem;
+        }
+
+        .social-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-login-text::before,
+        .social-login-text::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 45%;
+            height: 1px;
+            background: #E2E8F0;
+        }
+
+        .social-login-text::before {
+            left: 0;
+        }
+
+        .social-login-text::after {
+            right: 0;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-social {
+            padding: 0.625rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.375rem;
+            background: white;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.875rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.15s ease;
+        }
+
+        .btn-social:hover {
+            background-color: var(--background-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-social img {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        .btn-social i {
+            font-size: 1.25rem;
+            color: #1877F2;
+        }
+
+        .signup-prompt {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin: 0;
+        }
+
+        .create-account {
+            color: var(--primary-color);
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .create-account:hover {
+            text-decoration: underline;
+            color: var(--primary-hover);
+        }
+
+        .benefits-card {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: linear-gradient(to bottom right, rgba(139, 92, 246, 0.05), rgba(255, 255, 255, 1));
+        }
+
+        .benefits-card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0 0 2rem 0;
+        }
+
+        .benefits-list {
+            display: grid;
+            gap: 1.5rem;
+            flex: 1;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .benefit-icon {
+            flex-shrink: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: var(--primary-color);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .benefit-content h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0 0 0.25rem 0;
+        }
+
+        .benefit-content p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 1024px) {
+            .login-container {
+                grid-template-columns: 1fr;
+                max-width: 448px;
+            }
+
+            .benefits-card {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .login-section {
+                padding: 1rem;
+            }
+
+            .login-card {
+                padding: 1.5rem;
+            }
+
+            .social-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .login-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html" style="display: flex; align-items: center; text-decoration: none; cursor: pointer;">
+                    <div class="logo-icon">
+                        <img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image" style="width:90px;height:90px;">
+                    </div>
+                    <div class="brand-text">
+                        <span class="logo" style="font-size:2rem;font-weight:800;color:#005A9C;">EduBridge BD</span>
+                        <span class="tagline" style="font-size:1rem;color:#6C757D;">Bridge to Global Education</span>
+                    </div>
+                </a>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="study-abroad-steps.html" class="nav-link">Study abroad steps</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Study destinations <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="study-in-usa.html"><i class="fas fa-flag-usa"></i> Study in USA</a>
+                        <a href="study-in-uk.html"><i class="fas fa-flag"></i> Study in UK</a>
+                        <a href="study-in-canada.html"><i class="fas fa-leaf"></i> Study in Canada</a>
+                        <a href="study-in-australia.html"><i class="fas fa-globe-oceania"></i> Study in Australia</a>
+                        <a href="destinations.html"><i class="fas fa-globe"></i> All Destinations</a>
+                    </div>
+                </li>
+                <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Find a course</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">IELTS <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="what-is-ielts.html"><i class="fas fa-question-circle"></i> What is IELTS?</a>
+                        <a href="why-edubridge-ielts.html"><i class="fas fa-star"></i> Why EduBridge IELTS?</a>
+                        <a href="ielts-preparation.html"><i class="fas fa-graduation-cap"></i> IELTS Preparation</a>
+                    </div>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Student Essentials <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu mega-dropdown student-essentials">
+                        <div class="dropdown-section">
+                            <h4>🎯 Planning Tools</h4>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>💰 Funding & Scholarships</h4>
+                            <a href="scholarship-finder.html"><i class="fas fa-search-dollar"></i> Scholarship Finder</a>
+                            <a href="application-tracker.html"><i class="fas fa-tasks"></i> Application Tracker</a>
+                            <a href="scholarships.html"><i class="fas fa-graduation-cap"></i> All Scholarships</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>🏫 University Selection</h4>
+                            <a href="university-matcher.html"><i class="fas fa-university"></i> University Matcher</a>
+                            <a href="find-courses.html"><i class="fas fa-search"></i> Find Courses</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>🤖 Smart Assistance</h4>
+                            </div>
+                    </div>
+                </li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="btn-secondary" onclick="openWishlist()" title="Wishlist">
+                    <i class="fas fa-heart"></i> <span class="wishlist-count">0</span>
+                </button>
+                <a href="login.html" class="btn-secondary active">
+                    <i class="fas fa-user-circle"></i> Login
+                </a>
+                <button class="btn-primary" onclick="window.location.href='signup.html'">
+                    <i class="fas fa-rocket"></i> GET STARTED
+                </button>
+                
+                <!-- Mobile Menu Toggle -->
+                <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="mobile-menu-logo">
+                <div class="mobile-logo-icon">
+                    <img src="../assets/images/logo.png" alt="EduBridge Logo" class="mobile-logo-image">
+                </div>
+                <span>EduBridge BD</span>
+            </div>
+            <button class="mobile-menu-close" onclick="closeMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <ul class="mobile-menu-items">
+            <li class="mobile-menu-item">
+                <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="study-abroad-steps.html"><i class="fas fa-route"></i> Study Abroad Steps</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="destinations.html"><i class="fas fa-globe-americas"></i> Study Destinations</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="find-courses.html"><i class="fas fa-search"></i> Find a Course</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="what-is-ielts.html"><i class="fas fa-language"></i> IELTS</a>
+            </li>
+            <li class="mobile-menu-item">
+            </li>
+            <li class="mobile-menu-item">
+                <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Login Section -->
+    <section class="login-section">
+        <div class="container">
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="login-header">
+                        <h1 class="gradient-text">Welcome Back</h1>
+                    </div>
+                    
+                    <form class="login-form" id="loginForm">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <div class="input-wrapper">
+                                <input type="email" id="email" name="email" required placeholder="Enter your email">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" id="togglePasswordBtn" aria-label="Show password" title="Show password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-options">
+                            <div class="remember-me">
+                                <input type="checkbox" id="remember" name="remember">
+                                <label for="remember">Remember me</label>
+                            </div>
+                            <a href="password-reset.html" class="forgot-password">Forgot Password?</a>
+                        </div>
+                        
+                        <div id="emailVerificationPrompt" class="email-verification-prompt" style="display: none; margin-bottom: 1rem; padding: 1rem; border-radius: 0.5rem; background: #FEF3C7; border: 1px solid #F59E0B; color: #92400E;">
+                            <i class="fas fa-exclamation-circle"></i> Please check your email to verify your account.
+                            <button type="button" class="resend-verification-btn" style="background: none; border: none; color: #92400E; text-decoration: underline; cursor: pointer; margin-left: 0.5rem;">Resend verification email</button>
+                        </div>
+
+                        <button type="submit" class="btn-sign-in">
+                            Sign In
+                        </button>
+
+                        <div class="or-divider">
+                            <span>OR CONTINUE WITH</span>
+                        </div>
+                        
+                        <div class="social-buttons">
+                            <button type="button" class="btn-social">
+                                <img src="../assets/images/website_logos/google.png" alt="Google">
+                                Google
+                            </button>
+                            <button type="button" class="btn-social">
+                                <i class="fab fa-facebook-f"></i>
+                                Facebook
+                            </button>
+                        </div>
+
+                        <p class="signup-prompt">
+                            Don't have an account? <a href="signup.html" class="create-account">Create one here</a>
+                        </p>
+                    </form>
+                </div>
+                
+                <div class="benefits-card">
+                    <h2>Why Sign In?</h2>
+                    <div class="benefits-list">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-bookmark"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h3>Save Your Favorites</h3>
+                                <p>Bookmark courses and universities you're interested in</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h3>Track Applications</h3>
+                                <p>Monitor your application status and deadlines</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h3>Personal Counselor</h3>
+                                <p>Get assigned a dedicated education counselor</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h3>Custom Alerts</h3>
+                                <p>Receive notifications about deadlines and opportunities</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>EduBridge BD</h3>
+                    <p>Your trusted partner for study abroad success</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Study Destinations</h4>
+                        <ul>
+                            <li><a href="study-in-usa.html">United States</a></li>
+                            <li><a href="study-in-uk.html">United Kingdom</a></li>
+                            <li><a href="study-in-canada.html">Canada</a></li>
+                            <li><a href="study-in-australia.html">Australia</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="find-courses.html">Course Selection</a></li>
+                            <li><a href="application-tracker.html">Application Support</a></li>
+                            <li><a href="how-do-i-apply.html">Visa Assistance</a></li>
+                            <li><a href="ielts-preparation.html">Test Preparation</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="what-is-ielts.html">IELTS Guide</a></li>
+                            <li><a href="scholarship-finder.html">Scholarships</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 EduBridge BD. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Functions
+        function toggleMobileMenu() {
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const overlay = document.querySelector('.mobile-menu-overlay');
+            const body = document.body;
+            
+            mobileMenu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            body.classList.toggle('mobile-menu-open');
+        }
+
+        function closeMobileMenu() {
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const overlay = document.querySelector('.mobile-menu-overlay');
+            const body = document.body;
+            
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+            body.classList.remove('mobile-menu-open');
+        }
+
+        // Wishlist functionality
+        function openWishlist() {
+            showProfessionalNotification('Wishlist feature - Please log in to access your wishlist', 'info');
+        }
+
+        // Close mobile menu on window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                closeMobileMenu();
+            }
+        });
+
+        // Modern password toggle functionality with improved reliability
+        // Initialize password toggle functionality
+        function initializePasswordToggle() {
+            const passwordInput = document.getElementById('password');
+            const toggleButton = document.querySelector('.password-toggle');
+            
+            if (!passwordInput || !toggleButton) {
+                console.error('Password toggle elements not found');
+                return;
+            }
+
+            // Set initial state
+            updatePasswordToggleState(passwordInput, toggleButton);
+
+            // Add click event listener
+            toggleButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                togglePassword(passwordInput, toggleButton);
+            });
+        }
+
+        // Update password toggle state
+        function updatePasswordToggleState(input, button) {
+            const icon = button.querySelector('i');
+            const isVisible = input.type === 'text';
+            
+            icon.className = isVisible ? 'fas fa-eye-slash' : 'fas fa-eye';
+            button.classList.toggle('active', isVisible);
+            button.setAttribute('aria-label', isVisible ? 'Hide password' : 'Show password');
+            button.setAttribute('title', isVisible ? 'Hide password' : 'Show password');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordInput = document.getElementById('password');
+            const toggleButton = document.getElementById('togglePasswordBtn');
+            
+            if (toggleButton) {
+                toggleButton.addEventListener('click', function() {
+                    // Toggle the password visibility
+                    if (passwordInput.type === 'password') {
+                        passwordInput.type = 'text';
+                        this.querySelector('i').className = 'fas fa-eye-slash';
+                        this.classList.add('active');
+                        this.setAttribute('title', 'Hide password');
+                        this.setAttribute('aria-label', 'Hide password');
+                    } else {
+                        passwordInput.type = 'password';
+                        this.querySelector('i').className = 'fas fa-eye';
+                        this.classList.remove('active');
+                        this.setAttribute('title', 'Show password');
+                        this.setAttribute('aria-label', 'Show password');
+                    }
+                });
+            }
+        });
+
+        // Form validation function
+        function validateLoginForm(data) {
+            const errors = {};
+            
+            if (!data.email?.trim()) {
+                errors.email = 'Please enter your email address';
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+                errors.email = 'Please enter a valid email address';
+            }
+            
+            if (!data.password?.trim()) {
+                errors.password = 'Please enter your password';
+            } else if (data.password.length < 8) {
+                errors.password = 'Password must be at least 8 characters';
+            }
+            
+            return Object.keys(errors).length === 0 ? null : errors;
+        }
+
+        // Error handling functions
+        function showErrors(errors) {
+            Object.keys(errors).forEach(field => {
+                const input = document.getElementById(field);
+                const errorDiv = input.parentElement.querySelector('.error-message') || 
+                               createErrorElement(input.parentElement);
+                errorDiv.textContent = errors[field];
+                input.classList.add('error');
+            });
+        }
+
+        function createErrorElement(parent) {
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error-message';
+            parent.appendChild(errorDiv);
+            return errorDiv;
+        }
+
+        function clearErrors() {
+            document.querySelectorAll('.error-message').forEach(el => el.remove());
+            document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+        }
+
+        // Login form
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Clear previous errors
+            clearErrors();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = {
+                email: formData.get('email'),
+                password: formData.get('password'),
+                remember_me: formData.get('remember') === 'on'
+            };
+            
+            // Validate form data
+            const validationErrors = validateLoginForm(data);
+            if (validationErrors) {
+                showErrors(validationErrors);
+                return;
+            }
+            
+            // Show loading state
+            const submitButton = this.querySelector('.btn-sign-in');
+            const originalText = submitButton.innerHTML;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+            submitButton.disabled = true;
+
+            try {
+                const response = await fetch('../api/auth_api.php?action=login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                    credentials: 'include'
+                });
+
+                const responseData = await response.json();
+                
+                if (responseData.status === 'success') {
+                    // Store user data
+                    localStorage.setItem('user', JSON.stringify(responseData.data.user));
+                    
+                    // Create success message
+                    const successDiv = document.createElement('div');
+                    successDiv.className = 'success-message';
+                    successDiv.style.cssText = 'color: #10b981; background: #ecfdf5; padding: 12px; border-radius: 8px; margin-bottom: 1rem; text-align: center; border: 1px solid #10b981;';
+                    successDiv.innerHTML = '<i class="fas fa-check-circle"></i> Login successful! Redirecting to dashboard...';
+                    
+                    // Insert success message before the form
+                    this.insertBefore(successDiv, this.firstChild);
+                    
+                    // Redirect after a short delay
+                    setTimeout(() => {
+                        window.location.href = './dashboard.html';
+                    }, 1500);
+                } else {
+                    // Handle error response
+                    const errorMessage = typeof responseData.message === 'object' 
+                        ? Object.values(responseData.message).join(', ')
+                        : responseData.message || 'Login failed';
+                    showErrors({ general: errorMessage });
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showErrors({
+                    general: 'Connection error. Please check your internet and try again.'
+                });
+            } finally {
+                submitButton.innerHTML = originalText;
+                submitButton.disabled = false;
+            }
+        });
+
+        function showErrors(errors) {
+            // Clear any existing error states
+            clearErrors();
+            
+            const form = document.getElementById('loginForm');
+            
+            // Show general error if it exists
+            if (errors.general) {
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'error-message';
+                errorDiv.style.cssText = 'color: #ef4444; background: #fef2f2; padding: 12px; border-radius: 8px; margin-bottom: 1rem; text-align: center; border: 1px solid #fee2e2;';
+                errorDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${errors.general}`;
+                form.insertBefore(errorDiv, form.firstChild);
+            }
+
+            // Show field-specific errors
+            Object.entries(errors).forEach(([field, message]) => {
+                if (field !== 'general') {
+                    const input = document.getElementById(field);
+                    if (input) {
+                        // Add error class to input
+                        input.classList.add('error');
+                        
+                        // Create and show error message
+                        const errorSpan = document.createElement('span');
+                        errorSpan.className = 'field-error';
+                        errorSpan.style.cssText = 'color: #ef4444; font-size: 0.875rem; margin-top: 0.5rem; display: block;';
+                        errorSpan.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+                        
+                        const parent = input.closest('.form-group');
+                        if (parent) {
+                            parent.appendChild(errorSpan);
+                        }
+                    }
+                }
+            });
+        }
+
+        function clearErrors() {
+            // Remove general error messages
+            const errorElements = document.querySelectorAll('.error-message, .field-error');
+            errorElements.forEach(element => element.remove());
+            
+            // Remove error states from inputs
+            const errorInputs = document.querySelectorAll('.error');
+            errorInputs.forEach(input => input.classList.remove('error'));
+        }
+
+        function showLoading(loading) {
+            const btn = document.querySelector('.btn-login');
+            const btnIcon = btn.querySelector('i');
+            
+            if (loading) {
+                btn.disabled = true;
+                btn.style.opacity = '0.6';
+                btnIcon.className = 'fas fa-spinner fa-spin';
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In...';
+            } else {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+            }
+        }
+    </script>
+    <script src="../assets/js/auth-manager.js"></script>
+    <script src="../assets/js/edubridge-core.js"></script>
+    <!-- Note: idp-simple.js intentionally not loaded on auth pages - contains gamification features not needed for login -->
+</body>
+</html>
+
+
+
+

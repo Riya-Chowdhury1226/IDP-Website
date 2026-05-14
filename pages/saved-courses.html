@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Courses | EduBridge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/dashboard-v2.css">
+    <style>
+        .main-content {
+            padding: 40px;
+            overflow-y: auto;
+            max-height: 100vh;
+        }
+        .top-bar {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 20px 24px;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .saved-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 32px;
+        }
+        .saved-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .saved-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: #6366f1;
+        }
+        .uni-thumb {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            color: #4f46e5;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+        .card-country {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6366f1;
+            background: #eef2ff;
+            padding: 4px 10px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+        .card-uni {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .card-date {
+            font-size: 12px;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btns-row {
+            display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap;
+        }
+        .btn-action {
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            border: none;
+            text-decoration: none;
+        }
+        .btn-find {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+            flex: 1;
+            justify-content: center;
+        }
+        .btn-find:hover {
+            background: linear-gradient(135deg, #4f46e5, #4338ca);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+        .btn-remove {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fca5a5;
+        }
+        .btn-remove:hover {
+            background: #fca5a5;
+            color: #991b1b;
+            transform: translateY(-2px);
+        }
+        .browse-btn {
+            background: #4f46e5;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+        }
+        .browse-btn:hover {
+            background: #4338ca;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 10px -2px rgba(79, 70, 229, 0.3);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .empty-icon {
+            width: 100px; height: 100px;
+            background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+            color: #ec4899;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 24px;
+        }
+        .empty-state h3 {
+            font-size: 22px;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        .empty-state p {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 24px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Loading */
+        .loading-container {
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .loading-spinner {
+            width: 48px; height: 48px;
+            border: 4px solid #e2e8f0;
+            border-top-color: #6366f1;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2000;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        .toast.success { background: linear-gradient(135deg, #10b981, #059669); }
+        .toast.error { background: linear-gradient(135deg, #ef4444, #dc2626); }
+
+        /* Badge */
+        .count-badge {
+            background: linear-gradient(135deg, #ec4899, #db2777);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content { padding: 16px; }
+            .top-bar { padding: 16px; flex-direction: column; align-items: flex-start; }
+            .saved-grid { grid-template-columns: 1fr; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="../index.html" class="brand">
+            <div class="logo-box"><img src="../assets/images/logo.png" alt="EduBridge" style="width:36px;height:36px;max-width:36px;max-height:36px;"></div>
+            <div class="brand-text-group">
+                <span class="brand-name">EduBridge BD</span>
+                <span class="brand-tagline">Bridge to Global Education</span>
+            </div>
+        </a>
+        <div class="nav-section">
+            <div class="nav-title">Menu</div>
+            <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="find-courses.html" class="nav-item"><i class="fas fa-compass"></i> Find Courses</a>
+            <a href="university-matcher.html" class="nav-item"><i class="fas fa-university"></i> University Match</a>
+            <a href="application-tracker.html" class="nav-item"><i class="fas fa-file-alt"></i> Applications</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Tools</div>
+            <a href="saved-courses.html" class="nav-item active">
+                <i class="fas fa-heart"></i> Saved Courses
+                <span class="count-badge" id="sidebarCount" style="margin-left:auto; display:none;">0</span>
+            </a>
+            <a href="enrolled-courses.html" class="nav-item"><i class="fas fa-graduation-cap"></i> Enrolled Courses</a>
+            <a href="scholarships.html" class="nav-item"><i class="fas fa-search-dollar"></i> Scholarships</a>
+            <a href="ielts-mock-test.html" class="nav-item"><i class="fas fa-language"></i> IELTS Mock Test</a>
+        </div>
+        
+        <div style="margin-top: auto;">
+            <div class="sidebar-profile-glass">
+                <div class="avatar" style="background: var(--primary-gradient);"><i class="fas fa-user-graduate"></i></div>
+                <div style="flex:1;">
+                    <div style="font-size: 14px; font-weight: 700; color: #1e293b;" id="sidebarName">Student</div>
+                    <div style="font-size: 12px; color: var(--text-muted); font-weight: 500;">View Profile</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="top-bar">
+            <h2 style="font-family: 'Outfit', sans-serif; font-size: 24px; color: #1e293b; display: flex; align-items: center; gap: 12px;">
+                <i class="fas fa-heart" style="color: #ec4899;"></i> My Saved Courses
+                <span class="count-badge" id="topCount">0</span>
+            </h2>
+            <a href="find-courses.html" class="browse-btn">
+                <i class="fas fa-compass"></i> Browse Courses
+            </a>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading-container">
+            <div class="loading-spinner"></div>
+            <p style="color: #64748b;">Loading your saved courses...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-icon"><i class="fas fa-heart"></i></div>
+            <h3>No Saved Courses Yet</h3>
+            <p>Start exploring courses and tap the heart icon to save them here for later.</p>
+            <a href="find-courses.html" class="browse-btn">
+                <i class="fas fa-compass"></i> Explore Courses
+            </a>
+        </div>
+
+        <!-- Courses Grid -->
+        <div id="coursesGrid" class="saved-grid" style="display: none;"></div>
+    </main>
+</div>
+
+<script>
+    const API_BASE = '../api';
+
+    // Country flag emoji helper
+    function getCountryFlag(country) {
+        const flags = {
+            'usa': '🇺🇸', 'uk': '🇬🇧', 'canada': '🇨🇦', 'australia': '🇦🇺',
+            'germany': '🇩🇪', 'france': '🇫🇷', 'japan': '🇯🇵', 'singapore': '🇸🇬',
+            'malaysia': '🇲🇾', 'bangladesh': '🇧🇩', 'india': '🇮🇳', 'china': '🇨🇳',
+            'new zealand': '🇳🇿', 'ireland': '🇮🇪', 'netherlands': '🇳🇱', 'sweden': '🇸🇪',
+            'switzerland': '🇨🇭', 'south korea': '🇰🇷'
+        };
+        return flags[(country || '').toLowerCase()] || '🌍';
+    }
+
+    // Format date
+    function formatDate(dateStr) {
+        if (!dateStr) return '';
+        const d = new Date(dateStr);
+        return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    // Render a single course card
+    function renderCard(course) {
+        const flag = getCountryFlag(course.country);
+        const initial = (course.university || 'U')[0].toUpperCase();
+        
+        return `
+            <div class="saved-card" id="card-${course.id}">
+                <div class="uni-thumb">${initial}</div>
+                <div class="card-country">${flag} ${course.country || 'International'}</div>
+                <div class="card-title">${course.course_name}</div>
+                <div class="card-uni"><i class="fas fa-university"></i> ${course.university}</div>
+                <div class="card-date"><i class="fas fa-clock"></i> Saved ${formatDate(course.created_at)}</div>
+                <div class="btns-row">
+                    <a href="find-courses.html" class="btn-action btn-find">
+                        <i class="fas fa-search"></i> View Details
+                    </a>
+                    <button class="btn-action btn-remove" onclick="removeCourse(${course.id}, this)">
+                        <i class="fas fa-trash-alt"></i> Remove
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    // Load saved courses from API
+    async function loadSavedCourses() {
+        const loading = document.getElementById('loadingState');
+        const empty = document.getElementById('emptyState');
+        const grid = document.getElementById('coursesGrid');
+
+        try {
+            const res = await fetch(`${API_BASE}/get_wishlist.php`, { credentials: 'include' });
+            const data = await res.json();
+
+            loading.style.display = 'none';
+
+            if (data.status === 'error' && data.message === 'Unauthorized') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (data.status === 'success' && data.data && data.data.length > 0) {
+                grid.innerHTML = data.data.map(renderCard).join('');
+                grid.style.display = 'grid';
+                empty.style.display = 'none';
+                updateCount(data.data.length);
+            } else {
+                grid.style.display = 'none';
+                empty.style.display = 'block';
+                updateCount(0);
+            }
+        } catch (err) {
+            console.error('Failed to load wishlist:', err);
+            loading.style.display = 'none';
+            empty.style.display = 'block';
+            empty.querySelector('h3').textContent = 'Could not load saved courses';
+            empty.querySelector('p').textContent = 'Please check your connection and try again.';
+        }
+    }
+
+    // Remove a saved course
+    async function removeCourse(wishlistId, btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Removing...';
+
+        try {
+            const formData = new FormData();
+            formData.append('action', 'remove_saved');
+            formData.append('wishlist_id', wishlistId);
+
+            const res = await fetch(`${API_BASE}/course_actions.php`, {
+                method: 'POST',
+                body: formData,
+                credentials: 'include'
+            });
+            const data = await res.json();
+
+            if (data.status === 'success') {
+                const card = document.getElementById(`card-${wishlistId}`);
+                if (card) {
+                    card.style.transform = 'scale(0.9)';
+                    card.style.opacity = '0';
+                    setTimeout(() => {
+                        card.remove();
+                        // Check if grid is now empty
+                        const grid = document.getElementById('coursesGrid');
+                        if (grid.children.length === 0) {
+                            grid.style.display = 'none';
+                            document.getElementById('emptyState').style.display = 'block';
+                        }
+                    }, 300);
+                }
+                updateCount(data.count ?? null);
+                showToast('Course removed from saved list', 'success');
+            } else {
+                showToast(data.message || 'Failed to remove', 'error');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-trash-alt"></i> Remove';
+            }
+        } catch (err) {
+            console.error('Remove error:', err);
+            showToast('Network error. Please try again.', 'error');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-trash-alt"></i> Remove';
+        }
+    }
+
+    // Update count badges
+    function updateCount(count) {
+        if (count === null) return;
+        document.getElementById('topCount').textContent = count;
+        const sidebar = document.getElementById('sidebarCount');
+        if (count > 0) {
+            sidebar.textContent = count;
+            sidebar.style.display = 'inline-flex';
+        } else {
+            sidebar.style.display = 'none';
+        }
+    }
+
+    // Toast notification
+    function showToast(message, type = 'success') {
+        const existing = document.querySelector('.toast');
+        if (existing) existing.remove();
+
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+        document.body.appendChild(toast);
+
+        requestAnimationFrame(() => toast.classList.add('show'));
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+
+    // Set sidebar username
+    async function loadUser() {
+        try {
+            const res = await fetch(`${API_BASE}/auth_api.php?action=current_user`, { credentials: 'include' });
+            const data = await res.json();
+            if (data.status === 'success' && data.data.user) {
+                const user = data.data.user;
+                const name = `${user.first_name || ''} ${user.last_name || ''}`.trim() || 'Student';
+                document.getElementById('sidebarName').textContent = name;
+            }
+        } catch (e) { /* ignore */ }
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+        loadSavedCourses();
+        loadUser();
+    });
+</script>
+
+<script src="../assets/js/header-manager.js?v=1.1"></script>
+</body>
+</html>
+
+
+

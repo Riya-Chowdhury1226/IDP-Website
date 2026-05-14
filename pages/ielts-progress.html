@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Progress Dashboard | EduBridge BD</title>
+    <meta name="description" content="Track your IELTS mock test scores, view improvement trends, and get AI-based suggestions.">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/idp-style.css">
+    <link rel="stylesheet" href="../assets/css/new-features.css">
+    <style>
+        /* Page-specific styles */
+        .score-ring {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) 0deg, var(--primary) calc(var(--score-pct) * 3.6deg), #e2e8f0 calc(var(--score-pct) * 3.6deg));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            position: relative;
+        }
+        .score-ring::before {
+            content: '';
+            width: 130px;
+            height: 130px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+        }
+        .score-ring .score-value {
+            position: relative;
+            z-index: 2;
+            font-family: 'Outfit', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .score-ring .score-max {
+            font-size: 16px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .skill-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .skill-bar .skill-name {
+            width: 80px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .skill-bar .bar-wrap {
+            flex: 1;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .skill-bar .bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            transition: width 1.5s var(--smooth-easing);
+        }
+        .skill-bar .score-num {
+            width: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: right;
+        }
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 200px;
+            padding: 20px 0;
+        }
+        .chart-bar-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .chart-bar {
+            width: 100%;
+            max-width: 40px;
+            border-radius: 8px 8px 0 0;
+            transition: height 1s var(--smooth-easing);
+            cursor: pointer;
+            position: relative;
+        }
+        .chart-bar:hover {
+            opacity: 0.85;
+            transform: scaleY(1.02);
+            transform-origin: bottom;
+        }
+        .chart-bar-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .chart-bar-value {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .test-history-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: white;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(0,0,0,0.04);
+            margin-bottom: 12px;
+            transition: all 0.3s;
+        }
+        .test-history-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .suggestion-card {
+            display: flex;
+            gap: 16px;
+            padding: 20px;
+            background: rgba(99,102,241,0.04);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(99,102,241,0.1);
+            margin-bottom: 12px;
+        }
+        .suggestion-card i {
+            color: var(--primary);
+            font-size: 20px;
+            margin-top: 2px;
+        }
+        .suggestion-card h4 {
+            margin: 0 0 4px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .suggestion-card p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 24px;
+        }
+        @media (max-width: 900px) {
+            .content-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="feature-page">
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-brand">
+            <a href="../index.html" style="display: flex; align-items: center; text-decoration: none; cursor: pointer;">
+                <div class="logo-icon">
+                    <img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image" style="width:90px;height:90px;">
+                </div>
+                <div class="brand-text">
+                    <span class="logo" style="font-size:2rem;font-weight:800;color:#005A9C;">EduBridge BD</span>
+                    <span class="tagline" style="font-size:1rem;color:#6C757D;">Bridge to Global Education</span>
+                </div>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="study-abroad-steps.html" class="nav-link">Study abroad steps</a></li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link">Study destinations <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="study-in-usa.html"><i class="fas fa-flag-usa"></i> Study in USA</a>
+                    <a href="study-in-uk.html"><i class="fas fa-flag"></i> Study in UK</a>
+                    <a href="study-in-canada.html"><i class="fas fa-leaf"></i> Study in Canada</a>
+                    <a href="study-in-australia.html"><i class="fas fa-globe-oceania"></i> Study in Australia</a>
+                    <a href="destinations.html"><i class="fas fa-globe"></i> All Destinations</a>
+                </div>
+            </li>
+            <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Find a course</a></li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link">IELTS <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="what-is-ielts.html"><i class="fas fa-question-circle"></i> What is IELTS?</a>
+                    <a href="why-edubridge-ielts.html"><i class="fas fa-star"></i> Why EduBridge IELTS?</a>
+                    <a href="ielts-preparation.html"><i class="fas fa-graduation-cap"></i> IELTS Preparation</a>
+                </div>
+            </li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link active">Student Essentials <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu mega-dropdown student-essentials">
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-bullseye"></i> Planning Tools</h4>
+                        <a href="document-checklist.html"><i class="fas fa-clipboard-list"></i> Document Checklist</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-money-bill-wave"></i> Funding & Scholarships</h4>
+                        <a href="scholarship-finder.html"><i class="fas fa-search-dollar"></i> Scholarship Finder</a>
+                        <a href="application-tracker.html"><i class="fas fa-tasks"></i> Application Tracker</a>
+                        <a href="scholarships.html"><i class="fas fa-graduation-cap"></i> All Scholarships</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-university"></i> University Selection</h4>
+                        <a href="university-matcher.html"><i class="fas fa-university"></i> University Matcher</a>
+                        <a href="find-courses.html"><i class="fas fa-search"></i> Find Courses</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-robot"></i> Smart Assistance</h4>
+                        </div>
+                </div>
+            </li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <button class="btn-secondary" onclick="openWishlist()" title="Wishlist">
+                <i class="fas fa-heart"></i> <span class="wishlist-count">0</span>
+            </button>
+            <button class="btn-secondary" onclick="openLogin()" title="Login">
+                <i class="fas fa-user-circle"></i> Login
+            </button>
+            <button class="btn-primary" onclick="openSignup()" title="Get Started">
+                <i class="fas fa-rocket"></i> GET STARTED
+            </button>
+            
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="feature-container">
+
+    <div class="feature-header animate-in">
+        <div class="badge"><i class="fas fa-chart-line"></i> IELTS Progress</div>
+        <h1>Your IELTS <span>Progress Dashboard</span></h1>
+        <p>Track your mock test scores over time, analyze performance by skill, and get AI-powered improvement suggestions.</p>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row animate-in animate-delay-1">
+        <div class="stat-mini-card">
+            <div class="stat-icon" style="background:rgba(99,102,241,0.1);color:#6366f1;"><i class="fas fa-file-alt"></i></div>
+            <div class="stat-value" id="totalTests">5</div>
+            <div class="stat-label">Tests Taken</div>
+        </div>
+        <div class="stat-mini-card">
+            <div class="stat-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><i class="fas fa-arrow-trend-up"></i></div>
+            <div class="stat-value" id="bestScore">7.0</div>
+            <div class="stat-label">Best Score</div>
+        </div>
+        <div class="stat-mini-card">
+            <div class="stat-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-bullseye"></i></div>
+            <div class="stat-value" id="targetScore">7.5</div>
+            <div class="stat-label">Target Score</div>
+        </div>
+        <div class="stat-mini-card">
+            <div class="stat-icon" style="background:rgba(14,165,233,0.1);color:#0ea5e9;"><i class="fas fa-calendar"></i></div>
+            <div class="stat-value" id="daysLeft">45</div>
+            <div class="stat-label">Days to Test</div>
+        </div>
+    </div>
+
+    <div class="content-grid">
+        <!-- Left: Current Score -->
+        <div>
+            <div class="glass-card-static animate-in animate-delay-2" style="text-align:center;margin-bottom:24px;">
+                <h3 style="font-family:'Outfit';font-size:16px;font-weight:700;margin:0 0 20px;">Current Band Score</h3>
+                <div class="score-ring" style="--score-pct: 73;">
+                    <span class="score-value">6.5<span class="score-max">/9</span></span>
+                </div>
+                <div style="display:flex;justify-content:center;gap:8px;margin-top:8px;">
+                    <span class="tag tag-success"><i class="fas fa-arrow-up"></i> +0.5 from last</span>
+                </div>
+            </div>
+
+            <div class="glass-card-static animate-in animate-delay-3">
+                <h3 style="font-family:'Outfit';font-size:16px;font-weight:700;margin:0 0 20px;">Skill Breakdown</h3>
+                <div class="skill-bar">
+                    <span class="skill-name">Listening</span>
+                    <div class="bar-wrap"><div class="bar-fill" style="width:78%;background:#6366f1;"></div></div>
+                    <span class="score-num" style="color:#6366f1;">7.0</span>
+                </div>
+                <div class="skill-bar">
+                    <span class="skill-name">Reading</span>
+                    <div class="bar-wrap"><div class="bar-fill" style="width:72%;background:#10b981;"></div></div>
+                    <span class="score-num" style="color:#10b981;">6.5</span>
+                </div>
+                <div class="skill-bar">
+                    <span class="skill-name">Writing</span>
+                    <div class="bar-wrap"><div class="bar-fill" style="width:61%;background:#f59e0b;"></div></div>
+                    <span class="score-num" style="color:#f59e0b;">5.5</span>
+                </div>
+                <div class="skill-bar">
+                    <span class="skill-name">Speaking</span>
+                    <div class="bar-wrap"><div class="bar-fill" style="width:78%;background:#0ea5e9;"></div></div>
+                    <span class="score-num" style="color:#0ea5e9;">7.0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Charts & History -->
+        <div>
+            <!-- Score Trend Chart -->
+            <div class="glass-card-static animate-in animate-delay-2" style="margin-bottom:24px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                    <h3 style="font-family:'Outfit';font-size:16px;font-weight:700;margin:0;">Score Trend</h3>
+                    <div class="tabs-container" style="margin-bottom:0;">
+                        <button class="tab-btn active" onclick="switchChartView('overall')">Overall</button>
+                        <button class="tab-btn" onclick="switchChartView('skills')">By Skill</button>
+                    </div>
+                </div>
+                <div class="chart-bars" id="scoreChart">
+                    <!-- Dynamic chart bars -->
+                </div>
+                <div style="display:flex;justify-content:center;gap:16px;margin-top:8px;">
+                    <span style="font-size:11px;color:var(--text-muted);"><i class="fas fa-circle" style="color:#6366f1;margin-right:4px;"></i> Overall Score</span>
+                    <span style="font-size:11px;color:var(--text-muted);">Target: 7.5</span>
+                </div>
+            </div>
+
+            <!-- AI Suggestions -->
+            <div class="glass-card-static animate-in animate-delay-3" style="margin-bottom:24px;">
+                <h3 style="font-family:'Outfit';font-size:16px;font-weight:700;margin:0 0 16px;"><i class="fas fa-wand-magic-sparkles" style="color:var(--primary);margin-right:8px;"></i>AI Improvement Suggestions</h3>
+                <div class="suggestion-card">
+                    <i class="fas fa-pen-nib"></i>
+                    <div>
+                        <h4>Focus on Writing — Your Weakest Area</h4>
+                        <p>Your Writing score (5.5) is holding you back. Practice Task 2 essays daily using the PEEL paragraph structure. Aim for 250+ words with clear arguments.</p>
+                    </div>
+                </div>
+                <div class="suggestion-card">
+                    <i class="fas fa-headphones"></i>
+                    <div>
+                        <h4>Maintain Listening Momentum</h4>
+                        <p>Great progress in Listening (7.0)! Keep practicing with BBC podcasts and Cambridge practice tests to maintain and push to 7.5.</p>
+                    </div>
+                </div>
+                <div class="suggestion-card">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>Take a Mock Test Every Week</h4>
+                        <p>With 45 days left, aim for at least 6 more mock tests. This will help identify patterns and build test-day confidence.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test History -->
+            <div class="glass-card-static animate-in animate-delay-4">
+                <h3 style="font-family:'Outfit';font-size:16px;font-weight:700;margin:0 0 16px;">Test History</h3>
+                <div id="testHistory">
+                    <!-- Dynamic test history items -->
+                </div>
+                <div style="text-align:center;margin-top:16px;">
+                    <a href="ielts-mock-test.html" class="btn-primary-feat"><i class="fas fa-play"></i> Take New Mock Test</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chatbot -->
+<link rel="stylesheet" href="../assets/css/new-features.css">
+<script src="../assets/js/chatbot.js?v=4.0"></script>
+
+<script>
+    // Mock test data
+    const testData = [
+        { date: 'Feb 10', overall: 6.5, listening: 7.0, reading: 6.5, writing: 5.5, speaking: 7.0, difficulty: 'Medium' },
+        { date: 'Feb 3', overall: 6.0, listening: 6.5, reading: 6.0, writing: 5.5, speaking: 6.5, difficulty: 'Hard' },
+        { date: 'Jan 27', overall: 6.0, listening: 6.5, reading: 6.0, writing: 5.0, speaking: 6.5, difficulty: 'Medium' },
+        { date: 'Jan 20', overall: 5.5, listening: 6.0, reading: 5.5, writing: 5.0, speaking: 6.0, difficulty: 'Easy' },
+        { date: 'Jan 13', overall: 5.0, listening: 5.5, reading: 5.0, writing: 4.5, speaking: 5.5, difficulty: 'Easy' }
+    ];
+
+    // Render chart
+    function renderChart() {
+        const container = document.getElementById('scoreChart');
+        const maxScore = 9;
+        const colors = ['#6366f1', '#818cf8', '#a78bfa', '#c4b5fd', '#ddd6fe'];
+
+        container.innerHTML = testData.map((test, i) => {
+            const heightPct = (test.overall / maxScore) * 100;
+            return `
+                <div class="chart-bar-item">
+                    <div class="chart-bar-value">${test.overall}</div>
+                    <div class="chart-bar" style="height:${heightPct}%;background:${colors[i] || colors[0]};" title="${test.date}: ${test.overall}"></div>
+                    <div class="chart-bar-label">${test.date}</div>
+                </div>
+            `;
+        }).reverse().join('');
+
+        // Add target line
+        const targetPct = (7.5 / maxScore) * 100;
+        container.style.position = 'relative';
+        const targetLine = document.createElement('div');
+        targetLine.style.cssText = `position:absolute;bottom:${targetPct}%;left:0;right:0;height:2px;background:#ef4444;opacity:0.5;border-style:dashed;`;
+        container.appendChild(targetLine);
+    }
+
+    // Render test history
+    function renderHistory() {
+        const container = document.getElementById('testHistory');
+        container.innerHTML = testData.map((test, i) => {
+            const trend = i === 0 ? '' : (test.overall > testData[i-1]?.overall ? 
+                '<span class="tag tag-danger"><i class="fas fa-arrow-down"></i></span>' : 
+                '<span class="tag tag-success"><i class="fas fa-arrow-up"></i></span>');
+            // Reverse logic: compared to next older test
+            const change = i < testData.length - 1 ? (test.overall - testData[i+1].overall) : 0;
+            const changeTag = change > 0 ? `<span class="tag tag-success">+${change.toFixed(1)}</span>` : 
+                             change < 0 ? `<span class="tag tag-danger">${change.toFixed(1)}</span>` : '';
+            return `
+                <div class="test-history-item">
+                    <div style="width:40px;height:40px;border-radius:12px;background:rgba(99,102,241,0.1);display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:700;">${test.overall}</div>
+                    <div style="flex:1;">
+                        <div style="font-size:14px;font-weight:600;">${test.date}, 2026</div>
+                        <div style="font-size:12px;color:var(--text-muted);">L: ${test.listening} | R: ${test.reading} | W: ${test.writing} | S: ${test.speaking}</div>
+                    </div>
+                    <span class="tag tag-${test.difficulty === 'Hard' ? 'danger' : test.difficulty === 'Medium' ? 'warning' : 'success'}">${test.difficulty}</span>
+                    ${changeTag}
+                </div>
+            `;
+        }).join('');
+    }
+
+    function switchChartView(view) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        event.target.classList.add('active');
+        // In a full implementation, this would toggle between overall and per-skill charts
+        renderChart();
+    }
+
+    // Initialize
+    renderChart();
+    renderHistory();
+</script>
+</body>
+</html>
+
+
+

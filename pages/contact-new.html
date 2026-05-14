@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact IDP - Get Expert Guidance</title>
+    
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/idp-style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <img src="../assets/images/logo.png" alt="IDP Education" class="logo">
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="find-courses.html" class="nav-link">Find Courses</a></li>
+                    <li><a href="destinations.html" class="nav-link">Destinations</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="btn-secondary" onclick="openWishlist()">
+                        <i class="fas fa-heart"></i> Wishlist (0)
+                    </button>
+                    <button class="btn-primary" onclick="openLogin()">
+                        <i class="fas fa-user"></i> Login
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1>Contact Our Expert Counselors</h1>
+                <p>Get personalized guidance for your study abroad journey. Our experienced counselors are here to help you every step of the way.</p>
+                <div class="page-breadcrumb">
+                    <a href="../index.html">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Contact</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Options -->
+    <section class="contact-options">
+        <div class="container">
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Call Us</h3>
+                    <p>Speak with our counselors</p>
+                    <a href="tel:+8809611677000" class="contact-link">+880 961 167 7000</a>
+                </div>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email Us</h3>
+                    <p>Send us your queries</p>
+                    <a href="mailto:info@idp.com" class="contact-link">info@idp.com</a>
+                </div>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Live Chat</h3>
+                    <p>Chat with our experts</p>
+                    <button class="contact-link" onclick="openChat()">Start Chat</button>
+                </div>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <h3>Book Appointment</h3>
+                    <p>Schedule a consultation</p>
+                    <a href="#contact-form" class="contact-link">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="contact-form-section" id="contact-form">
+        <div class="container">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Send Us a Message</h2>
+                    <p>Fill out the form below and our counselors will get back to you within 24 hours</p>
+                </div>
+                
+                <form id="contactForm" class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required placeholder="Enter your first name">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required placeholder="Enter your last name">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+880 1XXX-XXXXXX">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="country">Preferred Study Destination</label>
+                            <select id="country" name="country">
+                                <option value="">Select a country</option>
+                                <option value="usa">United States</option>
+                                <option value="uk">United Kingdom</option>
+                                <option value="canada">Canada</option>
+                                <option value="australia">Australia</option>
+                                <option value="germany">Germany</option>
+                                <option value="newzealand">New Zealand</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="studyLevel">Study Level</label>
+                            <select id="studyLevel" name="studyLevel">
+                                <option value="">Select study level</option>
+                                <option value="foundation">Foundation</option>
+                                <option value="undergraduate">Undergraduate</option>
+                                <option value="postgraduate">Postgraduate</option>
+                                <option value="phd">PhD</option>
+                                <option value="language">Language Course</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject of Interest</label>
+                        <input type="text" id="subject" name="subject" placeholder="e.g., Computer Science, Business, Medicine">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Tell us about your study goals and how we can help you..."></textarea>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="newsletter" id="newsletter">
+                            <span class="checkmark"></span>
+                            I would like to receive updates about courses, events, and study abroad opportunities
+                        </label>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="terms" id="terms" required>
+                            <span class="checkmark"></span>
+                            I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a> *
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Office Locations -->
+    <section class="office-locations">
+        <div class="container">
+            <h2 class="section-title">Visit Our Offices</h2>
+            <p class="section-subtitle">Find an IDP office near you for in-person consultations</p>
+            
+            <div class="locations-grid">
+                <div class="location-card">
+                    <div class="location-header">
+                        <h3><span style="color: #10B981;">🏢</span> Dhaka Office</h3>
+                        <span class="location-status open">Open Now</span>
+                    </div>
+                    <div class="location-details">
+                        <p><i class="fas fa-map-marker-alt"></i> Level 12, City Center, Gulshan-1, Dhaka 1212, Bangladesh</p>
+                        <p><i class="fas fa-phone"></i> +880 2 9611677</p>
+                        <p><i class="fas fa-envelope"></i> dhaka@idp.com</p>
+                        <p><i class="fas fa-clock"></i> Sat-Thu: 9:00 AM - 6:00 PM</p>
+                        <p><i class="fas fa-clock"></i> Friday: Closed</p>
+                    </div>
+                    <button class="btn-location">Get Directions</button>
+                </div>
+                
+                <div class="location-card">
+                    <div class="location-header">
+                        <h3><span style="color: #8B5CF6;">🏢</span> Chattogram Office</h3>
+                        <span class="location-status open">Open Now</span>
+                    </div>
+                    <div class="location-details">
+                        <p><i class="fas fa-map-marker-alt"></i> 3rd Floor, Karim Mansion, GEC Circle, Chattogram 4000, Bangladesh</p>
+                        <p><i class="fas fa-phone"></i> +880 31 2854796</p>
+                        <p><i class="fas fa-envelope"></i> chattogram@idp.com</p>
+                        <p><i class="fas fa-clock"></i> Sat-Thu: 9:00 AM - 6:00 PM</p>
+                        <p><i class="fas fa-clock"></i> Friday: Closed</p>
+                    </div>
+                    <button class="btn-location">Get Directions</button>
+                </div>
+                
+                <div class="location-card">
+                    <div class="location-header">
+                        <h3><span style="color: #EF4444;">🏢</span> Sylhet Office</h3>
+                        <span class="location-status open">Open Now</span>
+                    </div>
+                    <div class="location-details">
+                        <p><i class="fas fa-map-marker-alt"></i> 2nd Floor, Zindabazar Point, Sylhet 3100, Bangladesh</p>
+                        <p><i class="fas fa-phone"></i> +880 821 711234</p>
+                        <p><i class="fas fa-envelope"></i> sylhet@idp.com</p>
+                        <p><i class="fas fa-clock"></i> Sat-Thu: 9:00 AM - 6:00 PM</p>
+                        <p><i class="fas fa-clock"></i> Friday: Closed</p>
+                    </div>
+                    <button class="btn-location">Get Directions</button>
+                </div>
+                
+                <div class="location-card">
+                    <div class="location-header">
+                        <h3><span style="color: #F59E0B;">🏛️</span> Head Office Bangladesh</h3>
+                        <span class="location-status open">Open Now</span>
+                    </div>
+                    <div class="location-details">
+                        <p><i class="fas fa-map-marker-alt"></i> House 96, Road 25A, Banani, Dhaka 1213, Bangladesh</p>
+                        <p><i class="fas fa-phone"></i> +880 2 9885522</p>
+                        <p><i class="fas fa-envelope"></i> bangladesh@idp.com</p>
+                        <p><i class="fas fa-clock"></i> Sat-Thu: 8:30 AM - 7:00 PM</p>
+                        <p><i class="fas fa-clock"></i> Friday: Closed</p>
+                    </div>
+                    <button class="btn-location">Get Directions</button>
+                </div>
+            </div>
+            
+            <div class="find-office">
+                <p>Need to visit another location? We also have partner offices in major cities worldwide.</p>
+                <button class="btn-secondary">Find Partner Offices</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>How can IDP help me with my study abroad journey?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>IDP provides end-to-end support for your study abroad journey including university selection, application assistance, visa guidance, test preparation, scholarship information, and pre-departure briefings.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>Is IDP's counseling service free?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, our initial counseling and university placement services are completely free. We are commissioned by universities, so you don't pay any fees for our core counseling services.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>Which countries can I study in through IDP?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>IDP can help you study in Australia, Canada, New Zealand, the UK, the US, and Ireland. We work with over 800 institutions across these countries.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>How long does the application process take?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The application process typically takes 4-8 weeks, depending on the university and course. We recommend starting your application at least 6 months before your intended start date.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>Do you provide IELTS preparation?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, IDP is a co-owner of IELTS and we provide comprehensive IELTS preparation courses, practice tests, and expert guidance to help you achieve your target score.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="find-courses.html">Find Courses</a></li>
+                        <li><a href="destinations.html">Study Destinations</a></li>
+                        <li><a href="about.html">About IDP</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Study Destinations</h3>
+                    <ul>
+                        <li><a href="#">Study in USA</a></li>
+                        <li><a href="#">Study in UK</a></li>
+                        <li><a href="#">Study in Canada</a></li>
+                        <li><a href="#">Study in Australia</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">IELTS Preparation</a></li>
+                        <li><a href="#">University Applications</a></li>
+                        <li><a href="#">Visa Assistance</a></li>
+                        <li><a href="#">Scholarship Guidance</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i> +880 2 9611677</p>
+                    <p><i class="fas fa-envelope"></i> info@idp.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh</p>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 IDP Education. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you within 24 hours.');
+        });
+    </script>
+    <script src="../assets/js/idp-simple.js"></script>
+</body>
+</html>
+
+
+
+

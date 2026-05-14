@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study in USA - EduBridge BD</title>
+    
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/idp-style.css">
+    <link rel="stylesheet" href="../assets/css/header.css">
+    
+    <style>
+        /* Your existing styles */
+        
+        /* New Requirements Section */
+        .requirements-section {
+            padding: 4rem 2rem;
+            background: var(--neutral-light);
+        }
+        
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .requirement-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--card-radius);
+            box-shadow: var(--card-shadow);
+        }
+
+        .requirement-card h3 {
+            color: var(--primary-start);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .requirement-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .requirement-card li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 1.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .requirement-card li:last-child {
+            border-bottom: none;
+        }
+
+        /* Program Types Section */
+        .programs-section {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .program-types {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .program-card {
+            background: var(--neutral-light);
+            border-radius: var(--card-radius);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .program-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 4rem 2rem;
+            background: var(--neutral-light);
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline-card {
+            background: white;
+            border-radius: var(--card-radius);
+            overflow: hidden;
+        }
+
+        .timeline-header {
+            background: linear-gradient(135deg, var(--primary-start), var(--accent-start));
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .timeline-content {
+            padding: 1.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .requirements-grid,
+            .program-grid,
+            .timeline-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .requirements-grid,
+            .program-grid,
+            .timeline-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Content -->
+    <main class="modern-layout">
+        <!-- Existing Hero Section -->
+        
+        <!-- Updated Stats Section -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="stat-number" data-count="40">0</div>
+                    <div class="stat-label">Partner Universities</div>
+                </div>
+                <!-- Other stat cards -->
+            </div>
+        </section>
+
+        <!-- Study Requirements Section -->
+        <section class="requirements-section">
+            <h2 class="section-title">Study Requirements for USA</h2>
+            <div class="requirements-grid">
+                <div class="requirement-card">
+                    <h3>Academic Requirements</h3>
+                    <ul>
+                        <li>High school diploma or equivalent</li>
+                        <li>Academic transcripts with good GPA</li>
+                        <li>SAT/ACT scores for undergraduate</li>
+                        <li>GRE/GMAT for graduate programs</li>
+                        <li>TOEFL/IELTS score</li>
+                    </ul>
+                </div>
+                <div class="requirement-card">
+                    <h3>Financial Requirements</h3>
+                    <ul>
+                        <li>Proof of funds for first year</li>
+                        <li>Bank statements</li>
+                        <li>Financial guarantee letters</li>
+                        <li>Scholarship documentation</li>
+                    </ul>
+                </div>
+                <div class="requirement-card">
+                    <h3>Visa Requirements</h3>
+                    <ul>
+                        <li>Valid passport</li>
+                        <li>F-1 student visa</li>
+                        <li>I-20 form from university</li>
+                        <li>SEVIS fee payment</li>
+                        <li>Visa interview preparation</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Program Types Section -->
+        <section class="programs-section">
+            <h2 class="section-title">Programs Available</h2>
+            <div class="program-types">
+                <div class="program-grid">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Undergraduate</h3>
+                        <ul>
+                            <li>Bachelor's Degrees</li>
+                            <li>Associate Degrees</li>
+                            <li>4-year programs</li>
+                        </ul>
+                    </div>
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Graduate</h3>
+                        <ul>
+                            <li>Master's Programs</li>
+                            <li>Doctoral Studies</li>
+                            <li>Professional Degrees</li>
+                        </ul>
+                    </div>
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h3>Specialized Programs</h3>
+                        <ul>
+                            <li>Certificate Programs</li>
+                            <li>Diploma Courses</li>
+                            <li>Professional Training</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Application Timeline Section -->
+        <section class="timeline-section">
+            <h2 class="section-title">Application Timeline</h2>
+            <div class="timeline-grid">
+                <div class="timeline-card">
+                    <div class="timeline-header">Fall Admission</div>
+                    <div class="timeline-content">
+                        <ul>
+                            <li>Early Decision: November</li>
+                            <li>Regular Decision: January</li>
+                            <li>Late Applications: March</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-card">
+                    <div class="timeline-header">Spring Admission</div>
+                    <div class="timeline-content">
+                        <ul>
+                            <li>Early Application: July</li>
+                            <li>Regular Decision: September</li>
+                            <li>Final Deadline: October</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-card">
+                    <div class="timeline-header">Summer Admission</div>
+                    <div class="timeline-content">
+                        <ul>
+                            <li>Application Start: January</li>
+                            <li>Regular Deadline: March</li>
+                            <li>Late Applications: April</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Existing Sections -->
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        // Simple Number Animation
+        function animateNumber(element) {
+            const target = parseInt(element.dataset.count);
+            const duration = 1500;
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+
+            const animate = () => {
+                current = Math.min(current + increment, target);
+                element.textContent = Math.round(current);
+                
+                if (current < target) {
+                    requestAnimationFrame(animate);
+                }
+            };
+
+            animate();
+        }
+
+        // Intersection Observer
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const numberElements = entry.target.querySelectorAll('.stat-number');
+                        numberElements.forEach(animateNumber);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.5 }
+        );
+
+        document.querySelectorAll('.stats-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
+
+
+

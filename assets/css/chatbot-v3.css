@@ -1,0 +1,591 @@
+/* ═══════════════════════════════════════════════════
+   EduBot v4.0 — Premium Redesigned Chat UI
+   Vivid Glassmorphism Edition
+   ═══════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --eb-primary: #6366f1;
+    --eb-secondary: #ec4899;
+    --eb-accent: #8b5cf6;
+    --eb-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+    --eb-glass-bg: rgba(255, 255, 255, 0.9);
+    --eb-glass-border: rgba(255, 255, 255, 0.4);
+    --eb-text-main: #1e1b4b;
+    --eb-text-dim: #64748b;
+    --eb-shadow: 0 20px 50px rgba(99, 102, 241, 0.15);
+    --eb-font: 'Outfit', sans-serif;
+}
+
+#edubot-widget {
+    position: fixed !important;
+    bottom: 30px !important;
+    right: 30px !important;
+    z-index: 2147483647 !important;
+    font-family: var(--eb-font) !important;
+}
+
+/* ─── Toggle Button (Floating Action) ─── */
+.edubot-toggle {
+    width: 65px !important;
+    height: 65px !important;
+    border-radius: 22px !important;
+    border: none !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--eb-gradient) !important;
+    color: white !important;
+    font-size: 28px !important;
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4) !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.edubot-toggle:hover {
+    transform: scale(1.1) translateY(-5px) rotate(5deg) !important;
+    box-shadow: 0 15px 35px rgba(99, 102, 241, 0.5) !important;
+}
+
+.edubot-pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 24px;
+    background: var(--eb-primary);
+    opacity: 0.3;
+    z-index: -1;
+    animation: edubotPulse 2s infinite;
+}
+
+@keyframes edubotPulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* ─── Chat Panel (Glassmorphism) ─── */
+.edubot-panel {
+    position: absolute !important;
+    bottom: 85px !important;
+    right: 0 !important;
+    width: 400px !important;
+    height: 600px !important;
+    background: var(--eb-glass-bg) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid var(--eb-glass-border) !important;
+    border-radius: 32px !important;
+    box-shadow: var(--eb-shadow) !important;
+    display: none;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    transform-origin: bottom right !important;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1) !important;
+}
+
+.edubot-panel.open {
+    display: flex !important;
+    animation: edubotSlideUp 0.5s cubic-bezier(0.19, 1, 0.22, 1) forwards !important;
+}
+
+@keyframes edubotSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ─── Premium Header ─── */
+.edubot-header {
+    background: var(--eb-gradient) !important;
+    padding: 24px !important;
+    color: white !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 15px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.edubot-header-avatar {
+    width: 45px !important;
+    height: 45px !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-radius: 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 20px !important;
+}
+
+.edubot-header-info h4 {
+    font-weight: 800 !important;
+    font-size: 18px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.edubot-header-badge {
+    background: rgba(255, 255, 255, 0.2) !important;
+    padding: 2px 8px !important;
+    border-radius: 8px !important;
+    font-size: 10px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+}
+
+.edubot-header-status {
+    font-size: 12px !important;
+    opacity: 0.9 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-top: 4px !important;
+}
+
+.edubot-status-dot {
+    width: 8px;
+    height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #4ade80;
+}
+
+.edubot-header-actions {
+    margin-left: auto !important;
+    display: flex !important;
+    gap: 8px !important;
+}
+
+.edubot-header-btn {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: none !important;
+    color: white !important;
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 10px !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.3s ease !important;
+    font-size: 14px !important;
+}
+
+.edubot-header-btn:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* ─── Messages Area ─── */
+.edubot-messages {
+    flex: 1 !important;
+    padding: 20px !important;
+    overflow-y: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    background: rgba(248, 250, 252, 0.5) !important;
+}
+
+.edubot-messages::-webkit-scrollbar {
+    width: 4px;
+}
+
+.edubot-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.edubot-messages::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.12);
+    border-radius: 4px;
+}
+
+.edubot-messages::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.25);
+}
+
+.edubot-msg {
+    display: flex !important;
+    gap: 12px !important;
+    max-width: 85% !important;
+    animation: edubotFadeIn 0.3s ease-out forwards !important;
+}
+
+@keyframes edubotFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.edubot-msg-user {
+    align-self: flex-end !important;
+    flex-direction: row-reverse !important;
+}
+
+.edubot-bubble {
+    padding: 12px 18px !important;
+    border-radius: 20px !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
+}
+
+.edubot-bubble-bot {
+    background: white !important;
+    color: var(--eb-text-main) !important;
+    border-top-left-radius: 4px !important;
+}
+
+.edubot-bubble-user {
+    background: var(--eb-primary) !important;
+    color: white !important;
+    border-top-right-radius: 4px !important;
+}
+
+/* ─── Inline Chips ─── */
+.edubot-inline-actions {
+    display: flex !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+    padding: 0 20px 20px !important;
+}
+
+.edubot-chip {
+    padding: 8px 16px !important;
+    background: white !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 100px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--eb-primary) !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+.edubot-chip:hover {
+    background: var(--eb-primary) !important;
+    color: white !important;
+    border-color: var(--eb-primary) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* ─── Modern Input Area ─── */
+.edubot-input-area {
+    padding: 20px !important;
+    background: white !important;
+    border-top: 1px solid #f1f5f9 !important;
+}
+
+.edubot-input-wrapper {
+    display: flex !important;
+    background: #f8fafc !important;
+    border-radius: 16px !important;
+    padding: 5px !important;
+    border: 1px solid #e2e8f0 !important;
+    transition: all 0.3s ease !important;
+}
+
+.edubot-input-wrapper:focus-within {
+    border-color: var(--eb-primary) !important;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1) !important;
+    background: white !important;
+}
+
+.edubot-input {
+    flex: 1 !important;
+    border: none !important;
+    background: transparent !important;
+    padding: 10px 15px !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    outline: none !important;
+}
+
+.edubot-send-btn {
+    width: 40px !important;
+    height: 40px !important;
+    background: var(--eb-primary) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 12px !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.3s ease !important;
+}
+
+.edubot-send-btn:hover {
+    background: var(--eb-accent) !important;
+    transform: scale(1.05) !important;
+}
+
+.edubot-footer {
+    text-align: center !important;
+    padding-bottom: 15px !important;
+    font-size: 11px !important;
+    color: var(--eb-text-dim) !important;
+    background: white !important;
+}
+
+/* ─── Mini Toast ─── */
+.edubot-mini-toast {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    min-width: 270px;
+    max-width: 330px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.edubot-toast-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--eb-glass-bg);
+    border-radius: 18px;
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.1),
+        0 0 0 1px var(--eb-glass-border);
+    font-size: 13.5px;
+    color: var(--eb-text-main);
+    font-weight: 500;
+    line-height: 1.45;
+    backdrop-filter: blur(12px);
+}
+
+.edubot-toast-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    color: var(--eb-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.1);
+}
+
+.edubot-toast-close {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 6px;
+    margin-left: auto;
+    flex-shrink: 0;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.edubot-toast-close:hover {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.edubot-toast-animate {
+    animation: edubotToastIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.edubot-toast-exit {
+    animation: edubotToastOut 0.3s ease-in forwards;
+}
+
+@keyframes edubotToastIn {
+    0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.9);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes edubotToastOut {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.9);
+    }
+}
+
+/* ─── Notification Badge ─── */
+.edubot-notif-badge {
+    position: absolute !important;
+    top: -5px !important;
+    right: -5px !important;
+    background: #ef4444 !important;
+    color: white !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 50% !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 2px solid white !important;
+    box-shadow: 0 4px 8px rgba(239, 68, 68, 0.4) !important;
+    z-index: 10 !important;
+    animation: edubotBadgePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards !important;
+}
+
+@keyframes edubotBadgePop {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+/* ─── Avatars ─── */
+.edubot-avatar {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+    flex-shrink: 0 !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05) !important;
+}
+
+.edubot-avatar-bot {
+    background: var(--eb-gradient) !important;
+    color: white !important;
+}
+
+.edubot-avatar-user {
+    background: #f1f5f9 !important;
+    color: var(--eb-text-dim) !important;
+}
+
+/* ─── Typing Indicator ─── */
+.edubot-typing {
+    display: flex !important;
+    gap: 4px !important;
+    padding: 4px 0 !important;
+}
+
+.edubot-typing span {
+    width: 6px !important;
+    height: 6px !important;
+    background: var(--eb-primary) !important;
+    border-radius: 50% !important;
+    opacity: 0.4 !important;
+    animation: edubotTyping 1.4s infinite !important;
+}
+
+.edubot-typing span:nth-child(2) {
+    animation-delay: 0.2s !important;
+}
+
+.edubot-typing span:nth-child(3) {
+    animation-delay: 0.4s !important;
+}
+
+@keyframes edubotTyping {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+/* ─── Section & Grouping ─── */
+.edubot-section {
+    margin-bottom: 12px !important;
+}
+
+.edubot-section:last-child {
+    margin-bottom: 0 !important;
+}
+
+.edubot-bullet {
+    color: var(--eb-primary) !important;
+    font-weight: 800 !important;
+    margin-right: 4px !important;
+}
+
+.edubot-timestamp {
+    font-size: 10px !important;
+    color: var(--eb-text-dim) !important;
+    margin: -8px 20px 8px 50px !important;
+    opacity: 0.7 !important;
+}
+
+.edubot-msg-user+.edubot-timestamp {
+    margin: -8px 50px 8px 20px !important;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 480px) {
+    #edubot-widget {
+        bottom: 20px !important;
+        right: 20px !important;
+    }
+
+    .edubot-panel {
+        width: calc(100vw - 40px) !important;
+        height: calc(100vh - 120px) !important;
+        bottom: 90px !important;
+        border-radius: 24px !important;
+    }
+
+    .edubot-toggle {
+        width: 60px !important;
+        height: 60px !important;
+        font-size: 26px !important;
+    }
+
+    .edubot-mini-toast {
+        min-width: calc(100vw - 60px);
+        right: 0;
+    }
+}
+
+@media (max-width: 360px) {
+    .edubot-panel {
+        width: calc(100vw - 20px);
+        right: -8px;
+    }
+}

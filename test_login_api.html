@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        input { padding: 8px; margin: 5px; width: 200px; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Login API Test</h1>
+    
+    <div class="test-section">
+        <h3>Test Login with existing user:</h3>
+        <div>
+            <input type="email" id="testEmail" value="admin@idp.com" placeholder="Email">
+            <input type="password" id="testPassword" value="admin123" placeholder="Password">
+            <button onclick="testLogin()">Test Login</button>
+        </div>
+    </div>
+    
+    <div id="results"></div>
+
+    <script>
+        async function testLogin() {
+            const email = document.getElementById('testEmail').value;
+            const password = document.getElementById('testPassword').value;
+            const resultsDiv = document.getElementById('results');
+            
+            resultsDiv.innerHTML = '<div>🔄 Testing login...</div>';
+            
+            try {
+                const response = await fetch('api/auth_api.php?action=login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    resultsDiv.innerHTML = `
+                        <div class="test-section success">
+                            <h4>✅ Login Successful!</h4>
+                            <p><strong>User:</strong> ${result.user.first_name} ${result.user.last_name}</p>
+                            <p><strong>Email:</strong> ${result.user.email}</p>
+                            <p><strong>Message:</strong> ${result.message}</p>
+                        </div>
+                    `;
+                } else {
+                    resultsDiv.innerHTML = `
+                        <div class="test-section error">
+                            <h4>❌ Login Failed</h4>
+                            <p><strong>Errors:</strong></p>
+                            <ul>${Object.values(result.errors || {}).map(error => `<li>${error}</li>`).join('')}</ul>
+                        </div>
+                    `;
+                }
+                
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="test-section error">
+                        <h4>❌ Network/API Error</h4>
+                        <p><strong>Error:</strong> ${error.message}</p>
+                        <p>Check if the API endpoint is accessible and working.</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

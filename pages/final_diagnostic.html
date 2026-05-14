@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Final Diagnostic</title>
+</head>
+<body>
+    <h1>Final Browser vs Server Diagnostic</h1>
+    <button onclick="runDiagnostic()">Run Complete Diagnostic</button>
+    <div id="output"></div>
+
+    <script>
+        async function runDiagnostic() {
+            const output = document.getElementById('output');
+            output.innerHTML = '<h2>Running diagnostic...</h2>';
+            
+            // Test 1: Simple fetch to see if we get any response
+            try {
+                output.innerHTML += '<h3>Test 1: Basic connectivity</h3>';
+                const response1 = await fetch('../api/auth_api_clean.php?action=test');
+                output.innerHTML += `Status: ${response1.status}<br>`;
+                output.innerHTML += `Headers: ${JSON.stringify(Object.fromEntries(response1.headers.entries()))}<br>`;
+                
+                const text1 = await response1.text();
+                output.innerHTML += `Response length: ${text1.length}<br>`;
+                output.innerHTML += `Raw response: "${text1}"<br>`;
+                
+                if (text1.length === 0) {
+                    output.innerHTML += '<strong style="color:red;">EMPTY RESPONSE - This is the problem!</strong><br>';
+                } else {
+                    output.innerHTML += '<strong style="color:green;">Response received successfully</strong><br>';
+                }
+            } catch (e) {
+                output.innerHTML += `<strong style="color:red;">Fetch failed: ${e.message}</strong><br>`;
+            }
+            
+            // Test 2: POST request
+            try {
+                output.innerHTML += '<h3>Test 2: POST request</h3>';
+                const response2 = await fetch('../api/auth_api_clean.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: '{"action":"test"}'
+                });
+                
+                output.innerHTML += `POST Status: ${response2.status}<br>`;
+                const text2 = await response2.text();
+                output.innerHTML += `POST Response: "${text2}"<br>`;
+                
+                if (text2.length === 0) {
+                    output.innerHTML += '<strong style="color:red;">POST returns empty - Server issue!</strong><br>';
+                } else {
+                    output.innerHTML += '<strong style="color:green;">POST works correctly</strong><br>';
+                }
+            } catch (e) {
+                output.innerHTML += `<strong style="color:red;">POST failed: ${e.message}</strong><br>`;
+            }
+            
+            // Test 3: Check if it's a caching issue
+            try {
+                output.innerHTML += '<h3>Test 3: Cache-busting test</h3>';
+                const response3 = await fetch('../api/auth_api_clean.php?action=test&t=' + Date.now(), {
+                    cache: 'no-cache'
+                });
+                const text3 = await response3.text();
+                output.innerHTML += `Cache-busted response: "${text3}"<br>`;
+            } catch (e) {
+                output.innerHTML += `Cache-busting failed: ${e.message}<br>`;
+            }
+            
+            // Test 4: Check network tab suggestion
+            output.innerHTML += '<h3>Test 4: Instructions</h3>';
+            output.innerHTML += '<p><strong>Please check your browser\'s Network tab (F12 → Network):</strong></p>';
+            output.innerHTML += '<ol>';
+            output.innerHTML += '<li>Open Developer Tools (F12)</li>';
+            output.innerHTML += '<li>Go to Network tab</li>';
+            output.innerHTML += '<li>Click "Run Complete Diagnostic" again</li>';
+            output.innerHTML += '<li>Look for the request to "auth_api_clean.php"</li>';
+            output.innerHTML += '<li>Click on it and check the Response tab</li>';
+            output.innerHTML += '<li>Tell me what you see in the Response</li>';
+            output.innerHTML += '</ol>';
+        }
+    </script>
+</body>
+</html>
+
+
+
+

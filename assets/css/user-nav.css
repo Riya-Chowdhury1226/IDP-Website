@@ -1,0 +1,301 @@
+/* =========================================
+   Modern User Navigation & Dashboard Styles
+   ========================================= */
+
+/* Quick Actions Container */
+.user-quick-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: 20px;
+}
+
+/* Quick Action Buttons */
+.quick-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 8px 12px;
+    min-width: 64px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #475569;
+    position: relative;
+    text-decoration: none;
+}
+
+.quick-action-btn:hover {
+    background: #f1f5f9;
+    color: #6366f1;
+}
+
+.quick-action-btn i {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+    transition: transform 0.2s ease;
+}
+
+.quick-action-btn:hover i {
+    transform: translateY(-2px);
+}
+
+.action-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Notification Badge */
+.notification-badge {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    background: #ef4444;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    height: 16px;
+    min-width: 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+.wishlist-count {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    background: #ef4444;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    height: 16px;
+    min-width: 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+/* User Profile Section */
+.user-profile-section {
+    position: relative;
+    padding-left: 20px;
+    border-left: 1px solid #e2e8f0;
+}
+
+/* User Avatar Header (Clickable) */
+.user-avatar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 12px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.user-avatar-header:hover {
+    border-color: #6366f1;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+}
+
+.user-avatar-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.user-info-header {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name-header {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.2;
+}
+
+.user-role-header {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.user-dropdown-arrow {
+    font-size: 12px;
+    color: #94a3b8;
+    transition: transform 0.2s ease;
+    margin-left: 4px;
+}
+
+/* Dropdown Menu */
+.user-header-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 280px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.15);
+    border: 1px solid #f1f5f9;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+    z-index: 1000;
+}
+
+.user-header-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.header-dropdown-content {
+    padding: 8px;
+}
+
+/* Dropdown User Section */
+.dropdown-user-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 12px;
+    margin-bottom: 8px;
+}
+
+.dropdown-user-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.dropdown-user-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.dropdown-user-name {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dropdown-user-email {
+    font-size: 12px;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 8px 0;
+}
+
+/* Dropdown Items */
+.header-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: #475569;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+    background: transparent;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+}
+
+.header-dropdown-item:hover {
+    background: #f8fafc;
+    color: #6366f1;
+}
+
+.header-dropdown-item i {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.header-dropdown-item:hover i {
+    transform: scale(1.1);
+}
+
+.item-badge {
+    margin-left: auto;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.header-dropdown-item:hover .item-badge {
+    background: #e0e7ff;
+    color: #6366f1;
+}
+
+/* Logout Item specific */
+.logout-item {
+    color: #ef4444;
+}
+
+.logout-item:hover {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .user-quick-actions {
+        display: none;
+    }
+
+    .user-info-header {
+        display: none;
+        /* Hide name on mobile to save space */
+    }
+
+    .user-avatar-header {
+        padding: 4px;
+        border-radius: 50%;
+    }
+
+    .user-dropdown-arrow {
+        display: none;
+    }
+}

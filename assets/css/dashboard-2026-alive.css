@@ -1,0 +1,263 @@
+/* ================= 2026 "ALIVE UI" ANIMATIONS ================= */
+
+/* Staggered Entry Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stagger-delay-1 {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+    animation-delay: 0.1s;
+}
+
+.stagger-delay-2 {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+    animation-delay: 0.2s;
+}
+
+.stagger-delay-3 {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+    animation-delay: 0.3s;
+}
+
+.stagger-delay-4 {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+    animation-delay: 0.4s;
+}
+
+.stagger-delay-5 {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+    animation-delay: 0.5s;
+}
+
+/* Breathing/Pulse Effect for Urgent Items */
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+    }
+}
+
+.pulsating-glow {
+    animation: pulse-glow 2s infinite;
+}
+
+/* AI Badge */
+.ai-badge {
+    background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+/* Micro-Trends inside Stat Cards */
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.micro-trend {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.micro-trend.positive {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.micro-trend.neutral {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.micro-trend.new-badge {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.stat-insight {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+/* Active Course Glow */
+.active-course-glow {
+    border-left: 4px solid #6366f1;
+    background: linear-gradient(to right, rgba(99, 102, 241, 0.05), white);
+}
+
+/* Animated Progress Bar Stripe */
+.animated-stripe {
+    background-image: linear-gradient(45deg, rgba(255, 255, 255, .15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, .15) 50%, rgba(255, 255, 255, .15) 75%, transparent 75%, transparent);
+    background-size: 1rem 1rem;
+    animation: progress-bar-stripes 1s linear infinite;
+}
+
+@keyframes progress-bar-stripes {
+    0% {
+        background-position: 1rem 0;
+    }
+
+    100% {
+        background-position: 0 0;
+    }
+}
+
+/* Live Indicator Blink */
+.blink-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+    animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* Mini Progress for Profile */
+.mini-progress-track {
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 2px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.mini-progress-bar {
+    height: 100%;
+    background: #10b981;
+    border-radius: 2px;
+    animation: slideRight 1.5s ease-out forwards;
+}
+
+@keyframes slideRight {
+    from {
+        width: 0;
+    }
+}
+
+/* Resume Button */
+.resume-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    border: none;
+    color: #6366f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.resume-btn:hover {
+    background: #6366f1;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Insight Card */
+.insight-card {
+    background: linear-gradient(135deg, #fff 0%, #f0fdf4 100%);
+    border: 1px solid #bbf7d0;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: start;
+}
+
+.insight-icon {
+    color: #15803d;
+    background: #dcfce7;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.insight-title {
+    font-weight: 700;
+    font-size: 13px;
+    color: #14532d;
+    margin-bottom: 4px;
+}
+
+.insight-desc {
+    font-size: 12px;
+    color: #166534;
+    line-height: 1.4;
+}
+
+/* Action Subtext */
+.action-sub {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.action-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 9px;
+    background: #312e81;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+}

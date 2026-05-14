@@ -1,0 +1,14 @@
+.text-gradient {
+    color: #ffffff !important; /* White color with !important to ensure it overrides */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); /* Subtle glow effect */
+    display: inline-block;
+}
+
+/* Keep the background effect but make text white */
+.page-header {
+    background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%);
+}
+
+.page-title {
+    text-align: center;
+}

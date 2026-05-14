@@ -1,0 +1,80 @@
+/* Header container centering */
+.page-header .container {
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+/* Main title styling */
+.page-header .page-title {
+    text-align: center;
+    margin: 0 auto;
+    font-size: 3.5rem;
+    color: #ffffff;
+}
+
+/* Course text specific styling with important flags */
+.page-header .text-gradient {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.3);
+    position: relative;
+    display: inline-block;
+    animation: courseGlow 2s ease-in-out infinite;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Glow animation */
+@keyframes courseGlow {
+    0% {
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        transform: scale(1);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                     0 0 30px rgba(255, 255, 255, 0.6);
+        transform: scale(1.05);
+    }
+    100% {
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        transform: scale(1);
+    }
+}
+
+/* Underline effect */
+.page-header .text-gradient::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 2px;
+    background-color: #ffffff;
+    animation: underlineAnimation 2s ease-in-out infinite;
+}
+
+@keyframes underlineAnimation {
+    0% {
+        opacity: 0.3;
+        transform: scaleX(0.7);
+    }
+    50% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+    100% {
+        opacity: 0.3;
+        transform: scaleX(0.7);
+    }
+}
+
+/* Subtitle centering */
+.page-header .page-subtitle {
+    text-align: center;
+    color: #ffffff;
+    margin-top: 20px;
+    font-size: 1.2rem;
+}

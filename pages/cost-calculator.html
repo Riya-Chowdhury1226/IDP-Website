@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Abroad Cost Calculator | EduBridge BD</title>
+    <meta name="description" content="Calculate your total study abroad costs with real-time currency conversion and detailed breakdown.">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/idp-style.css">
+    <link rel="stylesheet" href="../assets/css/new-features.css">
+    <style>
+        .calc-layout {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 24px;
+        }
+        .cost-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .cost-bar .cost-label {
+            width: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        .cost-bar .cost-track {
+            flex: 1;
+            height: 24px;
+            background: #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        .cost-bar .cost-fill {
+            height: 100%;
+            border-radius: 12px;
+            transition: width 0.8s var(--smooth-easing);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            color: white;
+        }
+        .cost-bar .cost-amount {
+            min-width: 80px;
+            text-align: right;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .total-card {
+            text-align: center;
+            padding: 32px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-lg);
+            color: white;
+            margin-top: 24px;
+        }
+        .total-card .total-label {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+        .total-card .total-amount {
+            font-family: 'Outfit', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+        }
+        .total-card .total-bdt {
+            font-size: 16px;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 32px;
+        }
+        .compare-country-card {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 20px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .compare-country-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(99,102,241,0.1);
+        }
+        .compare-country-card.selected {
+            border-color: var(--primary);
+            background: rgba(99,102,241,0.04);
+        }
+        .compare-country-card .flag { font-size: 32px; margin-bottom: 8px; }
+        .compare-country-card .name { font-size: 14px; font-weight: 600; }
+        .compare-country-card .est-cost { font-size: 20px; font-weight: 800; font-family: 'Outfit'; color: var(--primary); margin-top: 4px; }
+        .compare-country-card .per-year { font-size: 11px; color: var(--text-muted); }
+        .range-slider {
+            width: 100%;
+            appearance: none;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            outline: none;
+        }
+        .range-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(99,102,241,0.3);
+        }
+        @media (max-width: 1024px) {
+            .calc-layout { grid-template-columns: 1fr; }
+            .compare-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body class="feature-page">
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-brand">
+            <a href="../index.html" style="display: flex; align-items: center; text-decoration: none; cursor: pointer;">
+                <div class="logo-icon">
+                    <img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image" style="width:90px;height:90px;">
+                </div>
+                <div class="brand-text">
+                    <span class="logo" style="font-size:2rem;font-weight:800;color:#005A9C;">EduBridge BD</span>
+                    <span class="tagline" style="font-size:1rem;color:#6C757D;">Bridge to Global Education</span>
+                </div>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="study-abroad-steps.html" class="nav-link">Study abroad steps</a></li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link">Study destinations <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="study-in-usa.html"><i class="fas fa-flag-usa"></i> Study in USA</a>
+                    <a href="study-in-uk.html"><i class="fas fa-flag"></i> Study in UK</a>
+                    <a href="study-in-canada.html"><i class="fas fa-leaf"></i> Study in Canada</a>
+                    <a href="study-in-australia.html"><i class="fas fa-globe-oceania"></i> Study in Australia</a>
+                    <a href="destinations.html"><i class="fas fa-globe"></i> All Destinations</a>
+                </div>
+            </li>
+            <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Find a course</a></li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link">IELTS <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="what-is-ielts.html"><i class="fas fa-question-circle"></i> What is IELTS?</a>
+                    <a href="why-edubridge-ielts.html"><i class="fas fa-star"></i> Why EduBridge IELTS?</a>
+                    <a href="ielts-preparation.html"><i class="fas fa-graduation-cap"></i> IELTS Preparation</a>
+                </div>
+            </li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link active">Student Essentials <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu mega-dropdown student-essentials">
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-bullseye"></i> Planning Tools</h4>
+                        <a href="document-checklist.html"><i class="fas fa-clipboard-list"></i> Document Checklist</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-money-bill-wave"></i> Funding & Scholarships</h4>
+                        <a href="scholarship-finder.html"><i class="fas fa-search-dollar"></i> Scholarship Finder</a>
+                        <a href="application-tracker.html"><i class="fas fa-tasks"></i> Application Tracker</a>
+                        <a href="scholarships.html"><i class="fas fa-graduation-cap"></i> All Scholarships</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-university"></i> University Selection</h4>
+                        <a href="university-matcher.html"><i class="fas fa-university"></i> University Matcher</a>
+                        <a href="find-courses.html"><i class="fas fa-search"></i> Find Courses</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-robot"></i> Smart Assistance</h4>
+                        </div>
+                </div>
+            </li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <button class="btn-secondary" onclick="openWishlist()" title="Wishlist">
+                <i class="fas fa-heart"></i> <span class="wishlist-count">0</span>
+            </button>
+            <button class="btn-secondary" onclick="openLogin()" title="Login">
+                <i class="fas fa-user-circle"></i> Login
+            </button>
+            <button class="btn-primary" onclick="openSignup()" title="Get Started">
+                <i class="fas fa-rocket"></i> GET STARTED
+            </button>
+            
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="feature-container">
+
+    <div class="feature-header animate-in">
+        <div class="badge"><i class="fas fa-calculator"></i> Cost Calculator</div>
+        <h1>Study Abroad <span>Cost Calculator</span></h1>
+        <p>Plan your finances with detailed cost breakdowns, currency conversion, and country comparison.</p>
+    </div>
+
+    <div class="calc-layout">
+        <!-- Input Panel -->
+        <div class="glass-card-static animate-in animate-delay-1">
+            <h3 style="font-family:'Outfit';font-size:18px;font-weight:700;margin:0 0 24px;"><i class="fas fa-sliders-h" style="color:var(--primary);margin-right:8px;"></i>Configure Your Estimate</h3>
+
+            <div class="form-group">
+                <label>Destination Country</label>
+                <select class="form-control" id="calcCountry" onchange="calculate()">
+                    <option value="usa">🇺🇸 United States</option>
+                    <option value="uk">🇬🇧 United Kingdom</option>
+                    <option value="canada">🇨🇦 Canada</option>
+                    <option value="australia">🇦🇺 Australia</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Program Level</label>
+                <select class="form-control" id="calcLevel" onchange="calculate()">
+                    <option value="bachelor">Bachelor's (4 years)</option>
+                    <option value="master" selected>Master's (2 years)</option>
+                    <option value="phd">PhD (4 years)</option>
+                    <option value="mba">MBA (2 years)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>University Type</label>
+                <select class="form-control" id="calcUniType" onchange="calculate()">
+                    <option value="public">Public University</option>
+                    <option value="private">Private University</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Living Style: <strong id="livingLabel">Moderate</strong></label>
+                <input type="range" class="range-slider" id="calcLiving" min="1" max="3" value="2" onchange="calculate()" oninput="updateLivingLabel()">
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-top:4px;">
+                    <span>Budget</span>
+                    <span>Moderate</span>
+                    <span>Comfortable</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Display Currency</label>
+                <select class="form-control" id="calcCurrency" onchange="calculate()">
+                    <option value="usd">USD ($)</option>
+                    <option value="bdt" selected>BDT (৳)</option>
+                    <option value="gbp">GBP (£)</option>
+                    <option value="cad">CAD (C$)</option>
+                    <option value="aud">AUD (A$)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Scholarship (if any)</label>
+                <select class="form-control" id="calcScholarship" onchange="calculate()">
+                    <option value="0">No Scholarship</option>
+                    <option value="25">25% Tuition Waiver</option>
+                    <option value="50">50% Tuition Waiver</option>
+                    <option value="75">75% Tuition Waiver</option>
+                    <option value="100">Full Scholarship</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Results Panel -->
+        <div>
+            <div class="glass-card-static animate-in animate-delay-2" style="margin-bottom:24px;">
+                <h3 style="font-family:'Outfit';font-size:18px;font-weight:700;margin:0 0 24px;">Cost Breakdown <span class="tag tag-primary" id="countryTag">🇺🇸 USA</span></h3>
+
+                <div id="costBreakdown">
+                    <!-- Dynamic cost bars -->
+                </div>
+
+                <div class="total-card" id="totalCard">
+                    <div class="total-label">Estimated Total Program Cost</div>
+                    <div class="total-amount" id="totalAmount">$0</div>
+                    <div class="total-bdt" id="totalBDT"></div>
+                </div>
+            </div>
+
+            <!-- Monthly Breakdown -->
+            <div class="glass-card-static animate-in animate-delay-3">
+                <h3 style="font-family:'Outfit';font-size:16px;font-weight:700;margin:0 0 16px;">Monthly Living Cost Estimate</h3>
+                <div id="monthlyBreakdown"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Country Comparison -->
+    <h3 style="font-family:'Outfit';font-size:20px;font-weight:700;margin:40px 0 16px;text-align:center;" class="animate-in animate-delay-4">Quick Country Comparison</h3>
+    <div class="compare-grid animate-in animate-delay-4" id="compareGrid">
+        <!-- Dynamic comparison cards -->
+    </div>
+</div>
+
+<script src="../assets/js/chatbot.js?v=4.0"></script>
+
+<script>
+    const costData = {
+        usa: {
+            flag: '🇺🇸', name: 'USA', currency: '$',
+            tuition: { public: { bachelor: 25000, master: 30000, phd: 28000, mba: 45000 }, private: { bachelor: 45000, master: 50000, phd: 40000, mba: 70000 } },
+            rent: [600, 1000, 1500], food: [300, 500, 800], transport: [50, 100, 200],
+            insurance: 1500, books: 1000, personal: [200, 400, 600],
+            duration: { bachelor: 4, master: 2, phd: 4, mba: 2 }
+        },
+        uk: {
+            flag: '🇬🇧', name: 'UK', currency: '£',
+            tuition: { public: { bachelor: 15000, master: 20000, phd: 18000, mba: 35000 }, private: { bachelor: 25000, master: 35000, phd: 25000, mba: 55000 } },
+            rent: [500, 800, 1200], food: [250, 400, 650], transport: [40, 80, 150],
+            insurance: 500, books: 800, personal: [150, 300, 500],
+            duration: { bachelor: 3, master: 1, phd: 3, mba: 1 }
+        },
+        canada: {
+            flag: '🇨🇦', name: 'Canada', currency: 'C$',
+            tuition: { public: { bachelor: 18000, master: 22000, phd: 15000, mba: 35000 }, private: { bachelor: 30000, master: 38000, phd: 25000, mba: 55000 } },
+            rent: [500, 900, 1400], food: [250, 450, 700], transport: [80, 120, 180],
+            insurance: 800, books: 900, personal: [180, 350, 550],
+            duration: { bachelor: 4, master: 2, phd: 4, mba: 2 }
+        },
+        australia: {
+            flag: '🇦🇺', name: 'Australia', currency: 'A$',
+            tuition: { public: { bachelor: 22000, master: 28000, phd: 20000, mba: 40000 }, private: { bachelor: 35000, master: 45000, phd: 30000, mba: 65000 } },
+            rent: [600, 1000, 1600], food: [300, 500, 800], transport: [60, 100, 180],
+            insurance: 600, books: 800, personal: [200, 400, 650],
+            duration: { bachelor: 3, master: 2, phd: 4, mba: 2 }
+        }
+    };
+
+    const exchangeRates = { usd: 1, bdt: 110, gbp: 0.79, cad: 1.36, aud: 1.53 };
+    const currencySymbols = { usd: '$', bdt: '৳', gbp: '£', cad: 'C$', aud: 'A$' };
+
+    function updateLivingLabel() {
+        const val = document.getElementById('calcLiving').value;
+        const labels = ['Budget', 'Moderate', 'Comfortable'];
+        document.getElementById('livingLabel').textContent = labels[val - 1];
+    }
+
+    function formatCurrency(amount, currency) {
+        const converted = amount * exchangeRates[currency];
+        return currencySymbols[currency] + Math.round(converted).toLocaleString();
+    }
+
+    function calculate() {
+        const country = document.getElementById('calcCountry').value;
+        const level = document.getElementById('calcLevel').value;
+        const uniType = document.getElementById('calcUniType').value;
+        const living = parseInt(document.getElementById('calcLiving').value) - 1;
+        const currency = document.getElementById('calcCurrency').value;
+        const scholarship = parseInt(document.getElementById('calcScholarship').value);
+
+        const data = costData[country];
+        const duration = data.duration[level];
+        const tuitionPerYear = data.tuition[uniType][level] * (1 - scholarship / 100);
+        const rentPerYear = data.rent[living] * 12;
+        const foodPerYear = data.food[living] * 12;
+        const transportPerYear = data.transport[living] * 12;
+        const insurancePerYear = data.insurance;
+        const booksPerYear = data.books;
+        const personalPerYear = data.personal[living] * 12;
+
+        const totalPerYear = tuitionPerYear + rentPerYear + foodPerYear + transportPerYear + insurancePerYear + booksPerYear + personalPerYear;
+        const totalProgram = totalPerYear * duration;
+
+        document.getElementById('countryTag').textContent = `${data.flag} ${data.name}`;
+
+        // Cost bars
+        const costs = [
+            { name: 'Tuition', amount: tuitionPerYear * duration, color: '#6366f1' },
+            { name: 'Rent', amount: rentPerYear * duration, color: '#10b981' },
+            { name: 'Food', amount: foodPerYear * duration, color: '#f59e0b' },
+            { name: 'Transport', amount: transportPerYear * duration, color: '#0ea5e9' },
+            { name: 'Insurance', amount: insurancePerYear * duration, color: '#8b5cf6' },
+            { name: 'Books', amount: booksPerYear * duration, color: '#ec4899' },
+            { name: 'Personal', amount: personalPerYear * duration, color: '#14b8a6' },
+        ];
+
+        const maxCost = Math.max(...costs.map(c => c.amount));
+
+        document.getElementById('costBreakdown').innerHTML = costs.map(c => `
+            <div class="cost-bar">
+                <span class="cost-label">${c.name}</span>
+                <div class="cost-track">
+                    <div class="cost-fill" style="width:${(c.amount / maxCost * 100).toFixed(1)}%;background:${c.color};">
+                        ${(c.amount / totalProgram * 100).toFixed(0)}%
+                    </div>
+                </div>
+                <span class="cost-amount">${formatCurrency(c.amount, currency)}</span>
+            </div>
+        `).join('');
+
+        document.getElementById('totalAmount').textContent = formatCurrency(totalProgram, currency);
+        const bdtTotal = Math.round(totalProgram * exchangeRates.bdt).toLocaleString();
+        document.getElementById('totalBDT').textContent = currency !== 'bdt' ? `≈ ৳${bdtTotal} BDT` : `${duration}-year total`;
+
+        // Monthly breakdown
+        const monthlyItems = [
+            { icon: 'fa-home', name: 'Rent / Accommodation', amount: data.rent[living] },
+            { icon: 'fa-utensils', name: 'Food / Groceries', amount: data.food[living] },
+            { icon: 'fa-bus', name: 'Transport', amount: data.transport[living] },
+            { icon: 'fa-shield-halved', name: 'Insurance', amount: Math.round(data.insurance / 12) },
+            { icon: 'fa-user', name: 'Personal / Entertainment', amount: data.personal[living] },
+        ];
+
+        document.getElementById('monthlyBreakdown').innerHTML = monthlyItems.map(item => `
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="width:36px;height:36px;border-radius:10px;background:rgba(99,102,241,0.08);display:flex;align-items:center;justify-content:center;color:var(--primary);"><i class="fas ${item.icon}"></i></div>
+                <span style="flex:1;font-size:14px;font-weight:500;">${item.name}</span>
+                <span style="font-weight:700;">${formatCurrency(item.amount, currency)}/mo</span>
+            </div>
+        `).join('');
+
+        // Comparison cards
+        renderCompare(level, uniType, living, currency, scholarship);
+    }
+
+    function renderCompare(level, uniType, living, currency, scholarship) {
+        const grid = document.getElementById('compareGrid');
+        const selected = document.getElementById('calcCountry').value;
+
+        grid.innerHTML = Object.keys(costData).map(key => {
+            const d = costData[key];
+            const dur = d.duration[level];
+            const tuition = d.tuition[uniType][level] * (1 - scholarship / 100);
+            const annual = tuition + d.rent[living]*12 + d.food[living]*12 + d.transport[living]*12 + d.insurance + d.books + d.personal[living]*12;
+            return `
+                <div class="compare-country-card ${key === selected ? 'selected' : ''}" onclick="document.getElementById('calcCountry').value='${key}';calculate();">
+                    <div class="flag">${d.flag}</div>
+                    <div class="name">${d.name}</div>
+                    <div class="est-cost">${formatCurrency(annual, currency)}</div>
+                    <div class="per-year">per year · ${dur} years</div>
+                    <div style="margin-top:8px;"><span class="tag tag-${key === selected ? 'primary' : 'info'}">${formatCurrency(annual * dur, currency)} total</span></div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    calculate();
+</script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrolled Courses | EduBridge</title>
+    <!-- Use FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Premium Styles -->
+    <link rel="stylesheet" href="../assets/css/dashboard-v2.css">
+    <style>
+        .main-content {
+            padding: 40px;
+            overflow-y: auto;
+            max-height: 100vh;
+        }
+        .top-bar {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 20px 24px;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .saved-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 32px;
+        }
+        .saved-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .saved-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: #10b981;
+        }
+        .uni-thumb {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            color: #4f46e5;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+        .btns-row {
+            display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap;
+        }
+        
+        /* Action Buttons */
+        .btn-action {
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            border: none;
+            text-decoration: none;
+        }
+        .btn-continue {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            flex: 1;
+            justify-content: center;
+        }
+        .btn-continue:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        .btn-unenroll {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+        .btn-unenroll:hover {
+            background: #fcd34d;
+            transform: translateY(-2px);
+        }
+        .btn-remove {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fca5a5;
+        }
+        .btn-remove:hover {
+            background: #fca5a5;
+            color: #991b1b;
+            transform: translateY(-2px);
+        }
+        
+        /* Three-dot menu */
+        .card-menu {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            z-index: 20;
+        }
+        .card-menu-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            transition: all 0.2s;
+        }
+        .card-menu-btn:hover {
+            background: #f8fafc;
+            color: #1e293b;
+            border-color: #cbd5e1;
+        }
+        .card-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 8px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            min-width: 180px;
+            overflow: hidden;
+            display: none;
+            z-index: 100;
+        }
+        .card-dropdown.show {
+            display: block;
+            animation: dropdownFade 0.2s ease;
+        }
+        @keyframes dropdownFade {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .dropdown-item {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 13px;
+            color: #374151;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+        .dropdown-item:hover {
+            background: #f3f4f6;
+        }
+        .dropdown-item.danger {
+            color: #dc2626;
+        }
+        .dropdown-item.danger:hover {
+            background: #fef2f2;
+        }
+        .dropdown-divider {
+            height: 1px;
+            background: #e5e7eb;
+            margin: 4px 0;
+        }
+        
+        /* Buy Another Course Button */
+        .buy-more-btn {
+            background: #4f46e5;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+        }
+        .buy-more-btn:hover {
+            background: #4338ca;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 10px -2px rgba(79, 70, 229, 0.3);
+        }
+        
+        /* Confirmation Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .modal-box {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            animation: modalSlide 0.3s ease;
+        }
+        @keyframes modalSlide {
+            from { transform: scale(0.9) translateY(-20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .modal-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+        }
+        .modal-icon.warning {
+            background: #fef3c7;
+            color: #f59e0b;
+        }
+        .modal-icon.danger {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+        .modal-desc {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+        .modal-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .modal-btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        .modal-btn.cancel {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+        .modal-btn.cancel:hover {
+            background: #e2e8f0;
+        }
+        .modal-btn.confirm-warning {
+            background: #f59e0b;
+            color: white;
+        }
+        .modal-btn.confirm-warning:hover {
+            background: #d97706;
+        }
+        .modal-btn.confirm-danger {
+            background: #ef4444;
+            color: white;
+        }
+        .modal-btn.confirm-danger:hover {
+            background: #dc2626;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2000;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        .toast.success {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        .toast.error {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Sidebar (Same as Dashboard) -->
+    <aside class="sidebar">
+        <a href="../index.html" class="brand">
+            <div class="logo-box"><img src="../assets/images/logo.png" alt="EduBridge" style="width:36px;height:36px;max-width:36px;max-height:36px;"></div>
+            <div class="brand-text-group">
+                <span class="brand-name">EduBridge BD</span>
+                <span class="brand-tagline">Bridge to Global Education</span>
+            </div>
+        </a>
+        <div class="nav-section">
+            <div class="nav-title">Menu</div>
+            <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="find-courses.html" class="nav-item"><i class="fas fa-compass"></i> Find Courses</a>
+            <a href="university-matcher.html" class="nav-item"><i class="fas fa-university"></i> University Match</a>
+            <a href="application-tracker.html" class="nav-item"><i class="fas fa-file-alt"></i> Applications</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Tools</div>
+            <a href="enrolled-courses.html" class="nav-item active">
+                <i class="fas fa-graduation-cap"></i> Enrolled Courses 
+                <span class="enrolled-counter-badge" style="margin-left:auto; background:#10b981; color:white; font-size:10px; padding:2px 6px; border-radius:10px; display:none;">0</span>
+            </a>
+            <a href="scholarships.html" class="nav-item"><i class="fas fa-search-dollar"></i> Scholarships</a>
+            <a href="ielts-mock-test.html" class="nav-item"><i class="fas fa-language"></i> IELTS Mock Test</a>
+        </div>
+        
+        <div style="margin-top: auto;">
+            <div class="sidebar-profile-glass">
+                <div class="avatar" style="background: var(--primary-gradient);"><i class="fas fa-user-graduate"></i></div>
+                <div style="flex:1;">
+                    <div style="font-size: 14px; font-weight: 700; color: #1e293b;" id="sidebarName">Student</div>
+                    <div style="font-size: 12px; color: var(--text-muted); font-weight: 500;">View Profile</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="top-bar">
+             <h2 style="font-family: 'Outfit'; font-size: 24px; color: #1e293b; display: flex; align-items: center; gap: 12px;">
+                <i class="fas fa-graduation-cap" style="color: #10b981;"></i> My Enrolled Courses
+            </h2>
+            
+            <a href="find-courses.html" class="buy-more-btn">
+                <i class="fas fa-plus"></i> New Course
+            </a>
+
+             <div class="user-profile-menu">
+                <div class="user-avatar-small" id="userInitials">U</div>
+                <div class="user-info-text">
+                    <span class="user-name-top" id="topName">Student</span>
+                    <span class="user-role-top">Student</span>
+                </div>
+                <i class="fas fa-chevron-down" style="font-size: 10px; color: #94a3b8;"></i>
+             </div>
+        </div>
+
+        <div id="wishlistContainer" class="saved-grid">
+            <!-- Content Loaded via JS -->
+            <div style="grid-column: 1/-1; text-align: center; padding: 60px;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 32px; color: #cbd5e1;"></i>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal-overlay" id="confirmModal">
+    <div class="modal-box">
+        <div class="modal-icon warning" id="modalIcon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <h3 class="modal-title" id="modalTitle">Are you sure?</h3>
+        <p class="modal-desc" id="modalDesc">This action cannot be undone.</p>
+        <div class="modal-btns">
+            <button class="modal-btn cancel" onclick="closeModal()">Cancel</button>
+            <button class="modal-btn" id="modalConfirmBtn">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMsg">Operation successful</span>
+</div>
+
+<!-- Logic -->
+<script src="../assets/js/course-manager.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            // 1. Get User Info
+            const authRes = await fetch('../api/auth_api.php?action=current_user');
+            const authData = await authRes.json();
+            
+            if(authData.status === 'success' && authData.data.user) {
+                const u = authData.data.user;
+                // Update Sidebar
+                const sName = document.getElementById('sidebarName');
+                if(sName) sName.textContent = u.first_name + ' ' + (u.last_name || '');
+                
+                // Update Top Bar
+                const tName = document.getElementById('topName');
+                if(tName) tName.textContent = u.first_name;
+                
+                // Update Initials
+                const initials = u.first_name.charAt(0) + (u.last_name ? u.last_name.charAt(0) : '');
+                const uInit = document.getElementById('userInitials');
+                if(uInit) uInit.textContent = initials.toUpperCase();
+            }
+
+            // 2. Fetch Enrolled Courses
+            const res = await fetch('../api/payment_api.php?action=get_enrollments', { credentials: 'include' });
+            const result = await res.json();
+            
+            if(result.status === 'success') {
+                const enrollments = result.data?.enrollments || [];
+                const container = document.getElementById('wishlistContainer');
+                
+                // Update Badge
+                const badges = document.querySelectorAll('.enrolled-counter-badge');
+                badges.forEach(b => {
+                    b.textContent = enrollments.length;
+                    b.style.display = enrollments.length > 0 ? 'inline-flex' : 'none';
+                });
+
+                if(enrollments.length === 0) {
+                    container.innerHTML = `
+                         <div style="grid-column: 1/-1; text-align:center; padding: 60px; background: white; border-radius: 20px;">
+                            <i class="fas fa-graduation-cap" style="font-size:48px; color:#cbd5e1; margin-bottom:16px;"></i>
+                            <h3>No Enrolled Courses Yet</h3>
+                            <p style="color:#64748b; margin-bottom: 24px;">Start your learning journey by enrolling in a course.</p>
+                            <a href="find-courses.html" class="btn-primary-hero" style="display:inline-flex;">Browse Courses</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = '';
+                enrollments.forEach(c => {
+                    const enrolledDate = c.enrolled_at ? new Date(c.enrolled_at).toLocaleDateString() : 'N/A';
+                    const progress = c.progress || 0;
+                    const statusBadge = c.enrollment_status === 'active' 
+                        ? '<span style="background:#dcfce7; color:#166534; padding:4px 8px; border-radius:12px; font-size:11px;">Active</span>'
+                        : '<span style="background:#fef3c7; color:#92400e; padding:4px 8px; border-radius:12px; font-size:11px;">' + (c.enrollment_status || 'Pending') + '</span>';
+                    
+                    const html = `
+                        <div class="saved-card" id="enrolled-item-${c.enrollment_id}" style="position: relative;">
+                            
+                            <!-- Three Dot Menu -->
+                            <div class="card-menu">
+                                <button class="card-menu-btn" onclick="toggleMenu(${c.enrollment_id}, event)">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <div class="card-dropdown" id="menu-${c.enrollment_id}">
+                                    <button class="dropdown-item" onclick="viewCourseDetails(${c.course_id})">
+                                        <i class="fas fa-info-circle"></i> View Details
+                                    </button>
+                                    <div class="dropdown-divider"></div>
+                                    <button class="dropdown-item danger" onclick="confirmUnenroll(${c.enrollment_id}, '${c.course_name?.replace(/'/g, "\\'")}')">
+                                        <i class="fas fa-user-minus"></i> Unenroll
+                                    </button>
+                                    <button class="dropdown-item danger" onclick="confirmRemove(${c.enrollment_id}, '${c.course_name?.replace(/'/g, "\\'")}')">
+                                        <i class="fas fa-trash"></i> Remove
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="uni-thumb" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); color: #059669;"><i class="fas fa-graduation-cap"></i></div>
+                            <h3 style="font-size: 18px; margin: 0 0 8px 0; padding-right: 40px;">${c.course_name || 'Course'}</h3>
+                            <p style="color: #64748b; font-size: 14px; margin: 0;">${c.course_description || ''}</p>
+                            
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 12px; font-size: 12px;">
+                                <span style="color: #94a3b8;"><i class="fas fa-calendar"></i> Enrolled: ${enrolledDate}</span>
+                                ${statusBadge}
+                            </div>
+                            
+                            <!-- Progress Bar -->
+                            <div style="margin-top: 16px;">
+                                <div style="display: flex; justify-content: space-between; font-size: 11px; color: #64748b; margin-bottom: 4px;">
+                                    <span>Progress</span>
+                                    <span>${progress}%</span>
+                                </div>
+                                <div style="height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden;">
+                                    <div style="height: 100%; width: ${progress}%; background: linear-gradient(90deg, #10b981, #059669); border-radius: 3px;"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="btns-row" style="margin-top: 16px;">
+                                <a href="dashboard.html" class="btn-action btn-continue">
+                                    <i class="fas fa-play"></i> Continue Learning
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += html;
+                });
+            } else {
+                 console.log('API Error:', result.message);
+            }
+
+        } catch(e) { console.error('Enrolled Courses Load Error:', e); }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.card-menu')) {
+                document.querySelectorAll('.card-dropdown').forEach(d => d.classList.remove('show'));
+            }
+        });
+    });
+
+    // Helper Functions
+    
+    function toggleMenu(id, event) {
+        event.stopPropagation();
+        // Close others
+        document.querySelectorAll('.card-dropdown').forEach(d => {
+            if (d.id !== `menu-${id}`) d.classList.remove('show');
+        });
+        const menu = document.getElementById(`menu-${id}`);
+        menu.classList.toggle('show');
+    }
+
+    let currentAction = null;
+    let currentId = null;
+
+    function confirmUnenroll(id, name) {
+        currentAction = 'unenroll';
+        currentId = id;
+        
+        const modal = document.getElementById('confirmModal');
+        document.getElementById('modalTitle').textContent = 'Unenroll from Course?';
+        document.getElementById('modalDesc').textContent = `Are you sure you want to unenroll from "${name}"? You will lose your progress.`;
+        document.getElementById('modalIcon').className = 'modal-icon warning';
+        document.getElementById('modalIcon').innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+        
+        const confirmBtn = document.getElementById('modalConfirmBtn');
+        confirmBtn.className = 'modal-btn confirm-warning';
+        confirmBtn.onclick = processUnenroll;
+        
+        modal.classList.add('show');
+    }
+
+    function confirmRemove(id, name) {
+        currentAction = 'remove';
+        currentId = id;
+        
+        const modal = document.getElementById('confirmModal');
+        document.getElementById('modalTitle').textContent = 'Remove Course?';
+        document.getElementById('modalDesc').textContent = `Are you sure you want to remove "${name}" from your list? This will delete your enrollment record.`;
+        document.getElementById('modalIcon').className = 'modal-icon danger';
+        document.getElementById('modalIcon').innerHTML = '<i class="fas fa-trash"></i>';
+        
+        const confirmBtn = document.getElementById('modalConfirmBtn');
+        confirmBtn.className = 'modal-btn confirm-danger';
+        confirmBtn.onclick = processRemove;
+        
+        modal.classList.add('show');
+    }
+
+    function closeModal() {
+        document.getElementById('confirmModal').classList.remove('show');
+        currentAction = null;
+        currentId = null;
+    }
+
+    async function processUnenroll() {
+        if (!currentId) return;
+        const enrollId = currentId;
+        closeModal();
+        
+        try {
+            const res = await fetch('../api/payment_api.php?action=unenroll', { 
+                method: 'POST', 
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ enrollment_id: enrollId })
+            });
+            const result = await res.json();
+            
+            if (result.status === 'success') {
+                showToast('Successfully unenrolled from course', 'success');
+                removeCardFromUI(enrollId);
+            } else {
+                showToast(result.message || 'Failed to unenroll', 'error');
+            }
+            
+        } catch (e) {
+            console.error(e);
+            showToast('Failed to unenroll', 'error');
+        }
+    }
+
+    async function processRemove() {
+        if (!currentId) return;
+        const enrollId = currentId;
+        closeModal();
+        
+        try {
+            const res = await fetch('../api/payment_api.php?action=remove_enrollment', { 
+                method: 'POST', 
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ enrollment_id: enrollId })
+            });
+            const result = await res.json();
+
+            if (result.status === 'success') {
+                showToast('Course removed successfully', 'success');
+                removeCardFromUI(enrollId);
+            } else {
+                 showToast(result.message || 'Failed to remove', 'error');
+            }
+            
+        } catch (e) {
+            console.error(e);
+            showToast('Failed to remove course', 'error');
+        }
+    }
+
+    function removeCardFromUI(id) {
+        const card = document.getElementById(`enrolled-item-${id}`);
+        if (card) {
+            card.style.transition = 'all 0.3s ease';
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                card.remove();
+                // Update Badge Check
+                const remaining = document.querySelectorAll('.saved-card').length;
+                const badges = document.querySelectorAll('.enrolled-counter-badge');
+                badges.forEach(b => {
+                    b.textContent = remaining;
+                    b.style.display = remaining > 0 ? 'inline-flex' : 'none';
+                });
+                
+                if (remaining === 0) {
+                    location.reload(); // Reload to show empty state
+                }
+            }, 300);
+        }
+    }
+
+    function showToast(msg, type = 'success') {
+        const toast = document.getElementById('toast');
+        const icon = toast.querySelector('i');
+        const text = document.getElementById('toastMsg');
+        
+        text.textContent = msg;
+        toast.className = `toast ${type} show`;
+        
+        if (type === 'success') {
+            icon.className = 'fas fa-check-circle';
+        } else {
+            icon.className = 'fas fa-exclamation-circle';
+        }
+        
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    function viewCourseDetails(courseId) {
+        window.location.href = `course-details.html?id=${courseId}`;
+    }
+</script>
+<script src="../assets/js/chatbot.js?v=4.0"></script>
+</body>
+</html>
+
+
+

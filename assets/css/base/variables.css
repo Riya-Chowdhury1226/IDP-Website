@@ -1,0 +1,280 @@
+/* =============================================================================
+   EDUBRIDGE BD - DESIGN SYSTEM VARIABLES
+   Unified design tokens for consistent styling across the platform
+   Version: 2.0
+   Last Updated: January 2026
+============================================================================= */
+
+:root {
+    /* =========================================================================
+       COLOR SYSTEM
+    ========================================================================= */
+    
+    /* Primary Brand Colors */
+    --color-primary-50: #EFF6FF;
+    --color-primary-100: #DBEAFE;
+    --color-primary-200: #BFDBFE;
+    --color-primary-300: #93C5FD;
+    --color-primary-400: #60A5FA;
+    --color-primary-500: #3B82F6;   /* Main brand color */
+    --color-primary-600: #2563EB;   /* Hover state */
+    --color-primary-700: #1D4ED8;   /* Active state */
+    --color-primary-800: #1E40AF;   /* Dark variant */
+    --color-primary-900: #1E3A8A;   /* Darkest */
+    
+    /* Secondary Colors (IELTS Theme) */
+    --color-secondary-50: #FEF2F2;
+    --color-secondary-100: #FEE2E2;
+    --color-secondary-500: #EF4444;  /* IELTS/British Council Red accent */
+    --color-secondary-600: #DC2626;
+    --color-secondary-700: #B91C1C;
+    
+    /* Success Colors */
+    --color-success-50: #ECFDF5;
+    --color-success-100: #D1FAE5;
+    --color-success-500: #10B981;
+    --color-success-600: #059669;
+    --color-success-700: #047857;
+    
+    /* Warning Colors */
+    --color-warning-50: #FFFBEB;
+    --color-warning-100: #FEF3C7;
+    --color-warning-500: #F59E0B;
+    --color-warning-600: #D97706;
+    --color-warning-700: #B45309;
+    
+    /* Error Colors */
+    --color-error-50: #FEF2F2;
+    --color-error-100: #FEE2E2;
+    --color-error-500: #EF4444;
+    --color-error-600: #DC2626;
+    --color-error-700: #B91C1C;
+    
+    /* Neutral Colors */
+    --color-neutral-0: #FFFFFF;
+    --color-neutral-50: #F9F9F9;
+    --color-neutral-100: #F1F5F9;
+    --color-neutral-200: #E2E8F0;
+    --color-neutral-300: #CBD5E1;
+    --color-neutral-400: #94A3B8;
+    --color-neutral-500: #64748B;
+    --color-neutral-600: #475569;
+    --color-neutral-700: #334155;
+    --color-neutral-800: #1E293B;
+    --color-neutral-900: #0F172A;
+    
+    /* Semantic Color Aliases */
+    --color-background: var(--color-neutral-50);
+    --color-surface: var(--color-neutral-0);
+    --color-text-primary: var(--color-neutral-900);
+    --color-text-secondary: var(--color-neutral-600);
+    --color-text-muted: var(--color-neutral-400);
+    --color-border: var(--color-neutral-200);
+    --color-border-hover: var(--color-neutral-300);
+    
+    /* =========================================================================
+       GRADIENTS
+    ========================================================================= */
+    
+    --gradient-primary: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-primary-500) 100%);
+    --gradient-hero: linear-gradient(135deg, #1E40AF 0%, #3B82F6 50%, #0EA5E9 100%);
+    --gradient-card: linear-gradient(180deg, var(--color-neutral-0) 0%, var(--color-neutral-50) 100%);
+    --gradient-dark: linear-gradient(135deg, var(--color-neutral-900) 0%, var(--color-neutral-800) 100%);
+    --gradient-ielts: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+    
+    /* =========================================================================
+       TYPOGRAPHY
+    ========================================================================= */
+    
+    /* Font Families */
+    --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-family-display: 'Plus Jakarta Sans', var(--font-family-sans);
+    --font-family-mono: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+    
+    /* Font Sizes (Modular Scale 1.25) */
+    --font-size-xs: 0.75rem;      /* 12px */
+    --font-size-sm: 0.875rem;     /* 14px */
+    --font-size-base: 1rem;       /* 16px */
+    --font-size-lg: 1.125rem;     /* 18px */
+    --font-size-xl: 1.25rem;      /* 20px */
+    --font-size-2xl: 1.5rem;      /* 24px */
+    --font-size-3xl: 1.875rem;    /* 30px */
+    --font-size-4xl: 2.25rem;     /* 36px */
+    --font-size-5xl: 3rem;        /* 48px */
+    --font-size-6xl: 3.75rem;     /* 60px */
+    
+    /* Font Weights */
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    
+    /* Line Heights */
+    --line-height-none: 1;
+    --line-height-tight: 1.25;
+    --line-height-snug: 1.375;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.625;
+    --line-height-loose: 2;
+    
+    /* Letter Spacing */
+    --letter-spacing-tighter: -0.05em;
+    --letter-spacing-tight: -0.025em;
+    --letter-spacing-normal: 0;
+    --letter-spacing-wide: 0.025em;
+    --letter-spacing-wider: 0.05em;
+    
+    /* =========================================================================
+       SPACING
+    ========================================================================= */
+    
+    --space-0: 0;
+    --space-1: 0.25rem;   /* 4px */
+    --space-2: 0.5rem;    /* 8px */
+    --space-3: 0.75rem;   /* 12px */
+    --space-4: 1rem;      /* 16px */
+    --space-5: 1.25rem;   /* 20px */
+    --space-6: 1.5rem;    /* 24px */
+    --space-8: 2rem;      /* 32px */
+    --space-10: 2.5rem;   /* 40px */
+    --space-12: 3rem;     /* 48px */
+    --space-16: 4rem;     /* 64px */
+    --space-20: 5rem;     /* 80px */
+    --space-24: 6rem;     /* 96px */
+    --space-32: 8rem;     /* 128px */
+    
+    /* =========================================================================
+       LAYOUT
+    ========================================================================= */
+    
+    /* Container Widths */
+    --container-sm: 640px;
+    --container-md: 768px;
+    --container-lg: 1024px;
+    --container-xl: 1280px;
+    --container-2xl: 1400px;
+    
+    /* Header Height */
+    --header-height: 72px;
+    --header-height-mobile: 64px;
+    
+    /* Sidebar Width */
+    --sidebar-width: 280px;
+    --sidebar-width-collapsed: 72px;
+    
+    /* =========================================================================
+       BORDER RADIUS
+    ========================================================================= */
+    
+    --radius-none: 0;
+    --radius-sm: 0.25rem;    /* 4px */
+    --radius-md: 0.375rem;   /* 6px */
+    --radius-lg: 0.5rem;     /* 8px */
+    --radius-xl: 0.75rem;    /* 12px */
+    --radius-2xl: 1rem;      /* 16px */
+    --radius-3xl: 1.5rem;    /* 24px */
+    --radius-full: 9999px;
+    
+    /* =========================================================================
+       SHADOWS
+    ========================================================================= */
+    
+    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+    
+    /* Colored Shadows */
+    --shadow-primary: 0 4px 14px 0 rgba(59, 130, 246, 0.25);
+    --shadow-success: 0 4px 14px 0 rgba(16, 185, 129, 0.25);
+    --shadow-error: 0 4px 14px 0 rgba(239, 68, 68, 0.25);
+    
+    /* =========================================================================
+       TRANSITIONS
+    ========================================================================= */
+    
+    --transition-fast: 150ms;
+    --transition-normal: 200ms;
+    --transition-slow: 300ms;
+    --transition-slower: 500ms;
+    
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    /* =========================================================================
+       Z-INDEX SCALE
+    ========================================================================= */
+    
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-fixed: 300;
+    --z-modal-backdrop: 400;
+    --z-modal: 500;
+    --z-popover: 600;
+    --z-tooltip: 700;
+    --z-toast: 800;
+    
+    /* =========================================================================
+       BREAKPOINTS (for reference in JS)
+    ========================================================================= */
+    
+    --breakpoint-sm: 640px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1280px;
+    --breakpoint-2xl: 1536px;
+}
+
+/* =============================================================================
+   DARK MODE SUPPORT (Optional - for future)
+============================================================================= */
+
+@media (prefers-color-scheme: dark) {
+    :root.auto-dark {
+        --color-background: var(--color-neutral-900);
+        --color-surface: var(--color-neutral-800);
+        --color-text-primary: var(--color-neutral-100);
+        --color-text-secondary: var(--color-neutral-400);
+        --color-border: var(--color-neutral-700);
+    }
+}
+
+/* =============================================================================
+   RESPONSIVE TYPOGRAPHY
+============================================================================= */
+
+/* Mobile typography adjustments */
+@media (max-width: 640px) {
+    :root {
+        --font-size-5xl: 2.25rem;   /* 36px instead of 48px */
+        --font-size-4xl: 1.875rem;  /* 30px instead of 36px */
+        --font-size-3xl: 1.5rem;    /* 24px instead of 30px */
+    }
+}
+
+/* =============================================================================
+   UTILITY CLASSES
+============================================================================= */
+
+/* Focus ring for accessibility */
+.focus-ring:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+    background-color: var(--color-primary-100);
+    color: var(--color-primary-900);
+}

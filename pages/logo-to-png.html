@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logo to PNG Converter</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+            background: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        canvas { 
+            border: 1px solid #ccc; 
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        button { 
+            padding: 12px 24px; 
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        button:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+        }
+        .logo-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+        }
+        .option {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .option h3 {
+            color: #6366f1;
+            margin-bottom: 15px;
+        }
+        .option canvas {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="color: #333; text-align: center;">EduBridge Bangladesh Logo Generator</h1>
+    
+    <div class="logo-options">
+        <div class="option">
+            <h3>🏆 Main Logo - Horizontal</h3>
+            <canvas id="mainLogo" width="400" height="120"></canvas>
+            <br>
+            <button onclick="downloadCanvas('mainLogo', 'edubridge-main-logo.png')">Download PNG</button>
+        </div>
+        
+        <div class="option">
+            <h3>📱 Mobile Logo - Compact</h3>
+            <canvas id="mobileLogo" width="200" height="200"></canvas>
+            <br>
+            <button onclick="downloadCanvas('mobileLogo', 'edubridge-mobile-logo.png')">Download PNG</button>
+        </div>
+        
+        <div class="option">
+            <h3>🔤 Text Only Logo</h3>
+            <canvas id="textLogo" width="300" height="80"></canvas>
+            <br>
+            <button onclick="downloadCanvas('textLogo', 'edubridge-text-logo.png')">Download PNG</button>
+        </div>
+        
+        <div class="option">
+            <h3>⚡ Icon Only</h3>
+            <canvas id="iconLogo" width="100" height="100"></canvas>
+            <br>
+            <button onclick="downloadCanvas('iconLogo', 'edubridge-icon.png')">Download PNG</button>
+        </div>
+    </div>
+    
+    <script>
+        // Helper function to create gradient
+        function createGradient(ctx, x1, y1, x2, y2) {
+            const gradient = ctx.createLinearGradient(x1, y1, x2, y2);
+            gradient.addColorStop(0, '#6366f1');
+            gradient.addColorStop(1, '#8b5cf6');
+            return gradient;
+        }
+        
+        // Helper function to draw rounded rectangle
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.arcTo(x + width, y, x + width, y + height, radius);
+            ctx.arcTo(x + width, y + height, x, y + height, radius);
+            ctx.arcTo(x, y + height, x, y, radius);
+            ctx.arcTo(x, y, x + width, y, radius);
+            ctx.closePath();
+        }
+        
+        // Draw bridge icon
+        function drawBridgeIcon(ctx, x, y, size) {
+            const scale = size / 80;
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(scale, scale);
+            
+            // Bridge base
+            ctx.fillStyle = 'white';
+            roundRect(ctx, 10, 65, 60, 6, 2);
+            ctx.fill();
+            
+            // Bridge arch
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = 6;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(40, 50, 25, 0.2 * Math.PI, 0.8 * Math.PI);
+            ctx.stroke();
+            
+            // Bridge pillars
+            roundRect(ctx, 18, 55, 4, 12, 1);
+            ctx.fill();
+            roundRect(ctx, 58, 55, 4, 12, 1);
+            ctx.fill();
+            
+            ctx.restore();
+        }
+        
+        // Main horizontal logo
+        function drawMainLogo() {
+            const canvas = document.getElementById('mainLogo');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Logo icon background
+            const gradient = createGradient(ctx, 20, 20, 100, 100);
+            ctx.fillStyle = gradient;
+            roundRect(ctx, 20, 20, 80, 80, 20);
+            ctx.fill();
+            
+            // Bridge icon
+            drawBridgeIcon(ctx, 20, 20, 80);
+            
+            // Main text
+            ctx.fillStyle = gradient;
+            ctx.font = 'bold 32px Inter, Arial, sans-serif';
+            ctx.fillText('EduBridge BD', 120, 55);
+            
+            // Tagline background
+            ctx.fillStyle = 'rgba(99, 102, 241, 0.1)';
+            roundRect(ctx, 118, 65, 250, 25, 12);
+            ctx.fill();
+            
+            // Tagline border
+            ctx.strokeStyle = 'rgba(99, 102, 241, 0.2)';
+            ctx.lineWidth = 2;
+            roundRect(ctx, 118, 65, 250, 25, 12);
+            ctx.stroke();
+            
+            // Tagline text
+            ctx.fillStyle = '#6366f1';
+            ctx.font = 'bold 14px Inter, Arial, sans-serif';
+            ctx.fillText('BRIDGE TO GLOBAL EDUCATION', 125, 82);
+        }
+        
+        // Mobile compact logo
+        function drawMobileLogo() {
+            const canvas = document.getElementById('mobileLogo');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Logo icon background
+            const gradient = createGradient(ctx, 25, 25, 175, 175);
+            ctx.fillStyle = gradient;
+            roundRect(ctx, 25, 25, 150, 150, 35);
+            ctx.fill();
+            
+            // Bridge icon (larger)
+            drawBridgeIcon(ctx, 25, 25, 150);
+        }
+        
+        // Text only logo
+        function drawTextLogo() {
+            const canvas = document.getElementById('textLogo');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const gradient = createGradient(ctx, 0, 0, 300, 0);
+            
+            // Main text
+            ctx.fillStyle = gradient;
+            ctx.font = 'bold 28px Inter, Arial, sans-serif';
+            ctx.fillText('EduBridge BD', 20, 35);
+            
+            // Tagline
+            ctx.fillStyle = '#6366f1';
+            ctx.font = 'bold 12px Inter, Arial, sans-serif';
+            ctx.fillText('BRIDGE TO GLOBAL EDUCATION', 20, 60);
+        }
+        
+        // Icon only logo
+        function drawIconLogo() {
+            const canvas = document.getElementById('iconLogo');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Logo icon background
+            const gradient = createGradient(ctx, 10, 10, 90, 90);
+            ctx.fillStyle = gradient;
+            roundRect(ctx, 10, 10, 80, 80, 20);
+            ctx.fill();
+            
+            // Bridge icon
+            drawBridgeIcon(ctx, 10, 10, 80);
+        }
+        
+        // Download function
+        function downloadCanvas(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png', 1.0);
+            link.click();
+        }
+        
+        // Generate all logos on page load
+        window.onload = function() {
+            drawMainLogo();
+            drawMobileLogo();
+            drawTextLogo();
+            drawIconLogo();
+        };
+    </script>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,18 @@
+<?php
+// Test the fixed auth API
+$_GET['action'] = 'test';
+$_SERVER['REQUEST_METHOD'] = 'GET';
+$_SERVER['REMOTE_ADDR'] = '127.0.0.1';
+$_SERVER['HTTP_USER_AGENT'] = 'PHP Test';
+
+echo "Testing fixed auth_api.php...\n";
+
+// Capture output
+ob_start();
+include 'auth_api_fixed.php';
+$output = ob_get_clean();
+
+echo "API Output:\n";
+echo $output . "\n";
+?>
+

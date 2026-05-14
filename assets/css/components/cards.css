@@ -1,0 +1,451 @@
+/* =============================================================================
+   EDUBRIDGE BD - UNIFIED CARD COMPONENTS
+   Consistent card styles across the platform
+============================================================================= */
+
+/* =============================================================================
+   BASE CARD
+============================================================================= */
+
+.card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    transition: all var(--transition-normal) var(--ease-in-out);
+}
+
+.card-hoverable:hover {
+    border-color: var(--color-primary-200);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+/* Card Sections */
+.card-header {
+    padding: var(--space-5) var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.card-body {
+    padding: var(--space-6);
+}
+
+.card-footer {
+    padding: var(--space-4) var(--space-6);
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-neutral-50);
+}
+
+/* Card with Image */
+.card-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow) var(--ease-out);
+}
+
+.card-hoverable:hover .card-image img {
+    transform: scale(1.05);
+}
+
+/* =============================================================================
+   DESTINATION CARD
+============================================================================= */
+
+.destination-card {
+    position: relative;
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-normal) var(--ease-in-out);
+}
+
+.destination-card:hover {
+    box-shadow: var(--shadow-xl);
+    transform: translateY(-4px);
+    border-color: var(--color-primary-200);
+}
+
+.destination-card .card-image {
+    aspect-ratio: 4/3;
+}
+
+.destination-card .card-badge {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    background-color: var(--color-primary-600);
+    color: var(--color-neutral-0);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+}
+
+.destination-card .card-content {
+    padding: var(--space-5);
+}
+
+.destination-card .card-title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.destination-card .card-stats {
+    display: flex;
+    gap: var(--space-4);
+    margin-bottom: var(--space-3);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.destination-card .card-description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--space-4);
+}
+
+/* =============================================================================
+   COURSE CARD
+============================================================================= */
+
+.course-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    transition: all var(--transition-normal) var(--ease-in-out);
+}
+
+.course-card:hover {
+    border-color: var(--color-primary-300);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.course-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-4);
+}
+
+.course-card-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-1);
+}
+
+.course-card-university {
+    font-size: var(--font-size-sm);
+    color: var(--color-primary-600);
+    font-weight: var(--font-weight-medium);
+}
+
+.course-card-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.course-card-detail {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.course-card-detail i {
+    color: var(--color-primary-500);
+    font-size: var(--font-size-sm);
+}
+
+.course-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.course-tag {
+    background-color: var(--color-primary-50);
+    color: var(--color-primary-700);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+}
+
+.course-tag.popular {
+    background-color: var(--color-warning-100);
+    color: var(--color-warning-700);
+}
+
+.course-tag.new {
+    background-color: var(--color-success-100);
+    color: var(--color-success-700);
+}
+
+/* =============================================================================
+   STAT CARD
+============================================================================= */
+
+.stat-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    text-align: center;
+    transition: all var(--transition-normal) var(--ease-in-out);
+}
+
+.stat-card:hover {
+    border-color: var(--color-primary-200);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-card-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-xl);
+    color: var(--color-neutral-0);
+    font-size: var(--font-size-xl);
+}
+
+.stat-card-number {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-1);
+}
+
+.stat-card-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+/* =============================================================================
+   TESTIMONIAL CARD
+============================================================================= */
+
+.testimonial-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    transition: all var(--transition-normal) var(--ease-in-out);
+}
+
+.testimonial-card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.testimonial-content {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--space-5);
+    position: relative;
+}
+
+.testimonial-content::before {
+    content: '"';
+    font-size: var(--font-size-5xl);
+    color: var(--color-primary-200);
+    position: absolute;
+    top: -10px;
+    left: -5px;
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.testimonial-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+}
+
+.testimonial-info {
+    flex: 1;
+}
+
+.testimonial-name {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-1);
+}
+
+.testimonial-details {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.testimonial-rating {
+    color: var(--color-warning-500);
+    font-size: var(--font-size-sm);
+}
+
+/* =============================================================================
+   IELTS SCORE CARD
+============================================================================= */
+
+.ielts-score-card {
+    background: var(--gradient-card);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-6);
+    text-align: center;
+}
+
+.ielts-score-band {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-ielts);
+    border-radius: var(--radius-full);
+    color: var(--color-neutral-0);
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+}
+
+.ielts-score-level {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.ielts-score-description {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+}
+
+/* =============================================================================
+   PRICING CARD
+============================================================================= */
+
+.pricing-card {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8);
+    text-align: center;
+    transition: all var(--transition-normal) var(--ease-in-out);
+}
+
+.pricing-card.featured {
+    border-color: var(--color-primary-500);
+    box-shadow: var(--shadow-xl);
+    transform: scale(1.02);
+}
+
+.pricing-card.featured .pricing-badge {
+    background-color: var(--color-primary-600);
+    color: var(--color-neutral-0);
+    padding: var(--space-1) var(--space-4);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-4);
+    display: inline-block;
+}
+
+.pricing-title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.pricing-price {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-extrabold);
+    color: var(--color-primary-600);
+    margin-bottom: var(--space-1);
+}
+
+.pricing-period {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-6);
+}
+
+.pricing-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-6);
+    text-align: left;
+}
+
+.pricing-features li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.pricing-features li:last-child {
+    border-bottom: none;
+}
+
+.pricing-features li i {
+    color: var(--color-success-500);
+}
+
+/* =============================================================================
+   RESPONSIVE ADJUSTMENTS
+============================================================================= */
+
+@media (max-width: 768px) {
+    .card-body {
+        padding: var(--space-4);
+    }
+    
+    .course-card,
+    .testimonial-card,
+    .stat-card {
+        padding: var(--space-4);
+    }
+    
+    .pricing-card {
+        padding: var(--space-5);
+    }
+    
+    .stat-card-number {
+        font-size: var(--font-size-2xl);
+    }
+}

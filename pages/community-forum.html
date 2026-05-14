@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Community Forum | EduBridge BD</title>
+    <meta name="description" content="Connect with fellow students, share experiences, ask questions, and build your study abroad community.">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/idp-style.css">
+    <link rel="stylesheet" href="../assets/css/new-features.css">
+    <style>
+        .forum-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 24px;
+        }
+        .post-card {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            border: 1px solid rgba(0,0,0,0.04);
+            margin-bottom: 16px;
+            transition: all 0.3s;
+        }
+        .post-card:hover {
+            border-color: rgba(99,102,241,0.2);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .post-header {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: white;
+        }
+        .post-meta .post-author { font-size: 14px; font-weight: 600; }
+        .post-meta .post-time { font-size: 12px; color: var(--text-muted); }
+        .post-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0 0 8px;
+            cursor: pointer;
+        }
+        .post-title:hover { color: var(--primary); }
+        .post-body {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .post-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .post-actions {
+            display: flex;
+            gap: 20px;
+            padding-top: 12px;
+            border-top: 1px solid #f1f5f9;
+        }
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s;
+            background: none;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+        .post-action:hover { color: var(--primary); }
+        .post-action.liked { color: #ef4444; }
+        .new-post-btn {
+            position: fixed;
+            bottom: 100px;
+            right: 24px;
+            z-index: 100;
+        }
+        .sidebar-widget {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 20px;
+            border: 1px solid rgba(0,0,0,0.04);
+            margin-bottom: 16px;
+        }
+        .sidebar-widget h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            margin: 0 0 12px;
+        }
+        .trending-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f8fafc;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .trending-item:hover { padding-left: 4px; }
+        .trending-item .trend-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: rgba(99,102,241,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .trending-item .trend-text { font-size: 13px; color: var(--text-primary); font-weight: 500; }
+        .online-user {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+        }
+        .online-user .online-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4ade80;
+        }
+        .online-user span { font-size: 13px; color: var(--text-secondary); }
+
+        /* New Post Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 9000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: fadeInUp 0.3s ease;
+        }
+        @media (max-width: 900px) { .forum-layout { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="feature-page">
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-brand">
+            <a href="../index.html" style="display: flex; align-items: center; text-decoration: none; cursor: pointer;">
+                <div class="logo-icon">
+                    <img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image" style="width:90px;height:90px;">
+                </div>
+                <div class="brand-text">
+                    <span class="logo" style="font-size:2rem;font-weight:800;color:#005A9C;">EduBridge BD</span>
+                    <span class="tagline" style="font-size:1rem;color:#6C757D;">Bridge to Global Education</span>
+                </div>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="study-abroad-steps.html" class="nav-link">Study abroad steps</a></li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link">Study destinations <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="study-in-usa.html"><i class="fas fa-flag-usa"></i> Study in USA</a>
+                    <a href="study-in-uk.html"><i class="fas fa-flag"></i> Study in UK</a>
+                    <a href="study-in-canada.html"><i class="fas fa-leaf"></i> Study in Canada</a>
+                    <a href="study-in-australia.html"><i class="fas fa-globe-oceania"></i> Study in Australia</a>
+                    <a href="destinations.html"><i class="fas fa-globe"></i> All Destinations</a>
+                </div>
+            </li>
+            <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Find a course</a></li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link">IELTS <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="what-is-ielts.html"><i class="fas fa-question-circle"></i> What is IELTS?</a>
+                    <a href="why-edubridge-ielts.html"><i class="fas fa-star"></i> Why EduBridge IELTS?</a>
+                    <a href="ielts-preparation.html"><i class="fas fa-graduation-cap"></i> IELTS Preparation</a>
+                </div>
+            </li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link active">Student Essentials <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu mega-dropdown student-essentials">
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-bullseye"></i> Planning Tools</h4>
+                        <a href="document-checklist.html"><i class="fas fa-clipboard-list"></i> Document Checklist</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-money-bill-wave"></i> Funding & Scholarships</h4>
+                        <a href="scholarship-finder.html"><i class="fas fa-search-dollar"></i> Scholarship Finder</a>
+                        <a href="application-tracker.html"><i class="fas fa-tasks"></i> Application Tracker</a>
+                        <a href="scholarships.html"><i class="fas fa-graduation-cap"></i> All Scholarships</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-university"></i> University Selection</h4>
+                        <a href="university-matcher.html"><i class="fas fa-university"></i> University Matcher</a>
+                        <a href="find-courses.html"><i class="fas fa-search"></i> Find Courses</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-robot"></i> Smart Assistance</h4>
+                        </div>
+                </div>
+            </li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <button class="btn-secondary" onclick="openWishlist()" title="Wishlist">
+                <i class="fas fa-heart"></i> <span class="wishlist-count">0</span>
+            </button>
+            <button class="btn-secondary" onclick="openLogin()" title="Login">
+                <i class="fas fa-user-circle"></i> Login
+            </button>
+            <button class="btn-primary" onclick="openSignup()" title="Get Started">
+                <i class="fas fa-rocket"></i> GET STARTED
+            </button>
+            
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="feature-container">
+
+    <div class="feature-header animate-in">
+        <div class="badge"><i class="fas fa-users"></i> Community Forum</div>
+        <h1>Student <span>Community Forum</span></h1>
+        <p>Connect with fellow students, share experiences, ask questions, and get advice from those who've been there.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row animate-in animate-delay-1">
+        <div class="stat-mini-card">
+            <div class="stat-icon" style="background:rgba(99,102,241,0.1);color:#6366f1;"><i class="fas fa-comments"></i></div>
+            <div class="stat-value">156</div>
+            <div class="stat-label">Discussions</div>
+        </div>
+        <div class="stat-mini-card">
+            <div class="stat-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><i class="fas fa-users"></i></div>
+            <div class="stat-value">1,240</div>
+            <div class="stat-label">Members</div>
+        </div>
+        <div class="stat-mini-card">
+            <div class="stat-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-reply-all"></i></div>
+            <div class="stat-value">3,567</div>
+            <div class="stat-label">Replies</div>
+        </div>
+        <div class="stat-mini-card">
+            <div class="stat-icon" style="background:rgba(14,165,233,0.1);color:#0ea5e9;"><i class="fas fa-circle-dot"></i></div>
+            <div class="stat-value">23</div>
+            <div class="stat-label">Online Now</div>
+        </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="tabs-container animate-in animate-delay-1">
+        <button class="tab-btn active" onclick="filterPosts('all', this)">🌟 All</button>
+        <button class="tab-btn" onclick="filterPosts('visa', this)">🛂 Visa Experiences</button>
+        <button class="tab-btn" onclick="filterPosts('admission', this)">🎓 Admissions</button>
+        <button class="tab-btn" onclick="filterPosts('ielts', this)">📝 IELTS</button>
+        <button class="tab-btn" onclick="filterPosts('life', this)">🏠 Student Life</button>
+        <button class="tab-btn" onclick="filterPosts('career', this)">💼 Career</button>
+    </div>
+
+    <div class="forum-layout">
+        <!-- Posts -->
+        <div id="postsContainer" class="animate-in animate-delay-2">
+            <!-- Dynamic posts -->
+        </div>
+
+        <!-- Sidebar -->
+        <div class="animate-in animate-delay-3">
+            <div class="sidebar-widget">
+                <h4><i class="fas fa-fire" style="color:#ef4444;margin-right:6px;"></i>Trending Topics</h4>
+                <div>
+                    <div class="trending-item"><span class="trend-num">1</span><span class="trend-text">UK visa processing delays 2026</span></div>
+                    <div class="trending-item"><span class="trend-num">2</span><span class="trend-text">Best affordable cities in Canada</span></div>
+                    <div class="trending-item"><span class="trend-num">3</span><span class="trend-text">IELTS Writing Task 2 templates</span></div>
+                    <div class="trending-item"><span class="trend-num">4</span><span class="trend-text">Fall 2026 scholarship deadlines</span></div>
+                    <div class="trending-item"><span class="trend-num">5</span><span class="trend-text">Part-time job tips for students</span></div>
+                </div>
+            </div>
+
+            <div class="sidebar-widget">
+                <h4><i class="fas fa-circle-dot" style="color:#4ade80;margin-right:6px;"></i>Online Now (23)</h4>
+                <div>
+                    <div class="online-user"><div class="online-dot"></div><span>Sharmin A.</span></div>
+                    <div class="online-user"><div class="online-dot"></div><span>Ruhena K.</span></div>
+                    <div class="online-user"><div class="online-dot"></div><span>Tawhida H.</span></div>
+                    <div class="online-user"><div class="online-dot"></div><span>Riya M.</span></div>
+                    <div class="online-user"><div class="online-dot"></div><span>Ahmed R.</span></div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-top:8px;">+18 more online</div>
+                </div>
+            </div>
+
+            <div class="sidebar-widget">
+                <h4><i class="fas fa-tag" style="color:var(--primary);margin-right:6px;"></i>Popular Tags</h4>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    <span class="tag tag-primary">#visa</span>
+                    <span class="tag tag-success">#ielts</span>
+                    <span class="tag tag-warning">#scholarship</span>
+                    <span class="tag tag-info">#canada</span>
+                    <span class="tag tag-danger">#usa</span>
+                    <span class="tag tag-primary">#uk</span>
+                    <span class="tag tag-success">#admission</span>
+                    <span class="tag tag-warning">#sop</span>
+                    <span class="tag tag-info">#housing</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- New Post Button -->
+<div class="new-post-btn">
+    <button class="btn-primary-feat" style="border-radius:99px;padding:16px 24px;font-size:15px;" onclick="openPostModal()">
+        <i class="fas fa-plus"></i> New Post
+    </button>
+</div>
+
+<!-- New Post Modal -->
+<div class="modal-overlay" id="postModal">
+    <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+            <h3 style="font-family:'Outfit';font-size:20px;font-weight:700;margin:0;">Create New Post</h3>
+            <button onclick="closePostModal()" style="background:none;border:none;font-size:20px;color:var(--text-muted);cursor:pointer;"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="form-group">
+            <label>Title</label>
+            <input type="text" class="form-control" placeholder="What's your question or topic?">
+        </div>
+        <div class="form-group">
+            <label>Category</label>
+            <select class="form-control">
+                <option>Visa Experiences</option>
+                <option>Admissions</option>
+                <option>IELTS</option>
+                <option>Student Life</option>
+                <option>Career</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Your Post</label>
+            <textarea class="form-control" rows="5" placeholder="Share your experience or ask a question..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>Tags</label>
+            <input type="text" class="form-control" placeholder="#visa #canada #scholarship">
+        </div>
+        <div style="display:flex;gap:12px;justify-content:flex-end;">
+            <button class="btn-secondary-feat" onclick="closePostModal()">Cancel</button>
+            <button class="btn-primary-feat" onclick="closePostModal()"><i class="fas fa-paper-plane"></i> Post</button>
+        </div>
+    </div>
+</div>
+
+<script src="../assets/js/chatbot.js?v=4.0"></script>
+
+<script>
+    const posts = [
+        { id:1, category:'visa', author:'Ruhena K.', avatar:'R', color:'#6366f1', time:'2 hours ago', title:'My UK Tier 4 Visa Experience — Tips for Bangladeshi Students', body:'Just got my UK student visa approved after 3 weeks! Here are my tips:\n\n1. Make sure your CAS is correct — double check every detail\n2. Bank statements should show funds for at least 28 consecutive days\n3. Bring original documents to biometrics\n4. The interview was surprisingly casual — just be honest about your plans\n\nFeel free to ask questions!', tags:['#visa','#uk','#tier4'], likes:45, replies:12, views:234, pinned:true },
+        { id:2, category:'ielts', author:'Sharmin A.', avatar:'S', color:'#10b981', time:'5 hours ago', title:'How I Went from Band 5.5 to 7.5 in 3 Months', body:'I want to share my IELTS journey. I started with 5.5 overall and after 3 months of dedicated practice, I scored 7.5! My strategy:\n\n• Used Cambridge practice tests exclusively\n• Watched BBC documentaries every day for listening\n• Wrote 2 essays daily for writing\n• Practiced speaking with a study partner for 30 mins daily', tags:['#ielts','#tips','#success'], likes:89, replies:24, views:567 },
+        { id:3, category:'life', author:'Ahmed R.', avatar:'A', color:'#f59e0b', time:'1 day ago', title:'Best Affordable Neighborhoods in Toronto for Students', body:'Been living in Toronto for 6 months now. Here are the most affordable areas:\n\n1. Scarborough — cheapest rents, good transit\n2. North York — moderate price, close to York U\n3. Mississauga — great for families, near UTM\n\nAverage rent: CAD 800-1200/month for a shared apartment. DM me if you need help finding housing!', tags:['#canada','#toronto','#housing'], likes:34, replies:18, views:189 },
+        { id:4, category:'admission', author:'Tawhida H.', avatar:'T', color:'#0ea5e9', time:'2 days ago', title:'Got Into MIT with Full Scholarship — My Application Timeline', body:'Super excited to share that I got accepted to MIT Computer Science with full funding! Here\'s my timeline:\n\n• Aug 2025: Started GRE prep\n• Oct 2025: Finalized SOP with 7 revisions\n• Nov 2025: Got LORs from 3 professors\n• Dec 2025: Submitted application\n• Feb 2026: Received acceptance!\n\nKey tip: Start your SOP early and get multiple reviews.', tags:['#admission','#mit','#scholarship'], likes:156, replies:45, views:1234 },
+        { id:5, category:'career', author:'Riya M.', avatar:'R', color:'#ec4899', time:'3 days ago', title:'Part-Time Job Tips for International Students in Australia', body:'Finding part-time work in Australia as an international student:\n\n1. Apply on Seek and Indeed\n2. Uni career center posts exclusive listings\n3. Food delivery (UberEats) is flexible\n4. Tutoring pays $30-50/hr\n5. Remember: 48 hrs/fortnight limit during semester\n\nI\'m currently working as a campus tour guide — $28/hr!', tags:['#australia','#jobs','#career'], likes:67, replies:21, views:445 },
+        { id:6, category:'visa', author:'Farhan Z.', avatar:'F', color:'#8b5cf6', time:'4 days ago', title:'Canada Study Permit Processing Time — Feb 2026 Update', body:'Applied for my Canada study permit on January 5, 2026. Got approval on February 8 — exactly 34 days!\n\nCountry: Bangladesh\nProgram: MSc Computer Science at UBC\nBiometrics: January 12\n\nTip: Apply through the GCKey portal, not the paper application. Much faster!', tags:['#canada','#visa','#studypermit'], likes:28, replies:9, views:156 },
+    ];
+
+    function renderPosts(filter = 'all') {
+        const container = document.getElementById('postsContainer');
+        const filtered = filter === 'all' ? posts : posts.filter(p => p.category === filter);
+
+        container.innerHTML = filtered.map(p => `
+            <div class="post-card">
+                ${p.pinned ? '<div style="margin-bottom:8px;"><span class="tag tag-primary"><i class="fas fa-thumbtack"></i> Pinned</span></div>' : ''}
+                <div class="post-header">
+                    <div class="post-avatar" style="background:${p.color};">${p.avatar}</div>
+                    <div class="post-meta">
+                        <div class="post-author">${p.author}</div>
+                        <div class="post-time">${p.time}</div>
+                    </div>
+                </div>
+                <h3 class="post-title">${p.title}</h3>
+                <div class="post-body">${p.body.replace(/\n/g,'<br>')}</div>
+                <div class="post-tags">
+                    ${p.tags.map(t => `<span class="tag tag-${t.includes('visa')?'danger':t.includes('ielts')?'success':t.includes('canada')?'info':t.includes('admission')?'primary':'warning'}">${t}</span>`).join('')}
+                </div>
+                <div class="post-actions">
+                    <button class="post-action" onclick="this.classList.toggle('liked')"><i class="fas fa-heart"></i> ${p.likes}</button>
+                    <button class="post-action"><i class="fas fa-comment"></i> ${p.replies} replies</button>
+                    <button class="post-action"><i class="fas fa-eye"></i> ${p.views}</button>
+                    <button class="post-action" style="margin-left:auto;"><i class="fas fa-share"></i> Share</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function filterPosts(category, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPosts(category);
+    }
+
+    function openPostModal() { document.getElementById('postModal').classList.add('open'); }
+    function closePostModal() { document.getElementById('postModal').classList.remove('open'); }
+
+    renderPosts();
+</script>
+</body>
+</html>
+
+
+

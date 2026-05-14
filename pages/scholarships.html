@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Scholarships - EduBridge Bangladesh</title>
+    <meta name="description" content="Explore comprehensive scholarship opportunities for international students. Find funding for your study abroad journey.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root { 
+            --primary: #6366f1; 
+            --primary-dark: #4f46e5; 
+            --primary-light: #818cf8;
+            --secondary: #10b981; 
+            --accent: #f59e0b; 
+            --surface: #ffffff; 
+            --background: #f8fafc; 
+            --text: #0f172a; 
+            --text-secondary: #475569;
+            --text-muted: #94a3b8; 
+            --border: #e2e8f0; 
+            --success: #22c55e; 
+            --warning: #f59e0b; 
+            --danger: #ef4444; 
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--background); color: var(--text); line-height: 1.6; }
+        
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #d946ef);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+        }
+        
+        .brand-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+        
+        .brand-tagline {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+        }
+        
+        .nav-link {
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .nav-link:hover {
+            background: rgba(99, 102, 241, 0.08);
+            color: var(--primary);
+        }
+        
+        .nav-link.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .btn-nav {
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-nav-outline {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 2px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .btn-nav-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-nav-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+        
+        .btn-nav-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+        }
+        
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2e1065 0%, #4c1d95 50%, #7c3aed 100%);
+            padding: 100px 24px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(139, 92, 246, 0.3) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(139, 92, 246, 0.3);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            border-radius: 50px;
+            margin-bottom: 24px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #c4b5fd;
+        }
+        
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #c4b5fd;
+            border-radius: 50%;
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            padding: 20px 32px;
+            min-width: 120px;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #c4b5fd;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-hero {
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        
+        .btn-hero-primary {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+        }
+        
+        .btn-hero-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+        
+        .btn-hero-secondary {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .btn-hero-secondary:hover {
+            background: rgba(255,255,255,0.25);
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        
+        .section-header .overline {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+            display: block;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+        
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Categories */
+        .categories-section {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        
+        .category-card {
+            background: linear-gradient(135deg, var(--surface) 0%, #f8fafc 100%);
+            border-radius: 20px;
+            padding: 32px 24px;
+            border: 2px solid var(--border);
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 25px 50px rgba(99, 102, 241, 0.15);
+        }
+        
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+        
+        .category-card:nth-child(1) .category-icon { background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #2563eb; }
+        .category-card:nth-child(2) .category-icon { background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #16a34a; }
+        .category-card:nth-child(3) .category-icon { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #d97706; }
+        .category-card:nth-child(4) .category-icon { background: linear-gradient(135deg, #fce7f3, #fbcfe8); color: #db2777; }
+        
+        .category-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        
+        .category-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        
+        .category-count {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        /* Featured Section */
+        .featured-section {
+            background: linear-gradient(135deg, #1e1b4b, #312e81);
+        }
+        
+        .featured-section .section-header h2 {
+            color: white;
+        }
+        
+        .featured-section .section-header p {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .featured-section .overline {
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+        
+        .featured-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 36px;
+            border: 2px solid rgba(255,255,255,0.15);
+            transition: all 0.3s;
+        }
+        
+        .featured-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+        
+        .featured-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .featured-flag {
+            background: linear-gradient(135deg, #012169, #C8102E);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+        
+        .featured-badge {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            background: var(--secondary);
+            color: white;
+            text-transform: uppercase;
+        }
+        
+        .featured-card h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .featured-card .provider {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 24px;
+        }
+        
+        .featured-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        
+        .featured-detail {
+            background: rgba(255,255,255,0.1);
+            padding: 18px;
+            border-radius: 14px;
+        }
+        
+        .featured-detail .label {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            display: block;
+        }
+        
+        .featured-detail .value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .featured-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .featured-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Scholarships Grid */
+        .scholarships-section {
+            background: var(--background);
+        }
+        
+        .scholarships-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        
+        .scholarships-header h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+        }
+        
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-tab {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 2px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .scholarships-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .scholarship-card {
+            background: var(--surface);
+            border-radius: 20px;
+            border: 2px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .scholarship-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 25px 50px rgba(99, 102, 241, 0.15);
+        }
+        
+        .card-header {
+            padding: 24px 24px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .card-flag {
+            font-size: 2.5rem;
+        }
+        
+        .card-badge {
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .badge-government { background: #dbeafe; color: #2563eb; }
+        .badge-university { background: #dcfce7; color: #16a34a; }
+        .badge-private { background: #fef3c7; color: #d97706; }
+        .badge-merit { background: #fce7f3; color: #db2777; }
+        
+        .card-content {
+            padding: 0 24px 24px;
+        }
+        
+        .card-content h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        
+        .card-content .provider {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+        
+        .card-details {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+        
+        .detail-row .label { color: var(--text-muted); }
+        .detail-row .value { font-weight: 600; color: var(--text); }
+        .detail-row .value.highlight { color: var(--success); }
+        
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .tag {
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #e0e7ff;
+            color: var(--primary-dark);
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn-card {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-card.outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--border);
+        }
+        
+        .btn-card.outline:hover {
+            border-color: var(--primary);
+            background: #eef2ff;
+        }
+        
+        .btn-card.primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-card.primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: var(--surface);
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        
+        .cta-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-cta {
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-cta.primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-cta.primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-cta.secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-cta.secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            padding: 60px 0 24px;
+            color: #94a3b8;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+        
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 12px;
+        }
+        
+        .footer-column h4 {
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #1e293b;
+            padding-top: 24px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .categories-grid { grid-template-columns: repeat(2, 1fr); }
+            .scholarships-grid { grid-template-columns: repeat(2, 1fr); }
+            .featured-grid { grid-template-columns: 1fr; }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu, .nav-actions { display: none; }
+            .mobile-toggle { display: flex; }
+            .categories-grid { grid-template-columns: 1fr; }
+            .scholarships-grid { grid-template-columns: 1fr; }
+            .featured-details { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-stats { gap: 16px; }
+            .stat-item { padding: 16px 24px; min-width: 100px; }
+        }
+        
+        /* Mobile menu */
+        .nav-menu.mobile-open {
+            display: flex;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            flex-direction: column;
+            padding: 16px 24px;
+            gap: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-brand">
+            <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="brand-text">
+                <span class="brand-name">EduBridge BD</span>
+                <span class="brand-tagline">Bridge to Global Education</span>
+            </div>
+        </a>
+
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="dashboard.html" class="nav-link"><i class="fas fa-th-large"></i> Dashboard</a></li>
+            <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Courses</a></li>
+            <li><a href="university-matcher.html" class="nav-link"><i class="fas fa-university"></i> Universities</a></li>
+            <li><a href="scholarships.html" class="nav-link active"><i class="fas fa-coins"></i> Scholarships</a></li>
+            <li><a href="document-checklist.html" class="nav-link"><i class="fas fa-clipboard-list"></i> Checklist</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <a href="login.html" class="btn-nav btn-nav-outline"><i class="fas fa-user"></i> Login</a>
+            <a href="signup.html" class="btn-nav btn-nav-primary"><i class="fas fa-rocket"></i> Get Started</a>
+        </div>
+
+        <div class="mobile-toggle" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="dot"></span>
+            <span>Fund Your Education</span>
+            <span class="dot"></span>
+        </div>
+        
+        <h1>All Scholarships</h1>
+        <p>Discover comprehensive scholarship opportunities for international students from around the world</p>
+        
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Scholarships</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">50+</span>
+                <span class="stat-label">Countries</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">$100M+</span>
+                <span class="stat-label">Funding</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">98%</span>
+                <span class="stat-label">Success</span>
+            </div>
+        </div>
+        
+        <div class="hero-buttons">
+            <a href="#scholarships" class="btn-hero btn-hero-primary">
+                Browse Scholarships <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="scholarship-finder.html" class="btn-hero btn-hero-secondary">
+                <i class="fas fa-search"></i> Use Finder Tool
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="section categories-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="overline">Scholarship Types</span>
+            <h2>Browse by Category</h2>
+            <p>Find scholarships that match your profile and goals</p>
+        </div>
+        
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-landmark"></i></div>
+                <h3>Government Scholarships</h3>
+                <p>Funded by national governments</p>
+                <span class="category-count">50+ Scholarships</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>University Scholarships</h3>
+                <p>Directly from institutions</p>
+                <span class="category-count">200+ Scholarships</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-trophy"></i></div>
+                <h3>Merit-Based</h3>
+                <p>For academic excellence</p>
+                <span class="category-count">150+ Scholarships</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <h3>Need-Based</h3>
+                <p>Financial assistance programs</p>
+                <span class="category-count">100+ Scholarships</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Scholarships -->
+<section class="section featured-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="overline">Top Opportunities</span>
+            <h2>Featured Scholarships</h2>
+            <p>Most popular and high-value scholarships for international students</p>
+        </div>
+        
+        <div class="featured-grid">
+            <div class="featured-card">
+                <div class="featured-header">
+                    <span class="featured-flag">🇬🇧 UK</span>
+                    <span class="featured-badge">Full Funding</span>
+                </div>
+                <h3>Chevening Scholarship</h3>
+                <p class="provider">UK Government</p>
+                <div class="featured-details">
+                    <div class="featured-detail">
+                        <span class="label">Value</span>
+                        <span class="value">Full Tuition + Living</span>
+                    </div>
+                    <div class="featured-detail">
+                        <span class="label">Level</span>
+                        <span class="value">Master's Degree</span>
+                    </div>
+                    <div class="featured-detail">
+                        <span class="label">Deadline</span>
+                        <span class="value">November 2026</span>
+                    </div>
+                    <div class="featured-detail">
+                        <span class="label">Fields</span>
+                        <span class="value">All Subjects</span>
+                    </div>
+                </div>
+                <a href="scholarship-finder.html" class="featured-btn">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="featured-card">
+                <div class="featured-header">
+                    <span class="featured-flag" style="background: linear-gradient(135deg, #3C3B6E, #B22234);">🇺🇸 USA</span>
+                    <span class="featured-badge">Full Funding</span>
+                </div>
+                <h3>Fulbright Program</h3>
+                <p class="provider">US Department of State</p>
+                <div class="featured-details">
+                    <div class="featured-detail">
+                        <span class="label">Value</span>
+                        <span class="value">Full Scholarship</span>
+                    </div>
+                    <div class="featured-detail">
+                        <span class="label">Level</span>
+                        <span class="value">Graduate Studies</span>
+                    </div>
+                    <div class="featured-detail">
+                        <span class="label">Deadline</span>
+                        <span class="value">February 2026</span>
+                    </div>
+                    <div class="featured-detail">
+                        <span class="label">Fields</span>
+                        <span class="value">All Subjects</span>
+                    </div>
+                </div>
+                <a href="scholarship-finder.html" class="featured-btn">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- All Scholarships Section -->
+<section id="scholarships" class="section scholarships-section">
+    <div class="container">
+        <div class="scholarships-header">
+            <h2>All Scholarships</h2>
+            <div class="filter-tabs">
+                <button class="filter-tab active">All</button>
+                <button class="filter-tab">🇺🇸 USA</button>
+                <button class="filter-tab">🇬🇧 UK</button>
+                <button class="filter-tab">🇨🇦 Canada</button>
+                <button class="filter-tab">🇦🇺 Australia</button>
+                <button class="filter-tab">🇩🇪 Germany</button>
+            </div>
+        </div>
+        
+        <div class="scholarships-grid">
+            <!-- Scholarship 1 -->
+            <div class="scholarship-card">
+                <div class="card-header">
+                    <span class="card-flag">🇬🇧</span>
+                    <span class="card-badge badge-government">Government</span>
+                </div>
+                <div class="card-content">
+                    <h3>Commonwealth Scholarship</h3>
+                    <p class="provider">Commonwealth Scholarship Commission</p>
+                    <div class="card-details">
+                        <div class="detail-row"><span class="label">Value:</span><span class="value highlight">Full Funding</span></div>
+                        <div class="detail-row"><span class="label">Level:</span><span class="value">PhD</span></div>
+                        <div class="detail-row"><span class="label">Deadline:</span><span class="value">December 2026</span></div>
+                    </div>
+                    <div class="card-tags">
+                        <span class="tag">All Fields</span>
+                        <span class="tag">Developing Countries</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-card outline"><i class="fas fa-info-circle"></i> Details</button>
+                        <button class="btn-card primary"><i class="fas fa-paper-plane"></i> Apply</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scholarship 2 -->
+            <div class="scholarship-card">
+                <div class="card-header">
+                    <span class="card-flag">🇦🇺</span>
+                    <span class="card-badge badge-government">Government</span>
+                </div>
+                <div class="card-content">
+                    <h3>Australia Awards</h3>
+                    <p class="provider">Australian Government</p>
+                    <div class="card-details">
+                        <div class="detail-row"><span class="label">Value:</span><span class="value highlight">Full Scholarship</span></div>
+                        <div class="detail-row"><span class="label">Level:</span><span class="value">Master's</span></div>
+                        <div class="detail-row"><span class="label">Deadline:</span><span class="value">April 2026</span></div>
+                    </div>
+                    <div class="card-tags">
+                        <span class="tag">All Fields</span>
+                        <span class="tag">Leadership</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-card outline"><i class="fas fa-info-circle"></i> Details</button>
+                        <button class="btn-card primary"><i class="fas fa-paper-plane"></i> Apply</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scholarship 3 -->
+            <div class="scholarship-card">
+                <div class="card-header">
+                    <span class="card-flag">🇩🇪</span>
+                    <span class="card-badge badge-government">Government</span>
+                </div>
+                <div class="card-content">
+                    <h3>DAAD Scholarship</h3>
+                    <p class="provider">German Academic Exchange</p>
+                    <div class="card-details">
+                        <div class="detail-row"><span class="label">Value:</span><span class="value highlight">€934/month</span></div>
+                        <div class="detail-row"><span class="label">Level:</span><span class="value">Master's/PhD</span></div>
+                        <div class="detail-row"><span class="label">Deadline:</span><span class="value">October 2026</span></div>
+                    </div>
+                    <div class="card-tags">
+                        <span class="tag">All Fields</span>
+                        <span class="tag">Research</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-card outline"><i class="fas fa-info-circle"></i> Details</button>
+                        <button class="btn-card primary"><i class="fas fa-paper-plane"></i> Apply</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scholarship 4 -->
+            <div class="scholarship-card">
+                <div class="card-header">
+                    <span class="card-flag">🇨🇦</span>
+                    <span class="card-badge badge-university">University</span>
+                </div>
+                <div class="card-content">
+                    <h3>Vanier Canada Graduate</h3>
+                    <p class="provider">Canadian Government</p>
+                    <div class="card-details">
+                        <div class="detail-row"><span class="label">Value:</span><span class="value highlight">CAD $50,000/year</span></div>
+                        <div class="detail-row"><span class="label">Level:</span><span class="value">PhD</span></div>
+                        <div class="detail-row"><span class="label">Deadline:</span><span class="value">November 2026</span></div>
+                    </div>
+                    <div class="card-tags">
+                        <span class="tag">Research</span>
+                        <span class="tag">3 Years</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-card outline"><i class="fas fa-info-circle"></i> Details</button>
+                        <button class="btn-card primary"><i class="fas fa-paper-plane"></i> Apply</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scholarship 5 -->
+            <div class="scholarship-card">
+                <div class="card-header">
+                    <span class="card-flag">🇯🇵</span>
+                    <span class="card-badge badge-government">Government</span>
+                </div>
+                <div class="card-content">
+                    <h3>MEXT Scholarship</h3>
+                    <p class="provider">Japanese Government</p>
+                    <div class="card-details">
+                        <div class="detail-row"><span class="label">Value:</span><span class="value highlight">Full Funding</span></div>
+                        <div class="detail-row"><span class="label">Level:</span><span class="value">All Levels</span></div>
+                        <div class="detail-row"><span class="label">Deadline:</span><span class="value">April 2026</span></div>
+                    </div>
+                    <div class="card-tags">
+                        <span class="tag">All Fields</span>
+                        <span class="tag">Japanese Language</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-card outline"><i class="fas fa-info-circle"></i> Details</button>
+                        <button class="btn-card primary"><i class="fas fa-paper-plane"></i> Apply</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scholarship 6 -->
+            <div class="scholarship-card">
+                <div class="card-header">
+                    <span class="card-flag">🇳🇱</span>
+                    <span class="card-badge badge-merit">Merit</span>
+                </div>
+                <div class="card-content">
+                    <h3>Holland Scholarship</h3>
+                    <p class="provider">Dutch Government</p>
+                    <div class="card-details">
+                        <div class="detail-row"><span class="label">Value:</span><span class="value highlight">€5,000</span></div>
+                        <div class="detail-row"><span class="label">Level:</span><span class="value">Bachelor's/Master's</span></div>
+                        <div class="detail-row"><span class="label">Deadline:</span><span class="value">May 2026</span></div>
+                    </div>
+                    <div class="card-tags">
+                        <span class="tag">Non-EU Students</span>
+                        <span class="tag">One-time</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-card outline"><i class="fas fa-info-circle"></i> Details</button>
+                        <button class="btn-card primary"><i class="fas fa-paper-plane"></i> Apply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Need Help Finding Scholarships?</h2>
+            <p>Our scholarship experts can help you find the perfect funding opportunity for your study abroad journey.</p>
+            <div class="cta-buttons">
+                <a href="scholarship-finder.html" class="btn-cta primary"><i class="fas fa-search"></i> Use Scholarship Finder</a>
+                <a href="contact.html" class="btn-cta secondary"><i class="fas fa-phone"></i> Talk to Expert</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>EduBridge BD</h3>
+                <p>Your trusted partner for scholarship and study abroad success.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Tools</h4>
+                <ul>
+                    <li><a href="scholarships.html">All Scholarships</a></li>
+                    <li><a href="scholarship-finder.html">Scholarship Finder</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Destinations</h4>
+                <ul>
+                    <li><a href="study-in-usa.html">United States</a></li>
+                    <li><a href="study-in-uk.html">United Kingdom</a></li>
+                    <li><a href="study-in-canada.html">Canada</a></li>
+                    <li><a href="study-in-australia.html">Australia</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EduBridge Bangladesh. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function toggleMobileMenu() {
+        document.getElementById('navMenu').classList.toggle('mobile-open');
+    }
+    
+    // Filter tabs functionality
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
+
+</body>
+</html>
+
+
+
+
+

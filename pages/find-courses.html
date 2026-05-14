@@ -1,0 +1,2696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Courses - EduBridge Bangladesh | 2026</title>
+    <meta name="description" content="Search and find the perfect course from top universities worldwide. Compare programs, fees, and requirements.">
+    
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../assets/css/idp-style.css?v=2025.1.9">
+    <link rel="stylesheet" href="../assets/css/advanced-features.css?v=2025.1.9">
+    <link rel="stylesheet" href="../assets/css/study-destination-2025.css?v=2025.1.9">
+    <link rel="stylesheet" href="../assets/css/payment-modal.css?v=2025.1.9">
+    
+    <!-- Globe Hero Styles -->
+    <link rel="stylesheet" href="../assets/css/globe-hero.css?v=2025.1.9">
+    
+    <!-- Three.js for 3D Globe -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <style>
+        /* Find Courses 2025 Styles */
+        :root {
+            --fc-primary: #6366F1;
+            --fc-primary-dark: #4F46E5;
+            --fc-primary-light: #818CF8;
+            --fc-accent: #EC4899;
+            --fc-success: #10B981;
+            --fc-warning: #F59E0B;
+            --fc-surface: #FFFFFF;
+            --fc-background: #F9F9F9;
+            --fc-text: #0F172A;
+            --fc-text-muted: #64748B;
+        }
+
+        .find-courses-page {
+            background: var(--fc-background);
+            min-height: 100vh;
+        }
+
+        /* Globe Hero Overrides for Find Courses */
+        .find-courses-page .globe-hero {
+            min-height: 70vh;
+            padding-top: 100px;
+            padding-bottom: 80px;
+        }
+
+        .find-courses-page .globe-hero-stats {
+            display: none;
+        }
+
+        .find-courses-page .globe-scroll-indicator {
+            bottom: 1rem;
+        }
+
+        .find-courses-page .globe-hero-actions {
+            margin-bottom: 2rem;
+        }
+
+        /* Container */
+        .fc-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Search Section */
+        .fc-search-section {
+            padding: 3rem 0;
+            margin-top: -60px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .fc-search-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .fc-search-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .fc-search-header h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--fc-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .fc-search-header p {
+            color: var(--fc-text-muted);
+            font-size: 0.9375rem;
+        }
+
+        .fc-search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .fc-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .fc-form-group label {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--fc-text);
+        }
+
+        .fc-form-group input,
+        .fc-form-group select {
+            padding: 0.875rem 1rem;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            font-size: 0.9375rem;
+            color: var(--fc-text);
+            background: #F9F9F9;
+            transition: all 0.3s ease;
+        }
+
+        .fc-form-group input:focus,
+        .fc-form-group select:focus {
+            outline: none;
+            border-color: var(--fc-primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .fc-search-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-fc-search {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--fc-primary), var(--fc-primary-dark));
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-fc-search:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-fc-reset {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 1.5rem;
+            background: transparent;
+            color: var(--fc-text-muted);
+            font-size: 1rem;
+            font-weight: 600;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-fc-reset:hover {
+            border-color: var(--fc-primary);
+            color: var(--fc-primary);
+        }
+
+        /* Results Section */
+        .fc-results-section {
+            padding: 3rem 0;
+        }
+
+        .fc-results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .fc-results-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--fc-text);
+        }
+
+        .fc-results-count {
+            color: var(--fc-text-muted);
+            font-size: 0.9375rem;
+        }
+
+        .fc-results-count strong {
+            color: var(--fc-primary);
+        }
+
+        .fc-sort-select {
+            padding: 0.75rem 1rem;
+            border: 2px solid #E2E8F0;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            color: var(--fc-text);
+            background: white;
+            cursor: pointer;
+        }
+
+        /* Course Cards Grid */
+        .fc-courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .fc-course-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .fc-course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.12);
+        }
+
+        .fc-course-header {
+            padding: 1.25rem;
+            background: linear-gradient(135deg, var(--fc-primary) 0%, var(--fc-primary-dark) 100%);
+            color: white;
+            position: relative;
+        }
+
+        .fc-course-header.usa { background: linear-gradient(135deg, #1E40AF, #3B82F6); }
+        .fc-course-header.uk { background: linear-gradient(135deg, #7C3AED, #A855F7); }
+        .fc-course-header.canada { background: linear-gradient(135deg, #DC2626, #EF4444); }
+        .fc-course-header.australia { background: linear-gradient(135deg, #059669, #10B981); }
+        .fc-course-header.germany { background: linear-gradient(135deg, #D97706, #F59E0B); }
+        .fc-course-header.newzealand { background: linear-gradient(135deg, #0369A1, #0EA5E9); }
+
+        .fc-course-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.375rem 0.75rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .fc-course-header h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            padding-right: 80px;
+            color: #FFFFFF !important;
+        }
+
+        .fc-course-uni {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.95) !important;
+            font-weight: 500;
+        }
+
+        .fc-course-body {
+            padding: 1.25rem;
+        }
+
+        .fc-course-meta {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .fc-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8125rem;
+            color: var(--fc-text-muted);
+        }
+
+        .fc-meta-item i {
+            color: var(--fc-primary);
+            width: 16px;
+        }
+
+        .fc-course-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .fc-tag {
+            padding: 0.25rem 0.625rem;
+            background: #EEF2FF;
+            color: var(--fc-primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 6px;
+        }
+
+        .fc-course-description {
+            font-size: 0.8125rem;
+            color: var(--fc-text-muted);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .fc-course-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .fc-course-fee {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--fc-text);
+        }
+
+        .fc-course-fee small {
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: var(--fc-text-muted);
+        }
+
+        .fc-scholarship-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.2rem 0.5rem;
+            background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+            color: #059669;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            border-radius: 6px;
+            margin-top: 0.25rem;
+        }
+
+        .fc-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .fc-rating i { color: #F59E0B; font-size: 0.75rem; }
+        .fc-rating span { font-size: 0.75rem; color: var(--fc-text-muted); font-weight: 500; }
+
+        .fc-course-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-fc-view {
+            padding: 0.625rem 1rem;
+            background: linear-gradient(135deg, var(--fc-primary), var(--fc-primary-dark));
+            color: white;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-fc-view:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-fc-buy {
+            padding: 0.625rem 1rem;
+            background: linear-gradient(135deg, var(--fc-success), #059669);
+            color: white;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-fc-buy:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-fc-buy.enrolled {
+            background: #E0E7FF;
+            color: var(--fc-primary);
+            cursor: default;
+        }
+
+        .btn-fc-save {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F1F5F9;
+            color: var(--fc-text-muted);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-fc-save:hover,
+        .btn-fc-save.saved {
+            background: #FEE2E2;
+            color: #EF4444;
+        }
+
+        /* Stats Banner */
+        .fc-stats-banner {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .fc-stat-item {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border: 1px solid rgba(99,102,241,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .fc-stat-item:hover { transform: translateY(-3px); }
+
+        .fc-stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .fc-stat-number {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--fc-text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .fc-stat-label {
+            font-size: 0.8125rem;
+            color: var(--fc-text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* View Toggle */
+        .fc-view-toggle {
+            display: flex;
+            gap: 0.5rem;
+            background: #F1F5F9;
+            padding: 0.25rem;
+            border-radius: 10px;
+        }
+
+        .fc-view-btn {
+            padding: 0.5rem 0.75rem;
+            border: none;
+            background: transparent;
+            color: var(--fc-text-muted);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.875rem;
+        }
+
+        .fc-view-btn.active {
+            background: white;
+            color: var(--fc-primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* List View */
+        .fc-courses-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        .fc-courses-grid.list-view .fc-course-card {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+        }
+
+        .fc-courses-grid.list-view .fc-course-header {
+            border-radius: 20px 0 0 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .fc-courses-grid.list-view .fc-course-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .fc-courses-grid.list-view .fc-course-meta {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        /* Country flag emoji */
+        .fc-country-flag {
+            font-size: 1.25rem;
+            margin-right: 0.25rem;
+        }
+
+        /* Ranking badge on header */
+        .fc-ranking-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            background: rgba(255,255,255,0.25);
+            border-radius: 6px;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            backdrop-filter: blur(4px);
+        }
+
+        @media (max-width: 1024px) {
+            .fc-stats-banner { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .fc-stats-banner { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+            .fc-courses-grid.list-view .fc-course-card { grid-template-columns: 1fr; }
+            .fc-courses-grid.list-view .fc-course-header { border-radius: 20px 20px 0 0; }
+            .fc-courses-grid.list-view .fc-course-meta { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 480px) {
+            .fc-stats-banner { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Load More */
+        .fc-load-more {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .btn-fc-load {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: white;
+            color: var(--fc-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            border: 2px solid var(--fc-primary);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-fc-load:hover {
+            background: var(--fc-primary);
+            color: white;
+        }
+
+        /* Empty State */
+        .fc-empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 20px;
+        }
+
+        .fc-empty-state i {
+            font-size: 4rem;
+            color: #CBD5E1;
+            margin-bottom: 1.5rem;
+        }
+
+        .fc-empty-state h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--fc-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .fc-empty-state p {
+            color: var(--fc-text-muted);
+        }
+
+        /* Loading State */
+        .fc-loading {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .fc-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid #E2E8F0;
+            border-top-color: var(--fc-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Categories Section */
+        .fc-categories-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .fc-section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .fc-section-tag {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: linear-gradient(135deg, var(--fc-primary), var(--fc-accent));
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: 100px;
+            margin-bottom: 1rem;
+        }
+
+        .fc-section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--fc-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .fc-section-subtitle {
+            color: var(--fc-text-muted);
+            font-size: 1rem;
+        }
+
+        .fc-categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .fc-category-card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .fc-category-card:hover {
+            border-color: var(--fc-primary);
+            transform: translateY(-3px);
+        }
+
+        .fc-category-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin: 0 auto 1rem;
+        }
+
+        .fc-category-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--fc-text);
+            margin-bottom: 0.25rem;
+        }
+
+        .fc-category-card span {
+            font-size: 0.8125rem;
+            color: var(--fc-text-muted);
+        }
+
+        /* CTA Section */
+        .fc-cta-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, 
+                rgba(99, 102, 241, 0.95) 0%, 
+                rgba(124, 58, 237, 0.9) 50%, 
+                rgba(236, 72, 153, 0.85) 100%);
+            color: #FFFFFF !important;
+            text-align: center;
+        }
+
+        .fc-cta-section * {
+            color: inherit;
+        }
+
+        .fc-cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .fc-cta-content h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .fc-cta-content p {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.9) !important;
+            margin-bottom: 2rem;
+        }
+
+        .btn-fc-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: white;
+            color: var(--fc-primary) !important;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-fc-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        .fc-footer {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .fc-footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .fc-footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .fc-footer-brand h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .fc-footer-brand p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9375rem;
+        }
+
+        .fc-footer-column h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+
+        .fc-footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .fc-footer-column li {
+            margin-bottom: 0.75rem;
+        }
+
+        .fc-footer-column a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.9375rem;
+            transition: color 0.3s ease;
+        }
+
+        .fc-footer-column a:hover {
+            color: white;
+        }
+
+        .fc-footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.875rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Notification Toast */
+        .fc-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--fc-primary), var(--fc-primary-dark));
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            z-index: 99999;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .fc-toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="destination-page find-courses-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html" style="display: flex; align-items: center; text-decoration: none; cursor: pointer;">
+                    <div class="logo-icon">
+                        <img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image" style="width:90px;height:90px;">
+                    </div>
+                    <div class="brand-text">
+                        <span class="logo" style="font-size:2rem;font-weight:800;color:#005A9C;">EduBridge BD</span>
+                        <span class="tagline" style="font-size:1rem;color:#6C757D;">Bridge to Global Education</span>
+                    </div>
+                </a>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="study-abroad-steps.html" class="nav-link">Study abroad steps</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Study destinations <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="study-in-usa.html"><i class="fas fa-flag-usa"></i> Study in USA</a>
+                        <a href="study-in-uk.html"><i class="fas fa-flag"></i> Study in UK</a>
+                        <a href="study-in-canada.html"><i class="fas fa-leaf"></i> Study in Canada</a>
+                        <a href="study-in-australia.html"><i class="fas fa-globe-oceania"></i> Study in Australia</a>
+                        <a href="destinations.html"><i class="fas fa-globe"></i> All Destinations</a>
+                    </div>
+                </li>
+                <li><a href="find-courses.html" class="nav-link active"><i class="fas fa-search"></i> Find a course</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">IELTS <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="what-is-ielts.html"><i class="fas fa-question-circle"></i> What is IELTS?</a>
+                        <a href="why-edubridge-ielts.html"><i class="fas fa-star"></i> Why EduBridge IELTS?</a>
+                        <a href="ielts-preparation.html"><i class="fas fa-graduation-cap"></i> IELTS Preparation</a>
+                    </div>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Student Essentials <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu mega-dropdown student-essentials">
+                        <div class="dropdown-section">
+                            <h4><i class="fas fa-bullseye"></i> Planning Tools</h4>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4><i class="fas fa-money-bill-wave"></i> Funding & Scholarships</h4>
+                            <a href="scholarship-finder.html"><i class="fas fa-search-dollar"></i> Scholarship Finder</a>
+                            <a href="application-tracker.html"><i class="fas fa-tasks"></i> Application Tracker</a>
+                            <a href="scholarships.html"><i class="fas fa-graduation-cap"></i> All Scholarships</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4><i class="fas fa-university"></i> University Selection</h4>
+                            <a href="university-matcher.html"><i class="fas fa-university"></i> University Matcher</a>
+                            <a href="find-courses.html"><i class="fas fa-search"></i> Find Courses</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4><i class="fas fa-robot"></i> Smart Assistance</h4>
+                            </div>
+                    </div>
+                </li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="btn-secondary" onclick="openWishlist()" title="Wishlist">
+                    <i class="fas fa-heart"></i> <span class="wishlist-count">0</span>
+                </button>
+                <button class="btn-secondary" onclick="openLogin()" title="Login">
+                    <i class="fas fa-user-circle"></i> Login
+                </button>
+                <button class="btn-primary" onclick="openSignup()" title="Get Started">
+                    <i class="fas fa-rocket"></i> GET STARTED
+                </button>
+                
+                <!-- Mobile Menu Toggle -->
+                <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="mobile-menu-logo">
+                <div class="mobile-logo-icon">
+                    <img src="../assets/images/logo.png" alt="EduBridge Logo" class="mobile-logo-image">
+                </div>
+                <span>EduBridge BD</span>
+            </div>
+            <button class="mobile-menu-close" onclick="closeMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <ul class="mobile-menu-items">
+            <li class="mobile-menu-item">
+                <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="study-abroad-steps.html"><i class="fas fa-route"></i> Study Abroad Steps</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="destinations.html"><i class="fas fa-globe-americas"></i> Study Destinations</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="find-courses.html"><i class="fas fa-search"></i> Find a Course</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="what-is-ielts.html"><i class="fas fa-language"></i> IELTS</a>
+            </li>
+            <li class="mobile-menu-item">
+            </li>
+            <li class="mobile-menu-item">
+                <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Hero Section with 3D Globe -->
+    <section class="globe-hero">
+        <!-- Background Effects -->
+        <div class="globe-hero-overlay"></div>
+        <div class="globe-hero-blur blur-1"></div>
+        <div class="globe-hero-blur blur-2"></div>
+        
+        <!-- 3D Globe Canvas -->
+        <div class="globe-canvas-container" id="globeCanvas"></div>
+        
+        <!-- Hero Content -->
+        <div class="globe-hero-content">
+            <div class="globe-hero-badge globe-hero-animate">
+                <span class="badge-dot"></span>
+                <span>100,000+ Courses Available</span>
+                <span class="badge-dot"></span>
+            </div>
+            
+            <div class="globe-hero-title globe-hero-animate delay-1">
+                <span class="subtitle">Discover</span>
+                <span class="main-title"><span>Your Perfect Course</span></span>
+                <span class="title-underline"></span>
+            </div>
+            
+            <div class="globe-hero-description globe-hero-animate delay-2">
+                <p>Search from thousands of programs at top universities worldwide. Filter by <span class="highlight">country, level, duration, and budget</span> to find your ideal match.</p>
+            </div>
+            
+            <div class="globe-hero-actions globe-hero-animate delay-3">
+                <button class="btn-globe-primary" onclick="document.querySelector('.fc-search-section').scrollIntoView({behavior: 'smooth'})">
+                    Start Searching <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn-globe-secondary" onclick="window.location.href='university-matcher.html'">
+                    <i class="fas fa-bolt"></i> Quick Match
+                </button>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="globe-scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Scroll to search</span>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="fc-search-section">
+        <div class="fc-container">
+            <div class="fc-search-card">
+                <div class="fc-search-header">
+                    <h2><i class="fas fa-search"></i> Advanced Course Search</h2>
+                    <p>Use filters to narrow down your options</p>
+                </div>
+                
+                <div class="fc-search-grid">
+                    <div class="fc-form-group">
+                        <label>Course / Subject</label>
+                        <input type="text" id="searchKeyword" placeholder="e.g. Computer Science, MBA...">
+                    </div>
+                    <div class="fc-form-group">
+                        <label>Country</label>
+                        <select id="filterCountry">
+                            <option value="">All Countries</option>
+                            <option value="USA"> United States</option>
+                            <option value="UK"> United Kingdom</option>
+                            <option value="Canada"> Canada</option>
+                            <option value="Australia"> Australia</option>
+                            <option value="Germany"> Germany</option>
+                            <option value="New Zealand"> New Zealand</option>
+                        </select>
+                    </div>
+                    <div class="fc-form-group">
+                        <label>Study Level</label>
+                        <select id="filterLevel">
+                            <option value="">All Levels</option>
+                            <option value="undergraduate">Undergraduate</option>
+                            <option value="postgraduate">Postgraduate / Master's</option>
+                            <option value="phd">PhD / Doctorate</option>
+                            <option value="diploma">Diploma / Certificate</option>
+                        </select>
+                    </div>
+                    <div class="fc-form-group">
+                        <label>Duration</label>
+                        <select id="filterDuration">
+                            <option value="">Any Duration</option>
+                            <option value="1">Up to 1 year</option>
+                            <option value="2">1-2 years</option>
+                            <option value="3">2-3 years</option>
+                            <option value="4">3+ years</option>
+                        </select>
+                    </div>
+                    <div class="fc-form-group">
+                        <label>Tuition Budget</label>
+                        <select id="filterBudget">
+                            <option value="">Any Budget</option>
+                            <option value="low">Under $20,000/year</option>
+                            <option value="medium">$20,000 - $40,000/year</option>
+                            <option value="high">$40,000 - $60,000/year</option>
+                            <option value="premium">$60,000+/year</option>
+                        </select>
+                    </div>
+                    <div class="fc-form-group">
+                        <label>Intake</label>
+                        <select id="filterIntake">
+                            <option value="">Any Intake</option>
+                            <option value="january">January 2026</option>
+                            <option value="september">September 2026</option>
+                            <option value="january2027">January 2027</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="fc-search-actions">
+                    <button class="btn-fc-search" onclick="searchCourses()">
+                        <i class="fas fa-search"></i> Search Courses
+                    </button>
+                    <button class="btn-fc-reset" onclick="resetFilters()">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <section style="padding: 2rem 0 0;">
+        <div class="fc-container">
+            <div class="fc-stats-banner">
+                <div class="fc-stat-item">
+                    <div class="fc-stat-icon" style="background: #EEF2FF; color: #6366F1;"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="fc-stat-number" id="statTotal">36</div>
+                    <div class="fc-stat-label">Total Courses</div>
+                </div>
+                <div class="fc-stat-item">
+                    <div class="fc-stat-icon" style="background: #ECFDF5; color: #10B981;"><i class="fas fa-globe"></i></div>
+                    <div class="fc-stat-number">6</div>
+                    <div class="fc-stat-label">Countries</div>
+                </div>
+                <div class="fc-stat-item">
+                    <div class="fc-stat-icon" style="background: #FEF3C7; color: #F59E0B;"><i class="fas fa-university"></i></div>
+                    <div class="fc-stat-number">30+</div>
+                    <div class="fc-stat-label">Universities</div>
+                </div>
+                <div class="fc-stat-item">
+                    <div class="fc-stat-icon" style="background: #FCE7F3; color: #EC4899;"><i class="fas fa-award"></i></div>
+                    <div class="fc-stat-number">15+</div>
+                    <div class="fc-stat-label">Scholarships</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="fc-results-section">
+        <div class="fc-container">
+            <div class="fc-results-header">
+                <div>
+                    <h2 class="fc-results-title">Featured Courses</h2>
+                    <p class="fc-results-count">Showing <strong id="resultsCount">36</strong> courses</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+                    <div class="fc-view-toggle">
+                        <button class="fc-view-btn active" onclick="setView('grid')" title="Grid View"><i class="fas fa-th-large"></i></button>
+                        <button class="fc-view-btn" onclick="setView('list')" title="List View"><i class="fas fa-list"></i></button>
+                    </div>
+                    <select class="fc-sort-select" id="sortBy" onchange="sortCourses()">
+                        <option value="popular">Most Popular</option>
+                        <option value="ranking">University Ranking</option>
+                        <option value="fee-low">Lowest Fee First</option>
+                        <option value="fee-high">Highest Fee First</option>
+                        <option value="name">Alphabetical</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="fc-courses-grid" id="coursesGrid">
+                <!-- Courses will be loaded here -->
+            </div>
+
+            <div class="fc-load-more" id="loadMoreSection">
+                <button class="btn-fc-load" onclick="loadMoreCourses()" id="loadMoreBtn">
+                    <i class="fas fa-plus"></i> Load More Courses
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="fc-categories-section">
+        <div class="fc-container">
+            <div class="fc-section-header">
+                <span class="fc-section-tag">Browse by Subject</span>
+                <h2 class="fc-section-title">Popular Study Areas</h2>
+                <p class="fc-section-subtitle">Explore courses in your field of interest</p>
+            </div>
+
+            <div class="fc-categories-grid">
+                <div class="fc-category-card" onclick="filterByCategory('Computer Science')">
+                    <div class="fc-category-icon"><i class="fas fa-laptop-code" style="color:#6366f1;"></i></div>
+                    <h4>Computer Science</h4>
+                    <span>8 courses</span>
+                </div>
+                <div class="fc-category-card" onclick="filterByCategory('Business')">
+                    <div class="fc-category-icon"><i class="fas fa-chart-line" style="color:#f59e0b;"></i></div>
+                    <h4>Business & MBA</h4>
+                    <span>5 courses</span>
+                </div>
+                <div class="fc-category-card" onclick="filterByCategory('Engineering')">
+                    <div class="fc-category-icon"><i class="fas fa-cogs" style="color:#ef4444;"></i></div>
+                    <h4>Engineering</h4>
+                    <span>5 courses</span>
+                </div>
+                <div class="fc-category-card" onclick="filterByCategory('Medicine')">
+                    <div class="fc-category-icon"><i class="fas fa-user-md" style="color:#10b981;"></i></div>
+                    <h4>Medicine & Health</h4>
+                    <span>3 courses</span>
+                </div>
+                <div class="fc-category-card" onclick="filterByCategory('Law')">
+                    <div class="fc-category-icon"><i class="fas fa-balance-scale" style="color:#8b5cf6;"></i></div>
+                    <h4>Law</h4>
+                    <span>3 courses</span>
+                </div>
+                <div class="fc-category-card" onclick="filterByCategory('Arts')">
+                    <div class="fc-category-icon"><i class="fas fa-palette" style="color:#ec4899;"></i></div>
+                    <h4>Arts & Design</h4>
+                    <span>3 courses</span>
+                </div>
+                <div class="fc-category-card" onclick="filterByCategory('Data')">
+                    <div class="fc-category-icon"><i class="fas fa-database" style="color:#06B6D4;"></i></div>
+                    <h4>Data Science</h4>
+                    <span>3 courses</span>
+                </div>
+                <div class="fc-category-card" onclick="filterByCategory('Psychology')">
+                    <div class="fc-category-icon"><i class="fas fa-brain" style="color:#8B5CF6;"></i></div>
+                    <h4>Psychology</h4>
+                    <span>2 courses</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="fc-cta-section">
+        <div class="fc-container">
+            <div class="fc-cta-content">
+                <h2>Need Help Finding the Right Course?</h2>
+                <p>Our expert counselors are here to guide you every step of the way. Get personalized recommendations based on your profile.</p>
+                <button class="btn-fc-cta">
+                    <i class="fas fa-calendar-check"></i> Book Free Consultation
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="fc-footer">
+        <div class="fc-container">
+            <div class="fc-footer-grid">
+                <div class="fc-footer-brand">
+                    <h3>EduBridge Bangladesh</h3>
+                    <p>Your trusted partner for study abroad success. Helping students achieve their dreams since 2015.</p>
+                </div>
+
+                <div class="fc-footer-column">
+                    <h4>Study Destinations</h4>
+                    <ul>
+                        <li><a href="study-in-usa.html">United States</a></li>
+                        <li><a href="study-in-uk.html">United Kingdom</a></li>
+                        <li><a href="study-in-canada.html">Canada</a></li>
+                        <li><a href="study-in-australia.html">Australia</a></li>
+                    </ul>
+                </div>
+
+                <div class="fc-footer-column">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="find-courses.html">Course Selection</a></li>
+                        <li><a href="university-matcher.html">University Matcher</a></li>
+                        <li><a href="ielts.html">IELTS Preparation</a></li>
+                        <li><a href="scholarship-finder.html">Scholarships</a></li>
+                    </ul>
+                </div>
+
+                <div class="fc-footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Webinars</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="fc-footer-bottom">
+                <p>&copy; 2026 EduBridge Bangladesh. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="fc-toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Course saved!</span>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal-overlay" id="paymentModal">
+        <div class="payment-modal">
+            <!-- Header - Clean Minimal Design -->
+            <div class="payment-modal-header" id="paymentModalHeader">
+                <div class="header-accent"></div>
+                <button class="payment-modal-close" onclick="closePaymentModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="header-content">
+                    <div class="header-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="header-text">
+                        <h2>Secure Enrollment</h2>
+                        <p>Complete your payment securely</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Body - Payment Form -->
+            <div class="payment-modal-body" id="paymentFormSection">
+                <!-- Course Summary -->
+                <div class="course-summary">
+                    <div class="course-summary-header">
+                        <div class="course-summary-title" id="modalCourseName">Course Name</div>
+                        <div class="course-summary-uni" id="modalUniversity">University Name</div>
+                    </div>
+                    <div class="course-summary-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> <span id="modalCountry">Country</span></span>
+                        <span><i class="fas fa-clock"></i> <span id="modalDuration">Duration</span></span>
+                        <span><i class="fas fa-graduation-cap"></i> <span id="modalLevel">Level</span></span>
+                        <span><i class="fas fa-calendar-alt"></i> <span id="modalIntake">Intake</span></span>
+                    </div>
+                    <div class="course-summary-price">
+                        <div class="price-label">
+                            <span class="label">Total Tuition Fee</span>
+                            <span class="price-note">One-time enrollment</span>
+                        </div>
+                        <span class="amount">$<span id="modalAmount">0</span><small>/year</small></span>
+                    </div>
+                </div>
+                
+                <!-- Payment Methods -->
+                <div class="payment-section">
+                    <div class="payment-section-title">Select Payment Method</div>
+                    <div class="payment-methods">
+                        <!-- bKash -->
+                        <label class="payment-method bkash" onclick="selectPaymentMethod('bkash')">
+                            <input type="radio" name="paymentMethod" value="bkash">
+                            <div class="payment-method-content">
+                                <img src="../assets/images/Payment/bkash-logo.png" alt="bKash" class="payment-logo">
+                                <span class="payment-method-label">bKash</span>
+                            </div>
+                            <div class="payment-method-check"><i class="fas fa-check"></i></div>
+                            <span class="payment-badge popular">Popular</span>
+                        </label>
+                        <!-- Nagad -->
+                        <label class="payment-method nagad" onclick="selectPaymentMethod('nagad')">
+                            <input type="radio" name="paymentMethod" value="nagad">
+                            <div class="payment-method-content">
+                                <img src="../assets/images/Payment/nagad-logo.png" alt="Nagad" class="payment-logo">
+                                <span class="payment-method-label">Nagad</span>
+                            </div>
+                            <div class="payment-method-check"><i class="fas fa-check"></i></div>
+                        </label>
+                        <!-- Card -->
+                        <label class="payment-method card" onclick="selectPaymentMethod('card')">
+                            <input type="radio" name="paymentMethod" value="card">
+                            <div class="payment-method-content">
+                                <img src="../assets/images/Payment/card.png" alt="Card" class="payment-logo">
+                                <span class="payment-method-label">Credit/Debit Card</span>
+                            </div>
+                            <div class="payment-method-check"><i class="fas fa-check"></i></div>
+                        </label>
+                        <!-- Bank Transfer -->
+                        <label class="payment-method bank" onclick="selectPaymentMethod('bank')">
+                            <input type="radio" name="paymentMethod" value="bank">
+                            <div class="payment-method-content">
+                                <div class="payment-method-icon bank-icon"><i class="fas fa-university"></i></div>
+                                <span class="payment-method-label">Bank Transfer</span>
+                            </div>
+                            <div class="payment-method-check"><i class="fas fa-check"></i></div>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- bKash/Nagad Details -->
+                <div class="payment-details" id="mobilePaymentDetails">
+                    <div class="payment-instructions">
+                        <div class="instruction-icon"><i class="fas fa-info-circle"></i></div>
+                        <div class="instruction-text">
+                            <strong>How to pay:</strong>
+                            <ol>
+                                <li>Open bKash/Nagad app</li>
+                                <li>Send Money to: <strong>01XXXXXXXXX</strong></li>
+                                <li>Enter the amount shown above</li>
+                                <li>Copy the Transaction ID and paste below</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="payment-form-group">
+                        <label><i class="fas fa-mobile-alt"></i> Your Mobile Number</label>
+                        <input type="tel" id="mobileNumber" placeholder="01XXXXXXXXX" maxlength="11">
+                    </div>
+                    <div class="payment-form-group">
+                        <label><i class="fas fa-receipt"></i> Transaction ID</label>
+                        <input type="text" id="transactionId" placeholder="E.g. TRX123456789">
+                    </div>
+                </div>
+                
+                <!-- Card Details -->
+                <div class="payment-details" id="cardPaymentDetails">
+                    <div class="payment-form-group">
+                        <label><i class="fas fa-credit-card"></i> Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div class="payment-form-row">
+                        <div class="payment-form-group">
+                            <label><i class="fas fa-calendar"></i> Expiry Date</label>
+                            <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="payment-form-group">
+                            <label><i class="fas fa-lock"></i> CVV</label>
+                            <input type="password" id="cardCvv" placeholder="***" maxlength="4">
+                        </div>
+                    </div>
+                    <div class="payment-form-group">
+                        <label><i class="fas fa-user"></i> Cardholder Name</label>
+                        <input type="text" id="cardName" placeholder="Name on card">
+                    </div>
+                </div>
+                
+                <!-- Bank Details -->
+                <div class="payment-details" id="bankPaymentDetails">
+                    <div class="payment-instructions">
+                        <div class="instruction-icon"><i class="fas fa-university"></i></div>
+                        <div class="instruction-text">
+                            <strong>Bank Transfer Details:</strong>
+                            <p>Account Name: <strong>EduBridge Ltd</strong></p>
+                            <p>Account No: <strong>1234567890123</strong></p>
+                            <p>Bank: <strong>Brac Bank Limited</strong></p>
+                            <p>Branch: <strong>Gulshan, Dhaka</strong></p>
+                        </div>
+                    </div>
+                    <div class="payment-form-group">
+                        <label><i class="fas fa-university"></i> Your Bank Name</label>
+                        <input type="text" id="bankName" placeholder="E.g. Dutch Bangla Bank">
+                    </div>
+                    <div class="payment-form-group">
+                        <label><i class="fas fa-receipt"></i> Transaction Reference</label>
+                        <input type="text" id="bankReference" placeholder="Bank transfer reference number">
+                    </div>
+                </div>
+                
+                <!-- Security Badge -->
+                <div class="security-badges">
+                    <div class="security-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>256-bit SSL Encrypted</span>
+                    </div>
+                    <div class="security-badge">
+                        <i class="fas fa-lock"></i>
+                        <span>Secure Payment</span>
+                    </div>
+                    <div class="security-badge">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Verified Merchant</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="payment-modal-footer" id="paymentFormFooter">
+                <button class="btn-pay-now" id="btnPayNow" onclick="processPayment()" disabled>
+                    <span class="spinner"></span>
+                    <span class="btn-text"><i class="fas fa-lock"></i> Complete Payment</span>
+                </button>
+                <span class="payment-cancel-link" onclick="closePaymentModal()">Cancel</span>
+            </div>
+            
+            <!-- Success State (replaces body + footer) -->
+            <div class="payment-success" id="paymentSuccessSection">
+                <button class="payment-modal-close success-close" onclick="closePaymentModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="payment-success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h3><i class="fas fa-check-circle"></i> Payment Successful!</h3>
+                <p>Congratulations! You are now enrolled in this course.</p>
+                <div class="payment-success-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Transaction ID</span>
+                        <span class="detail-value" id="successTransactionId">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Amount Paid</span>
+                        <span class="detail-value" id="successAmount">$0</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Course</span>
+                        <span class="detail-value" id="successCourseName">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Status</span>
+                        <span class="detail-value success-status"><i class="fas fa-check-circle"></i> Enrolled</span>
+                    </div>
+                </div>
+                <a href="dashboard.html" class="btn-go-dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Go to My Dashboard
+                </a>
+                <button class="btn-continue-browsing" onclick="closePaymentModal()">
+                    Continue Browsing Courses
+                </button>
+            </div>
+            
+            <!-- Login Required State (replaces body + footer) -->
+            <div class="login-required" id="loginRequiredSection">
+                <button class="payment-modal-close login-close" onclick="closePaymentModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="login-required-icon">
+                    <i class="fas fa-user-lock"></i>
+                </div>
+                <h3>Login Required</h3>
+                <p>Please login to your account to purchase this course and start learning</p>
+                <a href="login.html" class="btn-login-now">
+                    <i class="fas fa-sign-in-alt"></i> Login to Continue
+                </a>
+                <div class="login-divider">
+                    <span>Don't have an account?</span>
+                </div>
+                <a href="signup.html" class="btn-signup-link">
+                    Create Free Account
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Course Data - Comprehensive list of courses across countries and disciplines
+        const coursesData = [
+            {
+                id: 1, name: 'MSc Computer Science', university: 'Massachusetts Institute of Technology', country: 'USA',
+                level: 'postgraduate', duration: '2 years', fee: 57590, intake: 'September 2026', ranking: 1,
+                tags: ['STEM', 'Research', 'AI', 'Computer Science'], popular: true, rating: 4.9,
+                description: 'World-leading CS program with cutting-edge research in AI, systems, and theory.',
+                scholarship: true
+            },
+            {
+                id: 2, name: 'MBA - Master of Business Administration', university: 'Harvard Business School', country: 'USA',
+                level: 'postgraduate', duration: '2 years', fee: 73440, intake: 'September 2026', ranking: 1,
+                tags: ['Business', 'Leadership', 'Finance'], popular: true, rating: 4.9,
+                description: 'The world\'s most prestigious MBA program developing transformational leaders.',
+                scholarship: true
+            },
+            {
+                id: 3, name: 'MSc Data Science', university: 'University of Oxford', country: 'UK',
+                level: 'postgraduate', duration: '1 year', fee: 35000, intake: 'October 2026', ranking: 2,
+                tags: ['Data', 'Analytics', 'AI'], popular: true, rating: 4.8,
+                description: 'Rigorous data science training combining statistics, ML, and practical applications.',
+                scholarship: true
+            },
+            {
+                id: 4, name: 'Bachelor of Engineering', university: 'University of Toronto', country: 'Canada',
+                level: 'undergraduate', duration: '4 years', fee: 58000, intake: 'September 2026', ranking: 18,
+                tags: ['Engineering', 'STEM'], popular: true, rating: 4.7,
+                description: 'Canada\'s top engineering program with world-class labs and co-op opportunities.',
+                scholarship: true
+            },
+            {
+                id: 5, name: 'Master of Laws (LLM)', university: 'University of Cambridge', country: 'UK',
+                level: 'postgraduate', duration: '1 year', fee: 36500, intake: 'October 2026', ranking: 4,
+                tags: ['Law', 'Legal Studies'], popular: true, rating: 4.8,
+                description: 'One of the most respected law programs with 800+ years of academic tradition.',
+                scholarship: false
+            },
+            {
+                id: 6, name: 'BSc Medicine', university: 'University of Melbourne', country: 'Australia',
+                level: 'undergraduate', duration: '5 years', fee: 45000, intake: 'February 2026', ranking: 14,
+                tags: ['Medicine', 'Health', 'Research'], popular: true, rating: 4.7,
+                description: 'Comprehensive medical degree with clinical placements across leading hospitals.',
+                scholarship: true
+            },
+            {
+                id: 7, name: 'MSc Artificial Intelligence', university: 'Stanford University', country: 'USA',
+                level: 'postgraduate', duration: '2 years', fee: 62000, intake: 'September 2026', ranking: 3,
+                tags: ['AI', 'Machine Learning', 'STEM', 'Computer Science'], popular: true, rating: 4.9,
+                description: 'Pioneering AI program from the birthplace of Silicon Valley innovation.',
+                scholarship: true
+            },
+            {
+                id: 8, name: 'MA International Relations', university: 'London School of Economics', country: 'UK',
+                level: 'postgraduate', duration: '1 year', fee: 28000, intake: 'September 2026', ranking: 8,
+                tags: ['Politics', 'International'], popular: false, rating: 4.6,
+                description: 'Explore global politics and diplomacy at the heart of London\'s policy world.',
+                scholarship: false
+            },
+            {
+                id: 9, name: 'Bachelor of Computer Science', university: 'University of British Columbia', country: 'Canada',
+                level: 'undergraduate', duration: '4 years', fee: 42000, intake: 'September 2026', ranking: 35,
+                tags: ['Computer Science', 'STEM'], popular: true, rating: 4.6,
+                description: 'Top Canadian CS degree with co-op programs and startup ecosystem access.',
+                scholarship: true
+            },
+            {
+                id: 10, name: 'PhD in Physics', university: 'California Institute of Technology', country: 'USA',
+                level: 'phd', duration: '5 years', fee: 55000, intake: 'September 2026', ranking: 6,
+                tags: ['Physics', 'Research', 'STEM'], popular: false, rating: 4.9,
+                description: 'Elite physics doctoral program with full funding and Nobel laureate mentors.',
+                scholarship: true
+            },
+            {
+                id: 11, name: 'MBA Finance', university: 'University of Sydney', country: 'Australia',
+                level: 'postgraduate', duration: '2 years', fee: 48000, intake: 'February 2026', ranking: 19,
+                tags: ['Business', 'Finance'], popular: true, rating: 4.5,
+                description: 'Finance-focused MBA with strong industry connections in Asia-Pacific markets.',
+                scholarship: false
+            },
+            {
+                id: 12, name: 'MSc Mechanical Engineering', university: 'Technical University of Munich', country: 'Germany',
+                level: 'postgraduate', duration: '2 years', fee: 5000, intake: 'October 2026', ranking: 28,
+                tags: ['Engineering', 'STEM'], popular: true, rating: 4.7,
+                description: 'German engineering excellence with near-free tuition and industry partnerships.',
+                scholarship: true
+            },
+            {
+                id: 13, name: 'BSc Psychology', university: 'University of Edinburgh', country: 'UK',
+                level: 'undergraduate', duration: '4 years', fee: 27000, intake: 'September 2026', ranking: 15,
+                tags: ['Psychology', 'Social Science'], popular: true, rating: 4.5,
+                description: 'BPS-accredited psychology program with research placement opportunities.',
+                scholarship: false
+            },
+            {
+                id: 14, name: 'Master of Architecture', university: 'ETH Zurich', country: 'Germany',
+                level: 'postgraduate', duration: '2 years', fee: 1500, intake: 'September 2026', ranking: 7,
+                tags: ['Arts', 'Architecture', 'Design'], popular: true, rating: 4.8,
+                description: 'World-renowned architecture program with Swiss precision and innovation.',
+                scholarship: true
+            },
+            {
+                id: 15, name: 'MSc Biotechnology', university: 'University of Queensland', country: 'Australia',
+                level: 'postgraduate', duration: '2 years', fee: 40000, intake: 'February 2026', ranking: 42,
+                tags: ['Medicine', 'Research', 'STEM'], popular: false, rating: 4.4,
+                description: 'Cutting-edge biotech research with industry lab access and internships.',
+                scholarship: true
+            },
+            {
+                id: 16, name: 'BBA - Bachelor of Business Administration', university: 'McGill University', country: 'Canada',
+                level: 'undergraduate', duration: '4 years', fee: 35000, intake: 'September 2026', ranking: 27,
+                tags: ['Business', 'Management'], popular: true, rating: 4.5,
+                description: 'Top-ranked Canadian BBA with exchange programs at 150+ partner universities.',
+                scholarship: false
+            },
+            {
+                id: 17, name: 'MSc Cyber Security', university: 'Imperial College London', country: 'UK',
+                level: 'postgraduate', duration: '1 year', fee: 38000, intake: 'October 2026', ranking: 6,
+                tags: ['Computer Science', 'Security', 'STEM'], popular: true, rating: 4.7,
+                description: 'Industry-aligned cyber security program with GCHQ-certified content.',
+                scholarship: true
+            },
+            {
+                id: 18, name: 'PhD in Neuroscience', university: 'Johns Hopkins University', country: 'USA',
+                level: 'phd', duration: '5 years', fee: 58000, intake: 'September 2026', ranking: 9,
+                tags: ['Medicine', 'Research', 'Neuroscience'], popular: false, rating: 4.8,
+                description: 'Leading neuroscience doctoral program with full funding and clinical access.',
+                scholarship: true
+            },
+            {
+                id: 19, name: 'Bachelor of Fine Arts', university: 'Royal College of Art', country: 'UK',
+                level: 'undergraduate', duration: '3 years', fee: 32000, intake: 'September 2026', ranking: 1,
+                tags: ['Arts', 'Design', 'Creative'], popular: false, rating: 4.6,
+                description: 'World\'s #1 art and design university nurturing creative innovation.',
+                scholarship: false
+            },
+            {
+                id: 20, name: 'MSc Environmental Science', university: 'University of Auckland', country: 'New Zealand',
+                level: 'postgraduate', duration: '2 years', fee: 32000, intake: 'February 2026', ranking: 68,
+                tags: ['Environment', 'Science', 'Research'], popular: false, rating: 4.3,
+                description: 'Study environmental science surrounded by New Zealand\'s stunning natural labs.',
+                scholarship: true
+            },
+            {
+                id: 21, name: 'MSc Financial Engineering', university: 'Columbia University', country: 'USA',
+                level: 'postgraduate', duration: '1 year', fee: 68000, intake: 'September 2026', ranking: 12,
+                tags: ['Finance', 'Business', 'STEM'], popular: true, rating: 4.7,
+                description: 'Quantitative finance program bridging Wall Street and cutting-edge math.',
+                scholarship: false
+            },
+            {
+                id: 22, name: 'Bachelor of Nursing', university: 'University of British Columbia', country: 'Canada',
+                level: 'undergraduate', duration: '4 years', fee: 38000, intake: 'September 2026', ranking: 35,
+                tags: ['Medicine', 'Health', 'Nursing'], popular: false, rating: 4.4,
+                description: 'Comprehensive nursing degree with extensive clinical placement hours.',
+                scholarship: true
+            },
+            {
+                id: 23, name: 'MSc Robotics', university: 'Carnegie Mellon University', country: 'USA',
+                level: 'postgraduate', duration: '2 years', fee: 54000, intake: 'September 2026', ranking: 5,
+                tags: ['Engineering', 'AI', 'STEM', 'Computer Science'], popular: true, rating: 4.8,
+                description: 'World\'s premier robotics institute with hands-on lab research from day one.',
+                scholarship: true
+            },
+            {
+                id: 24, name: 'LLM in International Law', university: 'University of Melbourne', country: 'Australia',
+                level: 'postgraduate', duration: '1 year', fee: 42000, intake: 'February 2026', ranking: 14,
+                tags: ['Law', 'International', 'Legal Studies'], popular: false, rating: 4.5,
+                description: 'Specialize in international law with Asia-Pacific regional expertise.',
+                scholarship: false
+            },
+            {
+                id: 25, name: 'MSc Data Analytics', university: 'University of Waterloo', country: 'Canada',
+                level: 'postgraduate', duration: '1 year', fee: 30000, intake: 'September 2026', ranking: 112,
+                tags: ['Data', 'Analytics', 'STEM'], popular: true, rating: 4.5,
+                description: 'Canada\'s tech hub offers a practical data analytics program with co-op.',
+                scholarship: true
+            },
+            {
+                id: 26, name: 'BSc Computer Engineering', university: 'RWTH Aachen University', country: 'Germany',
+                level: 'undergraduate', duration: '3 years', fee: 3000, intake: 'October 2026', ranking: 30,
+                tags: ['Engineering', 'Computer Science', 'STEM'], popular: true, rating: 4.6,
+                description: 'Germany\'s leading tech university offering near-free world-class engineering.',
+                scholarship: true
+            },
+            {
+                id: 27, name: 'MA Creative Writing', university: 'University of East Anglia', country: 'UK',
+                level: 'postgraduate', duration: '1 year', fee: 20000, intake: 'September 2026', ranking: 55,
+                tags: ['Arts', 'Writing', 'Creative'], popular: false, rating: 4.4,
+                description: 'The UK\'s most celebrated creative writing program, home to Booker Prize winners.',
+                scholarship: false
+            },
+            {
+                id: 28, name: 'PhD in Machine Learning', university: 'University of Oxford', country: 'UK',
+                level: 'phd', duration: '4 years', fee: 30000, intake: 'October 2026', ranking: 2,
+                tags: ['AI', 'Computer Science', 'Research'], popular: true, rating: 4.9,
+                description: 'Deep research into ML theory and applications at one of the world\'s best.',
+                scholarship: true
+            },
+            {
+                id: 29, name: 'Bachelor of Economics', university: 'University of New South Wales', country: 'Australia',
+                level: 'undergraduate', duration: '3 years', fee: 38000, intake: 'February 2026', ranking: 45,
+                tags: ['Business', 'Economics'], popular: false, rating: 4.3,
+                description: 'Strong economics program with connections to Sydney\'s financial district.',
+                scholarship: false
+            },
+            {
+                id: 30, name: 'MSc Biomedical Engineering', university: 'University of Toronto', country: 'Canada',
+                level: 'postgraduate', duration: '2 years', fee: 45000, intake: 'September 2026', ranking: 18,
+                tags: ['Engineering', 'Medicine', 'STEM'], popular: false, rating: 4.6,
+                description: 'Interdisciplinary program bridging engineering and healthcare innovation.',
+                scholarship: true
+            },
+            {
+                id: 31, name: 'BSc Mathematics', university: 'University of Cambridge', country: 'UK',
+                level: 'undergraduate', duration: '3 years', fee: 34000, intake: 'October 2026', ranking: 4,
+                tags: ['Mathematics', 'STEM', 'Research'], popular: true, rating: 4.9,
+                description: 'The legendary Cambridge Tripos - producing Fields Medal winners for centuries.',
+                scholarship: true
+            },
+            {
+                id: 32, name: 'MSc Cloud Computing', university: 'Georgia Institute of Technology', country: 'USA',
+                level: 'postgraduate', duration: '2 years', fee: 42000, intake: 'January 2027', ranking: 15,
+                tags: ['Computer Science', 'STEM', 'Cloud'], popular: false, rating: 4.5,
+                description: 'Cloud architecture and distributed systems from a top engineering school.',
+                scholarship: false
+            },
+            {
+                id: 33, name: 'MA Clinical Psychology', university: 'University of Melbourne', country: 'Australia',
+                level: 'postgraduate', duration: '2 years', fee: 42000, intake: 'February 2026', ranking: 14,
+                tags: ['Psychology', 'Health', 'Social Science'], popular: false, rating: 4.6,
+                description: 'APAC-accredited clinical psychology program with supervised placements.',
+                scholarship: false
+            },
+            {
+                id: 34, name: 'MSc Renewable Energy', university: 'Technical University of Berlin', country: 'Germany',
+                level: 'postgraduate', duration: '2 years', fee: 2000, intake: 'October 2026', ranking: 35,
+                tags: ['Engineering', 'Environment', 'STEM'], popular: true, rating: 4.5,
+                description: 'Lead the energy transition with Germany\'s top renewable energy program.',
+                scholarship: true
+            },
+            {
+                id: 35, name: 'LLM Corporate Law', university: 'New York University', country: 'USA',
+                level: 'postgraduate', duration: '1 year', fee: 65000, intake: 'September 2026', ranking: 10,
+                tags: ['Law', 'Business', 'Legal Studies'], popular: true, rating: 4.7,
+                description: 'NYC\'s premier corporate law program with BigLaw firm partnerships.',
+                scholarship: false
+            },
+            {
+                id: 36, name: 'MSc Quantum Computing', university: 'University of Waterloo', country: 'Canada',
+                level: 'postgraduate', duration: '2 years', fee: 35000, intake: 'January 2027', ranking: 112,
+                tags: ['Computer Science', 'Physics', 'STEM', 'Research'], popular: true, rating: 4.6,
+                description: 'Home to the Perimeter Institute - the world\'s leading quantum research center.',
+                scholarship: true
+            }
+        ];
+
+        // State
+        let displayedCourses = [];
+        let savedCourses = []; 
+        let wishlistMap = {}; // Maps "Name|Uni" -> Wishlist ID
+        let currentPage = 1;
+        const coursesPerPage = 12;
+        let currentView = 'grid';
+
+        // Country flags map
+        const countryFlags = {
+            'USA': '&#127482;&#127480;',
+            'UK': '&#127468;&#127463;',
+            'Canada': '&#127464;&#127462;',
+            'Australia': '&#127462;&#127482;',
+            'Germany': '&#127465;&#127466;',
+            'New Zealand': '&#127475;&#127487;'
+        };
+
+        // Get country gradient class
+        function getCountryClass(country) {
+            const map = {
+                'USA': 'usa', 'UK': 'uk', 'Canada': 'canada',
+                'Australia': 'australia', 'Germany': 'germany', 'New Zealand': 'newzealand'
+            };
+            return map[country] || '';
+        }
+
+        // Initialize Saved Courses from DB
+        async function loadSavedCoursesFromDB() {
+            try {
+                const res = await fetch('../api/get_wishlist.php'); 
+                const result = await res.json();
+                
+                if(result.status === 'success') {
+                    const dbSaved = result.data || [];
+                    wishlistMap = {};
+                    savedCourses = [];
+                    
+                    dbSaved.forEach(item => {
+                        const key = `${item.course_name}|${item.university}`;
+                        wishlistMap[key] = item.id;
+                        
+                        // Find local ID via matching
+                        const localCourse = coursesData.find(c => 
+                            c.name === item.course_name && c.university === item.university
+                        );
+                        if(localCourse) savedCourses.push(localCourse.id);
+                    });
+                    
+                    updateSavedCount();
+                    renderCourses(); 
+                }
+            } catch(e) { console.error('Wishlist Load Error:', e); }
+        }
+
+        // Toggle save course (API Powered)
+        async function toggleSave(courseId) {
+            const course = coursesData.find(c => c.id === courseId);
+            if(!course) return;
+
+            // Optimistic UI update or Spinner
+            const btn = document.querySelector(`.btn-fc-save[onclick="toggleSave(${courseId})"]`);
+            if(btn) btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+
+            const key = `${course.name}|${course.university}`;
+            const wishlistId = wishlistMap[key];
+
+            try {
+                if (wishlistId) {
+                    // REMOVE
+                    const formData = new FormData();
+                    formData.append('action', 'remove_saved');
+                    formData.append('wishlist_id', wishlistId);
+                    
+                    const res = await fetch('../api/course_actions.php', { method: 'POST', body: formData });
+                    const data = await res.json();
+                    
+                    if(data.status === 'success') {
+                        delete wishlistMap[key];
+                        const idx = savedCourses.indexOf(courseId);
+                        if(idx > -1) savedCourses.splice(idx, 1);
+                        
+                        showToast('Removed from Wishlist');
+                        if(window.CourseManager) window.CourseManager.updateGlobalWishlistCount(data.count);
+                    }
+                } else {
+                    // ADD
+                    const formData = new FormData();
+                    formData.append('action', 'add_saved');
+                    formData.append('course_name', course.name);
+                    formData.append('university', course.university);
+                    formData.append('country', course.country);
+                    
+                    const res = await fetch('../api/course_actions.php', { method: 'POST', body: formData });
+                    const data = await res.json();
+                    
+                    if (data.status === 'success' || data.status === 'info') {
+                        // Refresh map to get the new ID without reloading page
+                        await loadSavedCoursesFromDB(); 
+                        showToast('Course Saved to Wishlist');
+                        if(window.CourseManager) window.CourseManager.updateGlobalWishlistCount(data.count);
+                        return; // loadSavedCoursesFromDB handles render
+                    }
+                }
+            } catch(e) { 
+                console.error(e); 
+                showToast('Connection Error'); 
+            }
+            
+            updateSavedCount();
+            renderCourses();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            displayedCourses = [...coursesData];
+            loadSavedCoursesFromDB(); // New DB loader
+            
+            // ... (keep initFilters etc)
+            initFilters();
+            
+            // Fade in animations
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            fadeElements.forEach(el => observer.observe(el));
+        });
+
+        // Initialize real-time filters
+        function initFilters() {
+            const filters = ['searchKeyword', 'filterCountry', 'filterLevel', 'filterDuration', 'filterBudget', 'filterIntake'];
+            filters.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('change', searchCourses);
+                    element.addEventListener('input', searchCourses);
+                }
+            });
+        }
+
+        // Render courses
+        function renderCourses() {
+            const grid = document.getElementById('coursesGrid');
+            const countEl = document.getElementById('resultsCount');
+            
+            if (displayedCourses.length === 0) {
+                grid.innerHTML = `
+                    <div class="fc-empty-state" style="grid-column: 1 / -1;">
+                        <i class="fas fa-search"></i>
+                        <h3>No Courses Found</h3>
+                        <p>Try adjusting your filters or search terms</p>
+                    </div>
+                `;
+                countEl.textContent = '0';
+                return;
+            }
+
+            grid.innerHTML = displayedCourses.map(course => createCourseCard(course)).join('');
+            countEl.textContent = displayedCourses.length;
+            
+            // Maintain current view mode
+            if (currentView === 'list') {
+                grid.classList.add('list-view');
+            }
+            
+            // Update load more visibility
+            const loadMoreSection = document.getElementById('loadMoreSection');
+            if (loadMoreSection) {
+                loadMoreSection.style.display = displayedCourses.length >= coursesData.length ? 'none' : 'block';
+            }
+        }
+
+        // Create course card
+        function createCourseCard(course) {
+            const countryClass = getCountryClass(course.country);
+            const isSaved = savedCourses.includes(course.id);
+            const flag = countryFlags[course.country] || '';
+            const stars = generateStars(course.rating || 4.5);
+            
+            return `
+                <div class="fc-course-card fade-in visible">
+                    <div class="fc-course-header ${countryClass}">
+                        ${course.ranking <= 20 ? `<span class="fc-ranking-badge"><i class="fas fa-trophy"></i> #${course.ranking} World</span>` : ''}
+                        ${course.popular ? '<span class="fc-course-badge"><i class="fas fa-star"></i> Popular</span>' : ''}
+                        <h3>${course.name}</h3>
+                        <p class="fc-course-uni">${course.university}</p>
+                    </div>
+                    <div class="fc-course-body">
+                        <div class="fc-rating">${stars} <span>${course.rating || '4.5'} rating</span></div>
+                        <p class="fc-course-description">${course.description || ''}</p>
+                        <div class="fc-course-meta">
+                            <div class="fc-meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span><span class="fc-country-flag">${flag}</span> ${course.country}</span>
+                            </div>
+                            <div class="fc-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>${course.duration}</span>
+                            </div>
+                            <div class="fc-meta-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>${formatLevel(course.level)}</span>
+                            </div>
+                            <div class="fc-meta-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>${course.intake}</span>
+                            </div>
+                        </div>
+                        <div class="fc-course-tags">
+                            ${course.tags.map(tag => `<span class="fc-tag">${tag}</span>`).join('')}
+                        </div>
+                        <div class="fc-course-footer">
+                            <div>
+                                <div class="fc-course-fee">
+                                    $${course.fee.toLocaleString()}<small>/year</small>
+                                </div>
+                                ${course.scholarship ? '<span class="fc-scholarship-badge"><i class="fas fa-award"></i> Scholarship Available</span>' : ''}
+                            </div>
+                            <div class="fc-course-actions">
+                                <button class="btn-fc-buy" onclick="openPaymentModal(${course.id})" id="buyBtn-${course.id}">
+                                    <i class="fas fa-shopping-cart"></i> Enroll
+                                </button>
+                                <button class="btn-fc-view" onclick="viewCourse(${course.id})">
+                                    Details
+                                </button>
+                                <button class="btn-fc-save ${isSaved ? 'saved' : ''}" onclick="toggleSave(${course.id})">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Generate star ratings HTML
+        function generateStars(rating) {
+            const full = Math.floor(rating);
+            const half = rating % 1 >= 0.5 ? 1 : 0;
+            const empty = 5 - full - half;
+            let html = '';
+            for (let i = 0; i < full; i++) html += '<i class="fas fa-star"></i>';
+            if (half) html += '<i class="fas fa-star-half-alt"></i>';
+            for (let i = 0; i < empty; i++) html += '<i class="far fa-star"></i>';
+            return html;
+        }
+
+        // Set view mode (grid/list)
+        function setView(mode) {
+            currentView = mode;
+            const grid = document.getElementById('coursesGrid');
+            document.querySelectorAll('.fc-view-btn').forEach(btn => btn.classList.remove('active'));
+            
+            if (mode === 'list') {
+                grid.classList.add('list-view');
+                document.querySelector('.fc-view-btn:nth-child(2)').classList.add('active');
+            } else {
+                grid.classList.remove('list-view');
+                document.querySelector('.fc-view-btn:nth-child(1)').classList.add('active');
+            }
+        }
+
+        // Format level
+        function formatLevel(level) {
+            const levels = {
+                'undergraduate': 'Bachelor\'s',
+                'postgraduate': 'Master\'s',
+                'phd': 'PhD',
+                'diploma': 'Diploma'
+            };
+            return levels[level] || level;
+        }
+
+        // Search courses
+        function searchCourses() {
+            const keyword = document.getElementById('searchKeyword').value.toLowerCase();
+            const country = document.getElementById('filterCountry').value;
+            const level = document.getElementById('filterLevel').value;
+            const duration = document.getElementById('filterDuration').value;
+            const budget = document.getElementById('filterBudget').value;
+            const intake = document.getElementById('filterIntake').value;
+
+            displayedCourses = coursesData.filter(course => {
+                // Keyword filter
+                if (keyword && !course.name.toLowerCase().includes(keyword) && 
+                    !course.university.toLowerCase().includes(keyword) &&
+                    !course.tags.some(t => t.toLowerCase().includes(keyword)) &&
+                    !(course.description && course.description.toLowerCase().includes(keyword))) {
+                    return false;
+                }
+
+                // Country filter
+                if (country && course.country !== country) {
+                    return false;
+                }
+
+                // Level filter
+                if (level && course.level !== level) {
+                    return false;
+                }
+
+                // Duration filter
+                if (duration) {
+                    const years = parseInt(course.duration);
+                    if (duration === '1' && years > 1) return false;
+                    if (duration === '2' && (years < 1 || years > 2)) return false;
+                    if (duration === '3' && (years < 2 || years > 3)) return false;
+                    if (duration === '4' && years < 3) return false;
+                }
+
+                // Budget filter
+                if (budget) {
+                    const fee = course.fee;
+                    if (budget === 'low' && fee >= 20000) return false;
+                    if (budget === 'medium' && (fee < 20000 || fee > 40000)) return false;
+                    if (budget === 'high' && (fee < 40000 || fee > 60000)) return false;
+                    if (budget === 'premium' && fee < 60000) return false;
+                }
+
+                // Intake filter
+                if (intake) {
+                    const courseIntake = course.intake.toLowerCase();
+                    if (intake === 'january' && !courseIntake.includes('january') && !courseIntake.includes('february')) return false;
+                    if (intake === 'september' && !courseIntake.includes('september') && !courseIntake.includes('october')) return false;
+                    if (intake === 'january2027' && !courseIntake.includes('2027')) return false;
+                }
+
+                return true;
+            });
+
+            // Update stats
+            document.getElementById('statTotal').textContent = displayedCourses.length;
+            renderCourses();
+        }
+
+        // Reset filters
+        function resetFilters() {
+            document.getElementById('searchKeyword').value = '';
+            document.getElementById('filterCountry').value = '';
+            document.getElementById('filterLevel').value = '';
+            document.getElementById('filterDuration').value = '';
+            document.getElementById('filterBudget').value = '';
+            document.getElementById('filterIntake').value = '';
+            
+            displayedCourses = [...coursesData];
+            document.getElementById('statTotal').textContent = displayedCourses.length;
+            document.querySelector('.fc-results-title').textContent = 'Featured Courses';
+            renderCourses();
+            showToast('Filters reset');
+        }
+
+        // Sort courses
+        function sortCourses() {
+            const sortBy = document.getElementById('sortBy').value;
+            
+            switch(sortBy) {
+                case 'popular':
+                    displayedCourses.sort((a, b) => (b.popular ? 1 : 0) - (a.popular ? 1 : 0));
+                    break;
+                case 'ranking':
+                    displayedCourses.sort((a, b) => a.ranking - b.ranking);
+                    break;
+                case 'fee-low':
+                    displayedCourses.sort((a, b) => a.fee - b.fee);
+                    break;
+                case 'fee-high':
+                    displayedCourses.sort((a, b) => b.fee - a.fee);
+                    break;
+                case 'name':
+                    displayedCourses.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'rating':
+                    displayedCourses.sort((a, b) => (b.rating || 4.5) - (a.rating || 4.5));
+                    break;
+            }
+            
+            renderCourses();
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            document.getElementById('searchKeyword').value = category;
+            searchCourses();
+            
+            // Scroll to results
+            document.querySelector('.fc-results-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Update saved count
+        function updateSavedCount() {
+            const el = document.getElementById('savedCount');
+            if (el) el.textContent = savedCourses.length;
+        }
+
+        // View course details
+        function viewCourse(courseId) {
+            const course = coursesData.find(c => c.id === courseId);
+            if (!course) return;
+            const flag = countryFlags[course.country] || '';
+            const stars = generateStars(course.rating || 4.5);
+            
+            // Create detail modal
+            let modal = document.getElementById('courseDetailModal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'courseDetailModal';
+                document.body.appendChild(modal);
+            }
+            
+            modal.innerHTML = `
+                <div style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:99998;display:flex;align-items:center;justify-content:center;padding:1rem;" onclick="if(event.target===this)this.parentElement.remove()">
+                    <div style="background:white;border-radius:24px;max-width:640px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 25px 60px rgba(0,0,0,0.3);">
+                        <div style="background:linear-gradient(135deg,var(--fc-primary),var(--fc-primary-dark));padding:2rem;border-radius:24px 24px 0 0;color:white;position:relative;">
+                            <button onclick="document.getElementById('courseDetailModal').remove()" style="position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,0.2);border:none;color:white;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;"><i class="fas fa-times"></i></button>
+                            <div style="font-size:0.75rem;opacity:0.8;margin-bottom:0.5rem;">${flag} ${course.country} | Rank #${course.ranking}</div>
+                            <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:0.5rem;color:white;">${course.name}</h2>
+                            <p style="opacity:0.9;font-weight:500;">${course.university}</p>
+                        </div>
+                        <div style="padding:2rem;">
+                            <div style="margin-bottom:1.5rem;">
+                                <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">${stars} <span style="color:var(--fc-text-muted);font-size:0.875rem;">${course.rating || 4.5}</span></div>
+                                <p style="color:var(--fc-text-muted);line-height:1.6;">${course.description || 'A premier academic program offering world-class education.'}</p>
+                            </div>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+                                <div style="background:#F8FAFC;padding:1rem;border-radius:12px;"><div style="font-size:0.75rem;color:var(--fc-text-muted);margin-bottom:0.25rem;"><i class="fas fa-clock"></i> Duration</div><div style="font-weight:700;">${course.duration}</div></div>
+                                <div style="background:#F8FAFC;padding:1rem;border-radius:12px;"><div style="font-size:0.75rem;color:var(--fc-text-muted);margin-bottom:0.25rem;"><i class="fas fa-graduation-cap"></i> Level</div><div style="font-weight:700;">${formatLevel(course.level)}</div></div>
+                                <div style="background:#F8FAFC;padding:1rem;border-radius:12px;"><div style="font-size:0.75rem;color:var(--fc-text-muted);margin-bottom:0.25rem;"><i class="fas fa-calendar"></i> Intake</div><div style="font-weight:700;">${course.intake}</div></div>
+                                <div style="background:#F8FAFC;padding:1rem;border-radius:12px;"><div style="font-size:0.75rem;color:var(--fc-text-muted);margin-bottom:0.25rem;"><i class="fas fa-dollar-sign"></i> Tuition</div><div style="font-weight:700;color:var(--fc-primary);">$${course.fee.toLocaleString()}/yr</div></div>
+                            </div>
+                            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
+                                ${course.tags.map(t => `<span class="fc-tag">${t}</span>`).join('')}
+                            </div>
+                            ${course.scholarship ? '<div style="background:#ECFDF5;padding:0.75rem 1rem;border-radius:10px;color:#059669;font-weight:600;margin-bottom:1.5rem;"><i class="fas fa-award"></i> Scholarship opportunities available for this program</div>' : ''}
+                            <div style="display:flex;gap:1rem;">
+                                <button onclick="document.getElementById('courseDetailModal').remove();openPaymentModal(${course.id})" style="flex:1;padding:0.875rem;background:linear-gradient(135deg,var(--fc-primary),var(--fc-primary-dark));color:white;border:none;border-radius:12px;font-weight:700;font-size:1rem;cursor:pointer;"><i class="fas fa-shopping-cart"></i> Enroll Now</button>
+                                <button onclick="toggleSave(${course.id});document.getElementById('courseDetailModal').remove();" style="padding:0.875rem 1.5rem;background:#F1F5F9;color:var(--fc-text-muted);border:none;border-radius:12px;font-weight:600;cursor:pointer;"><i class="fas fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Open saved courses
+        function openSavedCourses() {
+            const saved = coursesData.filter(c => savedCourses.includes(c.id));
+            if (saved.length === 0) {
+                showToast('No saved courses yet');
+            } else {
+                displayedCourses = saved;
+                renderCourses();
+                document.querySelector('.fc-results-title').textContent = 'Saved Courses';
+                document.querySelector('.fc-results-section').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Load more courses
+        function loadMoreCourses() {
+            // All courses are already displayed
+            if (displayedCourses.length >= coursesData.length) {
+                showToast('All courses are displayed');
+                document.getElementById('loadMoreBtn').style.display = 'none';
+            } else {
+                displayedCourses = [...coursesData];
+                renderCourses();
+                showToast('All courses loaded');
+            }
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ========================================
+        // PAYMENT MODAL FUNCTIONALITY
+        // ========================================
+        
+        let currentCourse = null;
+        let selectedPaymentMethod = null;
+        let isLoggedIn = false;
+        let currentUser = null;
+
+        // Check if user is logged in
+        async function checkAuthStatus() {
+            try {
+                const response = await fetch('../api/auth_api.php?action=current_user', {
+                    credentials: 'include'
+                });
+                const result = await response.json();
+                
+                if (result.status === 'success' && result.data?.user) {
+                    isLoggedIn = true;
+                    currentUser = result.data.user;
+                    return true;
+                }
+                return false;
+            } catch (error) {
+                console.error('Auth check error:', error);
+                return false;
+            }
+        }
+
+        // Show enrollment success notification with link to courses
+        function showEnrollmentSuccessNotification(courseName) {
+            // Remove existing notification if any
+            const existingNotif = document.querySelector('.enrollment-notification');
+            if (existingNotif) existingNotif.remove();
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'enrollment-notification';
+            notification.innerHTML = `
+                <div class="enrollment-notif-content">
+                    <div class="enrollment-notif-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="enrollment-notif-text">
+                        <strong>Enrolled Successfully!</strong>
+                        <span>You can access "${courseName.substring(0, 30)}${courseName.length > 30 ? '...' : ''}" from your dashboard</span>
+                    </div>
+                    <a href="dashboard.html" class="enrollment-notif-btn">
+                        <i class="fas fa-arrow-right"></i> View My Courses
+                    </a>
+                    <button class="enrollment-notif-close" onclick="this.parentElement.parentElement.remove()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 8 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.classList.add('fade-out');
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 8000);
+        }
+
+        // Open payment modal
+        async function openPaymentModal(courseId) {
+            currentCourse = coursesData.find(c => c.id === courseId);
+            if (!currentCourse) {
+                showToast('Course not found');
+                return;
+            }
+
+            // Check authentication
+            await checkAuthStatus();
+
+            const modal = document.getElementById('paymentModal');
+            const modalHeader = document.getElementById('paymentModalHeader');
+            const formSection = document.getElementById('paymentFormSection');
+            const formFooter = document.getElementById('paymentFormFooter');
+            const successSection = document.getElementById('paymentSuccessSection');
+            const loginSection = document.getElementById('loginRequiredSection');
+
+            // Reset all states first
+            modalHeader.style.display = 'block';
+            formSection.style.display = 'block';
+            formFooter.style.display = 'block';
+            successSection.style.display = 'none';
+            successSection.classList.remove('active');
+            loginSection.style.display = 'none';
+
+            if (!isLoggedIn) {
+                // Show login required - hide everything except login section
+                modalHeader.style.display = 'none';
+                formSection.style.display = 'none';
+                formFooter.style.display = 'none';
+                loginSection.style.display = 'block';
+            } else {
+                // Populate course details
+                document.getElementById('modalCourseName').textContent = currentCourse.name;
+                document.getElementById('modalUniversity').textContent = currentCourse.university;
+                document.getElementById('modalCountry').textContent = currentCourse.country;
+                document.getElementById('modalDuration').textContent = currentCourse.duration;
+                document.getElementById('modalLevel').textContent = formatLevel(currentCourse.level);
+                document.getElementById('modalAmount').textContent = currentCourse.fee.toLocaleString();
+                document.getElementById('modalIntake').textContent = currentCourse.intake || 'TBD';
+
+                // Reset payment method selection
+                resetPaymentForm();
+            }
+
+            // Show modal
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close payment modal
+        function closePaymentModal() {
+            const modal = document.getElementById('paymentModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            
+            // Reset form and modal states after animation
+            setTimeout(() => {
+                resetPaymentForm();
+                // Reset modal sections visibility
+                document.getElementById('paymentModalHeader').style.display = 'block';
+                document.getElementById('paymentFormSection').style.display = 'block';
+                document.getElementById('paymentFormFooter').style.display = 'block';
+                document.getElementById('paymentSuccessSection').style.display = 'none';
+                document.getElementById('paymentSuccessSection').classList.remove('active');
+                document.getElementById('loginRequiredSection').style.display = 'none';
+            }, 350);
+        }
+
+        // Reset payment form
+        function resetPaymentForm() {
+            selectedPaymentMethod = null;
+            
+            // Reset payment method selection
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Hide all payment details
+            document.querySelectorAll('.payment-details').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Clear form inputs
+            const inputs = ['mobileNumber', 'transactionId', 'cardNumber', 'cardExpiry', 'cardCvv', 'bankName', 'bankReference'];
+            inputs.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            
+            // Disable pay button
+            document.getElementById('btnPayNow').disabled = true;
+        }
+
+        // Select payment method
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            
+            // Update UI
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            document.querySelector(`.payment-method.${method}`).classList.add('selected');
+            
+            // Show corresponding payment details
+            document.querySelectorAll('.payment-details').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            if (method === 'bkash' || method === 'nagad') {
+                document.getElementById('mobilePaymentDetails').classList.add('active');
+            } else if (method === 'card') {
+                document.getElementById('cardPaymentDetails').classList.add('active');
+            } else if (method === 'bank') {
+                document.getElementById('bankPaymentDetails').classList.add('active');
+            }
+            
+            // Enable pay button
+            document.getElementById('btnPayNow').disabled = false;
+        }
+
+        // Process payment
+        async function processPayment() {
+            if (!selectedPaymentMethod || !currentCourse) {
+                showToast('Please select a payment method');
+                return;
+            }
+
+            const btn = document.getElementById('btnPayNow');
+            btn.classList.add('loading');
+            btn.disabled = true;
+
+            // Gather payment details based on method
+            let paymentDetails = {};
+            
+            if (selectedPaymentMethod === 'bkash' || selectedPaymentMethod === 'nagad') {
+                const mobile = document.getElementById('mobileNumber').value.trim();
+                const trxId = document.getElementById('transactionId').value.trim();
+                
+                if (!mobile || mobile.length !== 11) {
+                    showToast('Please enter a valid 11-digit mobile number');
+                    btn.classList.remove('loading');
+                    btn.disabled = false;
+                    return;
+                }
+                
+                if (!trxId) {
+                    showToast('Please enter the transaction ID');
+                    btn.classList.remove('loading');
+                    btn.disabled = false;
+                    return;
+                }
+                
+                paymentDetails = { mobile, trxId };
+            } else if (selectedPaymentMethod === 'card') {
+                const cardNumber = document.getElementById('cardNumber').value.trim();
+                const expiry = document.getElementById('cardExpiry').value.trim();
+                const cvv = document.getElementById('cardCvv').value.trim();
+                
+                if (!cardNumber || cardNumber.length < 16) {
+                    showToast('Please enter a valid card number');
+                    btn.classList.remove('loading');
+                    btn.disabled = false;
+                    return;
+                }
+                
+                paymentDetails = { 
+                    cardLast4: cardNumber.slice(-4), 
+                    expiry,
+                    // CVV is not stored, just validated presence
+                    hasCV: cvv.length >= 3
+                };
+            } else if (selectedPaymentMethod === 'bank') {
+                const bankName = document.getElementById('bankName').value.trim();
+                const reference = document.getElementById('bankReference').value.trim();
+                
+                if (!bankName || !reference) {
+                    showToast('Please fill in all bank details');
+                    btn.classList.remove('loading');
+                    btn.disabled = false;
+                    return;
+                }
+                
+                paymentDetails = { bankName, bankTrxId: reference };
+            }
+
+            try {
+                console.log('Processing payment for course:', currentCourse.id);
+                
+                const response = await fetch('../api/payment_api.php?action=process_payment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        course_id: currentCourse.id,
+                        course_name: currentCourse.name,
+                        university: currentCourse.university,
+                        country: currentCourse.country,
+                        amount: currentCourse.fee,
+                        payment_method: selectedPaymentMethod,
+                        payment_details: paymentDetails
+                    })
+                });
+
+                console.log('API Response status:', response.status);
+                const result = await response.json();
+                console.log('API Response:', result);
+
+                if (result.status === 'success') {
+                    console.log('Payment successful, closing modal...');
+                    
+                    // Update buy button on course card immediately
+                    const buyBtn = document.getElementById(`buyBtn-${currentCourse.id}`);
+                    if (buyBtn) {
+                        buyBtn.innerHTML = '<i class="fas fa-check"></i> Enrolled';
+                        buyBtn.classList.add('enrolled');
+                        buyBtn.onclick = null;
+                    }
+                    
+                    // Close modal FIRST
+                    closePaymentModal();
+                    
+                    // Show success toast
+                    showToast('<i class="fas fa-check-circle"></i> Payment successful! You are now enrolled.');
+                    
+                    // Show a follow-up notification with link to dashboard after a delay
+                    const courseName = currentCourse.name;
+                    setTimeout(() => {
+                        showEnrollmentSuccessNotification(courseName);
+                    }, 1500);
+                } else {
+                    console.error('Payment failed:', result.message);
+                    showToast(result.message || 'Payment failed. Please try again.');
+                    btn.classList.remove('loading');
+                    btn.disabled = false;
+                }
+            } catch (error) {
+                console.error('Payment error:', error);
+                showToast('Payment failed. Please try again.');
+                btn.classList.remove('loading');
+                btn.disabled = false;
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('paymentModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePaymentModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePaymentModal();
+            }
+        });
+
+        // Navigation helper functions
+        function openLogin() {
+            window.location.href = 'login.html';
+        }
+
+        function openSignup() {
+            window.location.href = 'signup.html';
+        }
+
+        function openWishlist() {
+            window.location.href = 'saved-courses.html';
+        }
+
+        function toggleMobileMenu() {
+            document.querySelector('.mobile-menu').classList.toggle('active');
+            document.querySelector('.mobile-menu-overlay').classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            document.querySelector('.mobile-menu').classList.remove('active');
+            document.querySelector('.mobile-menu-overlay').classList.remove('active');
+        }
+    </script>
+    
+    <!-- Scripts -->
+    <script src="../assets/js/header-manager.js?v=1.1"></script>
+
+    <!-- Globe Hero Script -->
+    <script src="../assets/js/globe-hero.js"></script>
+    <script>
+        // Initialize 3D Globe - Light Theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const globe = new GlobeHero('globeCanvas', {
+                rotationSpeed: 0.002,
+                globeRadius: 1.4,
+                wireframeColor: 0x6366F1, // Primary Indigo
+                wireframeOpacity: 0.06,
+                cameraZ: 3.2,
+                segments: 64
+            });
+
+            // Initialize animations
+            initGlobeHeroAnimations();
+        });
+    </script>
+    <!-- Course Manager -->
+    <script src="../assets/js/course-manager.js"></script>
+<script src="../assets/js/chatbot.js?v=4.0"></script>
+</body>
+</html>
+
+
+
+

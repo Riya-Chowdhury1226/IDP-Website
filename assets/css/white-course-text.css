@@ -1,0 +1,32 @@
+/* Specific styling for the Course text in hero section */
+.page-header .text-gradient {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    background-clip: unset !important;
+    font-weight: 700 !important;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+/* Override any potential background or gradient effects */
+.page-header .page-title span {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: none !important;
+}
+
+/* Ensure the entire header text is visible */
+.page-header .page-title {
+    color: #ffffff;
+    text-align: center;
+}
+
+/* Add a subtle glow effect for better visibility */
+.text-gradient {
+    position: relative;
+    display: inline-block;
+    text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.3),
+        0 0 20px rgba(255, 255, 255, 0.2);
+}

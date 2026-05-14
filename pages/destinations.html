@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Destinations - EduBridge Bangladesh | 2025</title>
+    <meta name="description" content="Explore top study destinations worldwide. Find your perfect country for higher education with EduBridge BD.">
+    
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../assets/css/idp-style.css?v=2025.1.9">
+    <link rel="stylesheet" href="../assets/css/advanced-features.css?v=2025.1.9">
+    
+    <!-- 2025 Design System -->
+    <link rel="stylesheet" href="../assets/css/study-destination-2025.css?v=2025.1.9">
+    
+    <!-- Globe Hero Styles -->
+    <link rel="stylesheet" href="../assets/css/globe-hero.css?v=2025.1.9">
+    
+    <!-- Three.js for 3D Globe -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Page Specific Styles -->
+    <style>
+        /* Destinations Page 2025 Styles */
+        :root {
+            --dest-primary: #6366F1;
+            --dest-primary-dark: #4F46E5;
+            --dest-primary-light: #818CF8;
+            --dest-accent: #EC4899;
+            --dest-success: #10B981;
+            --dest-warning: #F59E0B;
+            --dest-surface: #FFFFFF;
+            --dest-background: #F9F9F9;
+            --dest-text: #0F172A;
+            --dest-text-muted: #64748B;
+        }
+
+        .destinations-page {
+            background: var(--dest-background);
+            min-height: 100vh;
+        }
+
+        /* Main Content Container */
+        .dest-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Section Headers */
+        .section-header-2025 {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: linear-gradient(135deg, var(--dest-primary), var(--dest-accent));
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: 100px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title-2025 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--dest-text);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-subtitle-2025 {
+            font-size: 1.125rem;
+            color: var(--dest-text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Top Destinations Section */
+        .top-destinations-2025 {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        /* Large Destination Cards */
+        .destinations-grid-2025 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        @media (max-width: 992px) {
+            .destinations-grid-2025 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .destination-card-2025 {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        .destination-card-2025:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(99, 102, 241, 0.15);
+        }
+
+        .dest-card-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .dest-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .destination-card-2025:hover .dest-card-image img {
+            transform: scale(1.05);
+        }
+
+        .dest-card-flag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 48px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dest-card-flag img {
+            width: 40px;
+            height: auto;
+        }
+
+        .dest-card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 1.5rem 1.5rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+        }
+
+        .dest-card-overlay h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .dest-card-overlay p {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .dest-card-body {
+            padding: 1.5rem;
+        }
+
+        .dest-quick-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .dest-quick-stat {
+            text-align: center;
+        }
+
+        .dest-quick-stat i {
+            color: var(--dest-primary);
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dest-quick-stat span {
+            display: block;
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--dest-text);
+        }
+
+        .dest-quick-stat small {
+            font-size: 0.75rem;
+            color: var(--dest-text-muted);
+        }
+
+        .dest-highlights h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--dest-text);
+            margin-bottom: 0.75rem;
+        }
+
+        .dest-highlights ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.5rem;
+        }
+
+        .dest-highlights li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0;
+            font-size: 0.875rem;
+            color: var(--dest-text-muted);
+        }
+
+        .dest-highlights li i {
+            color: var(--dest-success);
+            font-size: 0.875rem;
+        }
+
+        .dest-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .dest-cost {
+            font-size: 0.875rem;
+            color: var(--dest-text-muted);
+        }
+
+        .dest-cost strong {
+            font-size: 1.125rem;
+            color: var(--dest-text);
+        }
+
+        .btn-dest-2025 {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: linear-gradient(135deg, var(--dest-primary), var(--dest-primary-dark));
+            color: white;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-dest-2025:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Emerging Destinations */
+        .emerging-section-2025 {
+            padding: 5rem 0;
+            background: var(--dest-background);
+        }
+
+        .emerging-grid-2025 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .emerging-grid-2025 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .emerging-grid-2025 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .emerging-card-2025 {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .emerging-card-2025:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.12);
+        }
+
+        .emerging-flag-2025 {
+            width: 60px;
+            height: 45px;
+            margin: 0 auto 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .emerging-flag-2025 img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .emerging-card-2025 h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dest-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .emerging-card-2025 p {
+            font-size: 0.875rem;
+            color: var(--dest-text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .emerging-stats-2025 {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .emerging-stats-2025 span {
+            font-size: 0.8125rem;
+            color: var(--dest-text-muted);
+        }
+
+        .btn-emerging-2025 {
+            padding: 0.625rem 1.25rem;
+            background: transparent;
+            color: var(--dest-primary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: 2px solid var(--dest-primary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-emerging-2025:hover {
+            background: var(--dest-primary);
+            color: white;
+        }
+
+        /* Comparison Section */
+        .comparison-section-2025 {
+            padding: 5rem 0;
+            background: linear-gradient(180deg, var(--dest-background) 0%, #EEF2FF 100%);
+        }
+
+        .comparison-table-2025 {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .comparison-header-2025 {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(4, 1fr);
+            background: linear-gradient(135deg, var(--dest-primary), var(--dest-primary-dark));
+            color: white;
+            font-weight: 700;
+        }
+
+        .comparison-row-2025 {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(4, 1fr);
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .comparison-row-2025:last-child {
+            border-bottom: none;
+        }
+
+        .comp-cell {
+            padding: 1rem 1.25rem;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .comp-cell img {
+            width: 20px;
+            height: auto;
+            vertical-align: middle;
+        }
+
+        .comparison-header-2025 .comp-cell {
+            font-size: 0.9375rem;
+            justify-content: center;
+        }
+
+        .comparison-header-2025 .comp-cell:first-child {
+            justify-content: flex-start;
+        }
+
+        .comparison-row-2025 .comp-cell:first-child {
+            font-weight: 600;
+            color: var(--dest-text);
+            background: #F8FAFC;
+        }
+
+        .comp-highlight {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-header-2025,
+            .comparison-row-2025 {
+                grid-template-columns: 1fr;
+            }
+
+            .comp-cell {
+                justify-content: flex-start;
+                border-bottom: 1px solid #E2E8F0;
+            }
+
+            .comparison-header-2025 .comp-cell:not(:first-child)::before,
+            .comparison-row-2025 .comp-cell:not(:first-child)::before {
+                content: attr(data-label);
+                font-weight: 600;
+                margin-right: 0.5rem;
+            }
+        }
+
+        /* CTA Section */
+        .dest-cta-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, 
+                rgba(99, 102, 241, 0.95) 0%, 
+                rgba(124, 58, 237, 0.9) 50%, 
+                rgba(236, 72, 153, 0.85) 100%);
+            text-align: center;
+        }
+
+        .dest-cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+            color: white;
+        }
+
+        .dest-cta-content h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #FFFFFF !important;
+        }
+
+        .dest-cta-content p {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.9) !important;
+            margin-bottom: 2rem;
+        }
+
+        .btn-cta-2025 {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: white;
+            color: var(--dest-primary);
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta-2025:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        .footer-2025 {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid-2025 {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid-2025 {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .footer-brand-2025 h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-brand-2025 p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9375rem;
+        }
+
+        .footer-column-2025 h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-column-2025 ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column-2025 li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column-2025 a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9375rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column-2025 a:hover {
+            color: white;
+        }
+
+        .footer-bottom-2025 {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.875rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="destination-page destinations-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html" style="display: flex; align-items: center; text-decoration: none; cursor: pointer;">
+                    <div class="logo-icon">
+                        <img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image" style="width:90px;height:90px;">
+                    </div>
+                    <div class="brand-text">
+                        <span class="logo" style="font-size:2rem;font-weight:800;color:#005A9C;">EduBridge BD</span>
+                        <span class="tagline" style="font-size:1rem;color:#6C757D;">Bridge to Global Education</span>
+                    </div>
+                </a>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="study-abroad-steps.html" class="nav-link">Study abroad steps</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Study destinations <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="study-in-usa.html"><i class="fas fa-flag-usa"></i> Study in USA</a>
+                        <a href="study-in-uk.html"><i class="fas fa-flag"></i> Study in UK</a>
+                        <a href="study-in-canada.html"><i class="fas fa-leaf"></i> Study in Canada</a>
+                        <a href="study-in-australia.html"><i class="fas fa-globe-oceania"></i> Study in Australia</a>
+                        <a href="destinations.html"><i class="fas fa-globe"></i> All Destinations</a>
+                    </div>
+                </li>
+                <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Find a course</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">IELTS <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="what-is-ielts.html"><i class="fas fa-question-circle"></i> What is IELTS?</a>
+                        <a href="why-edubridge-ielts.html"><i class="fas fa-star"></i> Why EduBridge IELTS?</a>
+                        <a href="ielts-preparation.html"><i class="fas fa-graduation-cap"></i> IELTS Preparation</a>
+                    </div>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Student Essentials <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu mega-dropdown student-essentials">
+                        <div class="dropdown-section">
+                            <h4><i class="fas fa-bullseye"></i> Planning Tools</h4>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4><i class="fas fa-money-bill-wave"></i> Funding & Scholarships</h4>
+                            <a href="scholarship-finder.html"><i class="fas fa-search-dollar"></i> Scholarship Finder</a>
+                            <a href="application-tracker.html"><i class="fas fa-tasks"></i> Application Tracker</a>
+                            <a href="scholarships.html"><i class="fas fa-graduation-cap"></i> All Scholarships</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4><i class="fas fa-university"></i> University Selection</h4>
+                            <a href="university-matcher.html"><i class="fas fa-university"></i> University Matcher</a>
+                            <a href="find-courses.html"><i class="fas fa-search"></i> Find Courses</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4><i class="fas fa-robot"></i> Smart Assistance</h4>
+                            </div>
+                    </div>
+                </li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="btn-secondary" onclick="openWishlist()" title="Wishlist">
+                    <i class="fas fa-heart"></i> <span class="wishlist-count">0</span>
+                </button>
+                <button class="btn-secondary" onclick="openLogin()" title="Login">
+                    <i class="fas fa-user-circle"></i> Login
+                </button>
+                <button class="btn-primary" onclick="openSignup()" title="Get Started">
+                    <i class="fas fa-rocket"></i> GET STARTED
+                </button>
+                
+                <!-- Mobile Menu Toggle -->
+                <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="mobile-menu-logo">
+                <div class="mobile-logo-icon">
+                    <img src="../assets/images/logo.png" alt="EduBridge Logo" class="mobile-logo-image">
+                </div>
+                <span>EduBridge BD</span>
+            </div>
+            <button class="mobile-menu-close" onclick="closeMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <ul class="mobile-menu-items">
+            <li class="mobile-menu-item">
+                <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="study-abroad-steps.html"><i class="fas fa-route"></i> Study Abroad Steps</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="destinations.html"><i class="fas fa-globe-americas"></i> Study Destinations</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="find-courses.html"><i class="fas fa-search"></i> Find a Course</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="what-is-ielts.html"><i class="fas fa-language"></i> IELTS</a>
+            </li>
+            <li class="mobile-menu-item">
+            </li>
+            <li class="mobile-menu-item">
+                <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Hero Section with 3D Globe -->
+    <section class="globe-hero">
+        <!-- Background Effects -->
+        <div class="globe-hero-overlay"></div>
+        <div class="globe-hero-blur blur-1"></div>
+        <div class="globe-hero-blur blur-2"></div>
+        
+        <!-- 3D Globe Canvas -->
+        <div class="globe-canvas-container" id="globeCanvas"></div>
+        
+        <!-- Hero Content -->
+        <div class="globe-hero-content">
+            <div class="globe-hero-badge globe-hero-animate">
+                <span class="badge-dot"></span>
+                <span>Global Network</span>
+                <span class="badge-dot"></span>
+            </div>
+            
+            <div class="globe-hero-title globe-hero-animate delay-1">
+                <span class="subtitle">Connect to</span>
+                <span class="main-title"><span>the World</span></span>
+                <span class="title-underline"></span>
+            </div>
+            
+            <div class="globe-hero-description globe-hero-animate delay-2">
+                <p>Experience real-time global connectivity with our <span class="highlight">distributed education network infrastructure</span>.</p>
+                <p>Monitor opportunities, track progress, and scale your career across continents with unprecedented reliability.</p>
+            </div>
+            
+            <div class="globe-hero-stats globe-hero-animate delay-3">
+                <div class="globe-stat">
+                    <span class="globe-stat-number" data-target="50" data-suffix="+">0+</span>
+                    <span class="globe-stat-label">Countries</span>
+                </div>
+                <div class="globe-stat">
+                    <span class="globe-stat-number" data-target="5000" data-suffix="+">0+</span>
+                    <span class="globe-stat-label">Universities</span>
+                </div>
+                <div class="globe-stat">
+                    <span class="globe-stat-number" data-target="100" data-suffix="K+">0K+</span>
+                    <span class="globe-stat-label">Programs</span>
+                </div>
+                <div class="globe-stat">
+                    <span class="globe-stat-number" data-target="50" data-suffix="K+">0K+</span>
+                    <span class="globe-stat-label">Students</span>
+                </div>
+            </div>
+            
+            <div class="globe-hero-actions globe-hero-animate delay-4">
+                <button class="btn-globe-primary" onclick="document.querySelector('.top-destinations-2025').scrollIntoView({behavior: 'smooth'})">
+                    Start Exploring <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn-globe-secondary" onclick="window.location.href='university-matcher.html'">
+                    <i class="fas fa-bolt"></i> View Live Demo
+                </button>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="globe-scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- Top Destinations Section -->
+    <section class="top-destinations-2025">
+        <div class="dest-container">
+            <div class="section-header-2025">
+                <span class="section-tag">Top Choices</span>
+                <h2 class="section-title-2025">Popular Study Destinations</h2>
+                <p class="section-subtitle-2025">The most sought-after countries for international students from Bangladesh</p>
+            </div>
+
+            <div class="destinations-grid-2025">
+                <!-- USA Card -->
+                <div class="destination-card-2025 fade-in">
+                    <div class="dest-card-image">
+                        <img src="../assets/images/usa.jpg" alt="Study in USA">
+                        <span class="dest-card-flag"><img src="https://flagcdn.com/w40/us.png" alt="USA"></span>
+                        <div class="dest-card-overlay">
+                            <h3>United States</h3>
+                            <p>World's leading destination for international students</p>
+                        </div>
+                    </div>
+                    <div class="dest-card-body">
+                        <div class="dest-quick-stats">
+                            <div class="dest-quick-stat">
+                                <i class="fas fa-university"></i>
+                                <span>4,000+</span>
+                                <small>Universities</small>
+                            </div>
+                            <div class="dest-quick-stat">
+                                <i class="fas fa-users"></i>
+                                <span>1M+</span>
+                                <small>Intl Students</small>
+                            </div>
+                            <div class="dest-quick-stat">
+                                <i class="fas fa-trophy"></i>
+                                <span>#1</span>
+                                <small>Globally</small>
+                            </div>
+                        </div>
+                        <div class="dest-highlights">
+                            <h4>Why Study in USA?</h4>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Home to Harvard, MIT, Stanford & more</li>
+                                <li><i class="fas fa-check-circle"></i> OPT for 1-3 years work experience</li>
+                                <li><i class="fas fa-check-circle"></i> Diverse programs & research opportunities</li>
+                                <li><i class="fas fa-check-circle"></i> Global networking & cultural diversity</li>
+                            </ul>
+                        </div>
+                        <div class="dest-card-footer">
+                            <div class="dest-cost">
+                                <strong>$20K - $70K</strong>/year
+                            </div>
+                            <a href="study-in-usa.html" class="btn-dest-2025">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UK Card -->
+                <div class="destination-card-2025 fade-in">
+                    <div class="dest-card-image">
+                        <img src="../assets/images/uk.png" alt="Study in UK">
+                        <span class="dest-card-flag"><img src="https://flagcdn.com/w40/gb.png" alt="UK"></span>
+                        <div class="dest-card-overlay">
+                            <h3>United Kingdom</h3>
+                            <p>Rich academic heritage and world-class education</p>
+                        </div>
+                    </div>
+                    <div class="dest-card-body">
+                        <div class="dest-quick-stats">
+                            <div class="dest-quick-stat">
+                                <i class="fas fa-university"></i>
+                                <span>150+</span>
+                                <small>Universities</small>
+                            </div>
+                            <div class="dest-quick-stat">
+                                <i class="fas fa-users"></i>
+                                <span>500K+</span>
+                                <small>Intl Students</small>
+                            </div>
+                            <div class="dest-quick-stat">
+                                <i class="fas fa-clock"></i>
+                                <span>1 Year</span>
+                                <small>Master's</small>
+                            </div>
+                        </div>
+                        <div class="dest-highlights">
+                            <h4>Why Study in UK?</h4>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Oxford, Cambridge, Imperial College</li>
+                                <li><i class="fas fa-check-circle"></i> Shorter degree programs (1-year Master's)</li>
+                                <li><i class="fas fa-check-circle"></i> Graduate Route visa (2 years work)</li>
+                                <li><i class="fas fa-check-circle"></i> Gateway to Europe & rich culture</li>
+                            </ul>
+                        </div>
+                        <div class="dest-card-footer">
+                            <div class="dest-cost">
+                                <strong>GBP 15K - 45K</strong>/year
+                            </div>
+                            <a href="study-in-uk.html" class="btn-dest-2025">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canada Card -->
+                <div class="destination-card-2025 fade-in">
+                    <div class="dest-card-image">
+                        <img src="../assets/images/canada.png" alt="Study in Canada">
+                        <span class="dest-card-flag"><img src="https://flagcdn.com/w40/ca.png" alt="Canada"></span>
+                        <div class="dest-card-overlay">
+                            <h3>Canada</h3>
+                            <p>High quality education with excellent work opportunities</p>
+                        </div>
+                    </div>
+                    <div class="dest-card-body">
+                        <div class="dest-quick-stats">
+                            <div class="dest-quick-stat">
+                                <i class="fas fa-university"></i>
+                                <span>100+</span>
+                                <small>Universities</small>
+                            </div>
+                            <div class="dest-quick-stat">
+                                <i class="fas fa-users"></i>
+                                <span>600K+</span>
+                                <small>Intl Students</small>
+                            </div>
+                            <div class="dest-quick-stat">
+                                <i class="fas fa-home"></i>
+                                <span>PR</span>
+                                <small>Pathway</small>
+                            </div>
+                        </div>
+                        <div class="dest-highlights">
+                            <h4>Why Study in Canada?</h4>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Affordable tuition & living costs</li>
+                                <li><i class="fas fa-check-circle"></i> PGWP up to 3 years post-study work</li>
+                                <li><i class="fas fa-check-circle"></i> Excellent pathway to PR</li>
+                                <li><i class="fas fa-check-circle"></i> Safe, multicultural environment</li>
+                            </ul>
+                        </div>
+                        <div class="dest-card-footer">
+                            <div class="dest-cost">
+                                <strong>CAD 15K - 40K</strong>/year
+                            </div>
+                            <a href="study-in-canada.html" class="btn-dest-2025">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Australia Card -->
+                <div class="destination-card-2025 fade-in">
+                    <div class="dest-card-image">
+                        <img src="../assets/images/australia.png" alt="Study in Australia">
+                        <span class="dest-card-flag"><img src="https://flagcdn.com/w40/au.png" alt="Australia"></span>
+                        <div class="dest-card-overlay">
+                            <h3>Australia</h3>
+                            <p>Innovation hub with excellent lifestyle</p>
+                        </div>
+                    </div>
+                    <div class="dest-card-body">
+                        <div class="dest-quick-stats">
+                            <div class="dest-quick-stat">
+                                <i class="fas fa-university"></i>
+                                <span>40+</span>
+                                <small>Universities</small>
+                            </div>
+                            <div class="dest-quick-stat">
+                                <i class="fas fa-users"></i>
+                                <span>400K+</span>
+                                <small>Intl Students</small>
+                            </div>
+                            <div class="dest-quick-stat">
+                                <i class="fas fa-sun"></i>
+                                <span>2-4 Yrs</span>
+                                <small>Work Rights</small>
+                            </div>
+                        </div>
+                        <div class="dest-highlights">
+                            <h4>Why Study in Australia?</h4>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Home to Group of Eight universities</li>
+                                <li><i class="fas fa-check-circle"></i> Post-study work rights (2-4 years)</li>
+                                <li><i class="fas fa-check-circle"></i> Strong job market & lifestyle</li>
+                                <li><i class="fas fa-check-circle"></i> Excellent for research students</li>
+                            </ul>
+                        </div>
+                        <div class="dest-card-footer">
+                            <div class="dest-cost">
+                                <strong>AUD 20K - 50K</strong>/year
+                            </div>
+                            <a href="study-in-australia.html" class="btn-dest-2025">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emerging Destinations -->
+    <section class="emerging-section-2025">
+        <div class="dest-container">
+            <div class="section-header-2025">
+                <span class="section-tag">Trending</span>
+                <h2 class="section-title-2025">Emerging Study Destinations</h2>
+                <p class="section-subtitle-2025">Discover new opportunities in these growing education hubs</p>
+            </div>
+
+            <div class="emerging-grid-2025">
+                <div class="emerging-card-2025 fade-in">
+                    <div class="emerging-flag-2025"><img src="https://flagcdn.com/w40/de.png" alt="Germany"></div>
+                    <h3>Germany</h3>
+                    <p>Free or low-cost education at world-renowned institutions</p>
+                    <div class="emerging-stats-2025">
+                        <span>350+ Universities</span>
+                        <span>EUR 0 - 20,000/year</span>
+                    </div>
+                    <button class="btn-emerging-2025">Learn More</button>
+                </div>
+
+                <div class="emerging-card-2025 fade-in">
+                    <div class="emerging-flag-2025"><img src="https://flagcdn.com/w40/nz.png" alt="New Zealand"></div>
+                    <h3>New Zealand</h3>
+                    <p>Safe, peaceful environment with innovative programs</p>
+                    <div class="emerging-stats-2025">
+                        <span>8 Universities</span>
+                        <span>NZD 20K - 40K/year</span>
+                    </div>
+                    <button class="btn-emerging-2025">Learn More</button>
+                </div>
+
+                <div class="emerging-card-2025 fade-in">
+                    <div class="emerging-flag-2025"><img src="https://flagcdn.com/w40/sg.png" alt="Singapore"></div>
+                    <h3>Singapore</h3>
+                    <p>Asia's education hub with global connections</p>
+                    <div class="emerging-stats-2025">
+                        <span>30+ Universities</span>
+                        <span>SGD 30K - 60K/year</span>
+                    </div>
+                    <button class="btn-emerging-2025">Learn More</button>
+                </div>
+
+                <div class="emerging-card-2025 fade-in">
+                    <div class="emerging-flag-2025"><img src="https://flagcdn.com/w40/nl.png" alt="Netherlands"></div>
+                    <h3>Netherlands</h3>
+                    <p>English-taught programs in innovative environment</p>
+                    <div class="emerging-stats-2025">
+                        <span>14+ Universities</span>
+                        <span>EUR 8K - 20K/year</span>
+                    </div>
+                    <button class="btn-emerging-2025">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section-2025">
+        <div class="dest-container">
+            <div class="section-header-2025">
+                <span class="section-tag">Compare</span>
+                <h2 class="section-title-2025">Destination Comparison</h2>
+                <p class="section-subtitle-2025">Side-by-side comparison of top study destinations</p>
+            </div>
+
+            <div class="comparison-table-2025">
+                <div class="comparison-header-2025">
+                    <div class="comp-cell">Factor</div>
+                    <div class="comp-cell"><img src="https://flagcdn.com/w20/us.png" alt="USA"> USA</div>
+                    <div class="comp-cell"><img src="https://flagcdn.com/w20/gb.png" alt="UK"> UK</div>
+                    <div class="comp-cell"><img src="https://flagcdn.com/w20/ca.png" alt="Canada"> Canada</div>
+                    <div class="comp-cell"><img src="https://flagcdn.com/w20/au.png" alt="Australia"> Australia</div>
+                </div>
+
+                <div class="comparison-row-2025">
+                    <div class="comp-cell"><i class="fas fa-dollar-sign"></i> Tuition Fees</div>
+                    <div class="comp-cell">$20K - $70K</div>
+                    <div class="comp-cell">GBP 15K - 45K</div>
+                    <div class="comp-cell comp-highlight">CAD 15K - 40K</div>
+                    <div class="comp-cell">AUD 20K - 50K</div>
+                </div>
+
+                <div class="comparison-row-2025">
+                    <div class="comp-cell"><i class="fas fa-clock"></i> Master's Duration</div>
+                    <div class="comp-cell">1.5 - 2 years</div>
+                    <div class="comp-cell comp-highlight">1 year</div>
+                    <div class="comp-cell">1 - 2 years</div>
+                    <div class="comp-cell">1.5 - 2 years</div>
+                </div>
+
+                <div class="comparison-row-2025">
+                    <div class="comp-cell"><i class="fas fa-briefcase"></i> Work Rights</div>
+                    <div class="comp-cell">OPT (1-3 yrs)</div>
+                    <div class="comp-cell">Graduate Route (2 yrs)</div>
+                    <div class="comp-cell comp-highlight">PGWP (up to 3 yrs)</div>
+                    <div class="comp-cell">PSW (2-4 yrs)</div>
+                </div>
+
+                <div class="comparison-row-2025">
+                    <div class="comp-cell"><i class="fas fa-home"></i> PR Pathway</div>
+                    <div class="comp-cell">Complex</div>
+                    <div class="comp-cell">Challenging</div>
+                    <div class="comp-cell comp-highlight">Excellent</div>
+                    <div class="comp-cell">Good</div>
+                </div>
+
+                <div class="comparison-row-2025">
+                    <div class="comp-cell"><i class="fas fa-city"></i> Living Cost</div>
+                    <div class="comp-cell">$15K - $25K</div>
+                    <div class="comp-cell">GBP 12K - 18K</div>
+                    <div class="comp-cell comp-highlight">CAD 12K - 20K</div>
+                    <div class="comp-cell">AUD 15K - 25K</div>
+                </div>
+
+                <div class="comparison-row-2025">
+                    <div class="comp-cell"><i class="fas fa-book"></i> IELTS Required</div>
+                    <div class="comp-cell">6.5 - 7.0</div>
+                    <div class="comp-cell">6.5 - 7.5</div>
+                    <div class="comp-cell">6.0 - 7.0</div>
+                    <div class="comp-cell">6.0 - 7.0</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="dest-cta-section">
+        <div class="dest-container">
+            <div class="dest-cta-content">
+                <h2>Ready to Choose Your Destination?</h2>
+                <p>Get personalized guidance to find the perfect study destination for your goals. Our expert counselors are here to help.</p>
+                <button class="btn-cta-2025">
+                    <i class="fas fa-calendar-check"></i>
+                    Book Free Consultation
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-2025">
+        <div class="dest-container">
+            <div class="footer-grid-2025">
+                <div class="footer-brand-2025">
+                    <h3>EduBridge Bangladesh</h3>
+                    <p>Your trusted partner for study abroad success. Helping students achieve their dreams since 2015.</p>
+                </div>
+
+                <div class="footer-column-2025">
+                    <h4>Study Destinations</h4>
+                    <ul>
+                        <li><a href="study-in-usa.html">United States</a></li>
+                        <li><a href="study-in-uk.html">United Kingdom</a></li>
+                        <li><a href="study-in-canada.html">Canada</a></li>
+                        <li><a href="study-in-australia.html">Australia</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column-2025">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="find-courses.html">Course Selection</a></li>
+                        <li><a href="university-matcher.html">University Matcher</a></li>
+                        <li><a href="ielts.html">IELTS Preparation</a></li>
+                        <li><a href="scholarship-finder.html">Scholarships</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column-2025">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Study Guides</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Webinars</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom-2025">
+                <p>2025 EduBridge Bangladesh. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/idp-simple.js"></script>
+    <script src="../assets/js/header-manager.js?v=1.1"></script>
+    <script src="../assets/js/globe-hero.js"></script>
+    <script>
+        // Initialize 3D Globe - Light Theme
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create the globe with light theme settings
+            const globe = new GlobeHero('globeCanvas', {
+                rotationSpeed: 0.002,
+                globeRadius: 1.4,
+                wireframeColor: 0x1E293B,
+                wireframeOpacity: 0.06,
+                cameraZ: 3.2,
+                segments: 64
+            });
+
+            // Initialize animations
+            initGlobeHeroAnimations();
+        });
+
+        // Fade in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+<script src="../assets/js/chatbot.js?v=4.0"></script>
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study in UK - EduBridge BD | 2025 Standard</title>
+    <meta name="description" content="Study in the United Kingdom with EduBridge BD. Explore world-class universities, scholarship opportunities, and expert guidance for UK education.">
+    
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../assets/css/idp-style.css?v=2025.1.9">
+    <link rel="stylesheet" href="../assets/css/advanced-features.css?v=2025.1.9">
+    
+    <!-- 2025 Destination Page CSS -->
+    <link rel="stylesheet" href="../assets/css/study-destination-2025.css?v=2025.1.9">
+    
+    <!-- Globe Hero Styles -->
+    <link rel="stylesheet" href="../assets/css/globe-hero.css?v=2025.1.9">
+    
+    <!-- Three.js for 3D Globe -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="destination-page theme-uk">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html" style="display: flex; align-items: center; text-decoration: none; cursor: pointer;">
+                    <div class="logo-icon">
+                        <img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image" style="width:90px;height:90px;">
+                    </div>
+                    <div class="brand-text">
+                        <span class="logo" style="font-size:2rem;font-weight:800;color:#005A9C;">EduBridge BD</span>
+                        <span class="tagline" style="font-size:1rem;color:#6C757D;">Bridge to Global Education</span>
+                    </div>
+                </a>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="study-abroad-steps.html" class="nav-link">Study abroad steps</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Study destinations <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="study-in-usa.html"><i class="fas fa-flag-usa"></i> Study in USA</a>
+                        <a href="study-in-uk.html"><i class="fas fa-flag"></i> Study in UK</a>
+                        <a href="study-in-canada.html"><i class="fas fa-leaf"></i> Study in Canada</a>
+                        <a href="study-in-australia.html"><i class="fas fa-globe-oceania"></i> Study in Australia</a>
+                        <a href="destinations.html"><i class="fas fa-globe"></i> All Destinations</a>
+                    </div>
+                </li>
+                <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Find a course</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">IELTS <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="what-is-ielts.html"><i class="fas fa-question-circle"></i> What is IELTS?</a>
+                        <a href="why-edubridge-ielts.html"><i class="fas fa-star"></i> Why EduBridge IELTS?</a>
+                        <a href="ielts-preparation.html"><i class="fas fa-graduation-cap"></i> IELTS Preparation</a>
+                    </div>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Student Essentials <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu mega-dropdown student-essentials">
+                        <div class="dropdown-section">
+                            <h4><i class="fas fa-bullseye"></i> Planning Tools</h4>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4><i class="fas fa-money-bill-wave"></i> Funding & Scholarships</h4>
+                            <a href="scholarship-finder.html"><i class="fas fa-search-dollar"></i> Scholarship Finder</a>
+                            <a href="application-tracker.html"><i class="fas fa-tasks"></i> Application Tracker</a>
+                            <a href="scholarships.html"><i class="fas fa-graduation-cap"></i> All Scholarships</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4><i class="fas fa-university"></i> University Selection</h4>
+                            <a href="university-matcher.html"><i class="fas fa-university"></i> University Matcher</a>
+                            <a href="find-courses.html"><i class="fas fa-search"></i> Find Courses</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4><i class="fas fa-robot"></i> Smart Assistance</h4>
+                            </div>
+                    </div>
+                </li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="btn-secondary" onclick="openWishlist()" title="Wishlist">
+                    <i class="fas fa-heart"></i> <span class="wishlist-count">0</span>
+                </button>
+                <button class="btn-secondary" onclick="openLogin()" title="Login">
+                    <i class="fas fa-user-circle"></i> Login
+                </button>
+                <button class="btn-primary" onclick="openSignup()" title="Get Started">
+                    <i class="fas fa-rocket"></i> GET STARTED
+                </button>
+                
+                <!-- Mobile Menu Toggle -->
+                <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="mobile-menu-logo">
+                <div class="mobile-logo-icon">
+                    <img src="../assets/images/logo.png" alt="EduBridge Logo" class="mobile-logo-image">
+                </div>
+                <span>EduBridge BD</span>
+            </div>
+            <button class="mobile-menu-close" onclick="closeMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <ul class="mobile-menu-items">
+            <li class="mobile-menu-item">
+                <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="study-abroad-steps.html"><i class="fas fa-route"></i> Study Abroad Steps</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="destinations.html"><i class="fas fa-globe-americas"></i> Study Destinations</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="find-courses.html"><i class="fas fa-search"></i> Find a Course</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="what-is-ielts.html"><i class="fas fa-language"></i> IELTS</a>
+            </li>
+            <li class="mobile-menu-item">
+            </li>
+            <li class="mobile-menu-item">
+                <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Hero Section with 3D Globe -->
+    <section class="globe-hero theme-uk">
+        <!-- Background Effects -->
+        <div class="globe-hero-overlay"></div>
+        <div class="globe-hero-blur blur-1"></div>
+        <div class="globe-hero-blur blur-2"></div>
+        
+        <!-- 3D Globe Canvas -->
+        <div class="globe-canvas-container" id="globeCanvas"></div>
+        
+        <!-- Hero Content -->
+        <div class="globe-hero-content">
+            <div class="globe-hero-badge globe-hero-animate">
+                <span class="badge-dot"></span>
+                <span>Academic Excellence</span>
+                <span class="badge-dot"></span>
+            </div>
+            
+            <div class="globe-hero-title globe-hero-animate delay-1">
+                <span class="subtitle">Study in</span>
+                <span class="main-title"><span>the UK</span></span>
+                <span class="title-underline"></span>
+            </div>
+            
+            <div class="globe-hero-description globe-hero-animate delay-2">
+                <p>Experience world-renowned education in one of the most <span class="highlight">culturally rich countries</span>.</p>
+                <p>Home to Oxford, Cambridge, and leading research institutions.</p>
+            </div>
+            
+            <div class="globe-hero-stats globe-hero-animate delay-3">
+                <div class="globe-stat">
+                    <span class="globe-stat-number" data-target="160" data-suffix="+">0+</span>
+                    <span class="globe-stat-label">Universities</span>
+                </div>
+                <div class="globe-stat">
+                    <span class="globe-stat-number" data-target="485" data-suffix="K+">0K+</span>
+                    <span class="globe-stat-label">Intl. Students</span>
+                </div>
+                <div class="globe-stat">
+                    <span class="globe-stat-number" data-target="96" data-suffix="%">0%</span>
+                    <span class="globe-stat-label">Visa Success</span>
+                </div>
+                <div class="globe-stat">
+                    <span class="globe-stat-number" data-target="4" data-suffix="">0</span>
+                    <span class="globe-stat-label">Top 10 Unis</span>
+                </div>
+            </div>
+            
+            <div class="globe-hero-actions globe-hero-animate delay-4">
+                <button class="btn-globe-primary" onclick="document.querySelector('#why-uk').scrollIntoView({behavior: 'smooth'})">
+                    Start Your Journey <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn-globe-secondary" onclick="window.location.href='contact.html'">
+                    <i class="fas fa-headset"></i> Talk to Counselor
+                </button>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="globe-scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section-2025 bg-light" id="why-uk">
+
+    <!-- Features Section -->
+    <section class="section-2025 bg-light" id="why-uk">
+        <div class="section-header">
+            <span class="section-tag">Why Choose UK</span>
+            <h2 class="section-title">World-Class British Education</h2>
+            <p class="section-subtitle">Discover why the UK remains a top destination for international students seeking excellence.</p>
+        </div>
+        
+        <div class="bento-grid">
+            <div class="bento-card">
+                <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3 class="feature-title">Prestigious Universities</h3>
+                <p class="feature-description">Home to Oxford, Cambridge, Imperial, and LSE - some of the world's oldest and most prestigious institutions.</p>
+            </div>
+            <div class="bento-card">
+                <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                <h3 class="feature-title">Shorter Duration</h3>
+                <p class="feature-description">Complete your Master's in just 1 year, saving time and money while gaining the same quality education.</p>
+            </div>
+            <div class="bento-card">
+                <div class="feature-icon"><i class="fas fa-briefcase"></i></div>
+                <h3 class="feature-title">Graduate Visa (PSW)</h3>
+                <p class="feature-description">Stay and work for 2 years after graduation with the Post-Study Work visa, gaining valuable UK experience.</p>
+            </div>
+            <div class="bento-card">
+                <div class="feature-icon"><i class="fas fa-flask"></i></div>
+                <h3 class="feature-title">Research Excellence</h3>
+                <p class="feature-description">UK universities contribute to 14% of the world's most highly cited research papers.</p>
+            </div>
+            <div class="bento-card">
+                <div class="feature-icon"><i class="fas fa-pound-sign"></i></div>
+                <h3 class="feature-title">Scholarships Available</h3>
+                <p class="feature-description">Access Chevening, Commonwealth, and university-specific scholarships for international students.</p>
+            </div>
+            <div class="bento-card">
+                <div class="feature-icon"><i class="fas fa-globe-europe"></i></div>
+                <h3 class="feature-title">Gateway to Europe</h3>
+                <p class="feature-description">Experience diverse cultures and travel easily across Europe during your studies.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Universities Section -->
+    <section class="section-2025 bg-white">
+        <div class="section-header">
+            <span class="section-tag">Top Institutions</span>
+            <h2 class="section-title">Partner Universities</h2>
+            <p class="section-subtitle">EduBridge partners with the UK's most prestigious institutions.</p>
+        </div>
+        
+        <div class="university-grid">
+            <!-- University of Oxford -->
+            <div class="university-card">
+                <div class="uni-image-wrapper">
+                    <img src="../assets/images/oxford.jpg" alt="University of Oxford" onerror="this.src='../assets/images/harvard_uni.jpg'">
+                    <div class="uni-image-overlay"></div>
+                    <div class="uni-logo">
+                        <img src="../assets/images/oxford-logo.png" alt="Oxford Logo" onerror="this.src='../assets/images/logo.png'">
+                    </div>
+                </div>
+                <div class="uni-content">
+                    <div class="uni-tags">
+                        <span class="tag tag-primary">Russell Group</span>
+                        <span class="tag tag-secondary">Oxford</span>
+                    </div>
+                    <h3 class="uni-name">University of Oxford</h3>
+                    <p class="uni-location"><i class="fas fa-map-marker-alt"></i> Oxford, England</p>
+                    <div class="uni-stats-row">
+                        <div class="uni-stat">
+                            <span class="uni-stat-value">#3</span>
+                            <span class="uni-stat-label">QS Rank</span>
+                        </div>
+                        <div class="uni-stat">
+                            <span class="uni-stat-value">1096</span>
+                            <span class="uni-stat-label">Founded</span>
+                        </div>
+                    </div>
+                    <div class="uni-action">
+                        <button class="btn-uni btn-uni-primary">View Programs</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- University of Cambridge -->
+            <div class="university-card">
+                <div class="uni-image-wrapper">
+                    <img src="../assets/images/cambridge.jpg" alt="University of Cambridge" onerror="this.src='../assets/images/MIT.jpg'">
+                    <div class="uni-image-overlay"></div>
+                    <div class="uni-logo">
+                        <img src="../assets/images/cambridge-logo.png" alt="Cambridge Logo" onerror="this.src='../assets/images/logo.png'">
+                    </div>
+                </div>
+                <div class="uni-content">
+                    <div class="uni-tags">
+                        <span class="tag tag-primary">Russell Group</span>
+                        <span class="tag tag-secondary">Cambridge</span>
+                    </div>
+                    <h3 class="uni-name">University of Cambridge</h3>
+                    <p class="uni-location"><i class="fas fa-map-marker-alt"></i> Cambridge, England</p>
+                    <div class="uni-stats-row">
+                        <div class="uni-stat">
+                            <span class="uni-stat-value">#2</span>
+                            <span class="uni-stat-label">QS Rank</span>
+                        </div>
+                        <div class="uni-stat">
+                            <span class="uni-stat-value">121</span>
+                            <span class="uni-stat-label">Nobel Prizes</span>
+                        </div>
+                    </div>
+                    <div class="uni-action">
+                        <button class="btn-uni btn-uni-primary">View Programs</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Imperial College London -->
+            <div class="university-card">
+                <div class="uni-image-wrapper">
+                    <img src="../assets/images/imperial.jpg" alt="Imperial College London" onerror="this.src='../assets/images/stanford.jpg'">
+                    <div class="uni-image-overlay"></div>
+                    <div class="uni-logo">
+                        <img src="../assets/images/imperial-logo.png" alt="Imperial Logo" onerror="this.src='../assets/images/logo.png'">
+                    </div>
+                </div>
+                <div class="uni-content">
+                    <div class="uni-tags">
+                        <span class="tag tag-primary">STEM Focus</span>
+                        <span class="tag tag-secondary">London</span>
+                    </div>
+                    <h3 class="uni-name">Imperial College London</h3>
+                    <p class="uni-location"><i class="fas fa-map-marker-alt"></i> London, England</p>
+                    <div class="uni-stats-row">
+                        <div class="uni-stat">
+                            <span class="uni-stat-value">#6</span>
+                            <span class="uni-stat-label">QS Rank</span>
+                        </div>
+                        <div class="uni-stat">
+                            <span class="uni-stat-value">92%</span>
+                            <span class="uni-stat-label">Employment</span>
+                        </div>
+                    </div>
+                    <div class="uni-action">
+                        <button class="btn-uni btn-uni-primary">View Programs</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="view-all-wrapper">
+            <a href="university-matcher.html" class="btn-view-all">
+                Browse All Universities <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Tables Section -->
+    <section class="section-2025 bg-light">
+        <div class="table-section">
+            <!-- Programs Table -->
+            <div class="table-card">
+                <div class="table-header">
+                    <h3>Popular Programs</h3>
+                    <p>Course duration and average tuition fees</p>
+                </div>
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Program</th>
+                            <th>Duration</th>
+                            <th>Avg. Fees (Â£)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Computer Science</td>
+                            <td>3-4 Years</td>
+                            <td>Â£20k - Â£35k</td>
+                        </tr>
+                        <tr>
+                            <td>Business & MBA</td>
+                            <td>1-2 Years</td>
+                            <td>Â£25k - Â£60k</td>
+                        </tr>
+                        <tr>
+                            <td>Engineering</td>
+                            <td>3-4 Years</td>
+                            <td>Â£18k - Â£30k</td>
+                        </tr>
+                        <tr>
+                            <td>Medicine</td>
+                            <td>5-6 Years</td>
+                            <td>Â£35k - Â£45k</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Living Expenses Table -->
+            <div class="table-card">
+                <div class="table-header">
+                    <h3>Living Expenses</h3>
+                    <p>Estimated monthly costs in the UK</p>
+                </div>
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Expense Item</th>
+                            <th>Monthly Cost (Â£)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Accommodation</td>
+                            <td>Â£600 - Â£1,200</td>
+                        </tr>
+                        <tr>
+                            <td>Food & Groceries</td>
+                            <td>Â£200 - Â£400</td>
+                        </tr>
+                        <tr>
+                            <td>Transport</td>
+                            <td>Â£50 - Â£150</td>
+                        </tr>
+                        <tr>
+                            <td>Utilities & Internet</td>
+                            <td>Â£100 - Â£200</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table-footer"> </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Timeline -->
+    <section class="section-2025 bg-white" id="get-started">
+        <div class="section-header">
+            <span class="section-tag">Roadmap</span>
+            <h2 class="section-title">Your Journey to the UK</h2>
+            <p class="section-subtitle">Follow our proven 4-step process to study abroad success</p>
+        </div>
+        
+        <div class="timeline-section">
+            <div class="timeline-line">
+                <div class="timeline-line-progress"></div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <div class="timeline-number">1</div>
+                </div>
+                <div class="timeline-content">
+                    <h3>Research & Counseling</h3>
+                    <p>Connect with our UK education experts to identify the best universities and courses matching your profile, interests, and career goals.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <div class="timeline-number">2</div>
+                </div>
+                <div class="timeline-content">
+                    <h3>Test Preparation</h3>
+                    <p>Prepare for IELTS or TOEFL with our specialized coaching. Most UK universities require an IELTS score of 6.0-7.0.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <div class="timeline-number">3</div>
+                </div>
+                <div class="timeline-content">
+                    <h3>Application & CAS</h3>
+                    <p>We handle your UCAS application and help you secure your Confirmation of Acceptance for Studies (CAS) letter.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <div class="timeline-number">4</div>
+                </div>
+                <div class="timeline-content">
+                    <h3>Visa & Pre-Departure</h3>
+                    <p>Expert guidance for your Student Visa application, interview preparation, and comprehensive pre-departure briefing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2 class="cta-title">Ready to Study in the UK?</h2>
+            <p class="cta-subtitle">Take the first step towards your British education journey. Our experts are here to guide you every step of the way.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn-cta btn-cta-white">
+                    <i class="fas fa-calendar-check"></i> Book Free Consultation
+                </a>
+                <a href="tel:+8801234567890" class="btn-cta btn-cta-outline">
+                    <i class="fas fa-phone"></i> Call Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer 2025 -->
+    <footer class="footer-2025">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>EduBridge BD</h3>
+                <p>Your trusted partner for study abroad success. We help students achieve their dreams of studying in top universities worldwide.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Study Destinations</h4>
+                <ul>
+                    <li><a href="study-in-usa.html">United States</a></li>
+                    <li><a href="study-in-uk.html">United Kingdom</a></li>
+                    <li><a href="study-in-canada.html">Canada</a></li>
+                    <li><a href="study-in-australia.html">Australia</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">University Selection</a></li>
+                    <li><a href="#">Visa Guidance</a></li>
+                    <li><a href="#">Scholarship Help</a></li>
+                    <li><a href="#">Test Preparation</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+8801234567890"><i class="fas fa-phone"></i> +880 123 456 7890</a></li>
+                    <li><a href="mailto:info@edubridge.bd"><i class="fas fa-envelope"></i> info@edubridge.bd</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 EduBridge BD. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="../assets/js/study-destination-2025.js"></script>
+    <script src="../assets/js/globe-hero.js"></script>
+    <script>
+        // Initialize 3D Globe with UK light theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const globe = new GlobeHero('globeCanvas', {
+                rotationSpeed: 0.002,
+                globeRadius: 1.4,
+                wireframeColor: 0x7C3AED, // UK Purple
+                wireframeOpacity: 0.08,
+                cameraZ: 3.2,
+                segments: 64
+            });
+
+            // Initialize animations
+            initGlobeHeroAnimations();
+        });
+    </script>
+    <script src="../assets/js/header-manager.js?v=1.1"></script>
+    <script src="../assets/js/chatbot.js?v=4.0"></script>
+</body>
+</html>
+
+
+
+

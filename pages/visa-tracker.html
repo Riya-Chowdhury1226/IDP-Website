@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visa Application Tracker | EduBridge BD</title>
+    <meta name="description" content="Track your visa application status step-by-step with real-time updates.">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/idp-style.css">
+    <link rel="stylesheet" href="../assets/css/new-features.css">
+    <style>
+        .visa-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 24px;
+        }
+        .visa-step {
+            display: flex;
+            gap: 20px;
+            padding: 24px;
+            background: white;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(0,0,0,0.04);
+            margin-bottom: 12px;
+            position: relative;
+            transition: all 0.3s;
+        }
+        .visa-step:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .visa-step.completed {
+            border-left: 3px solid var(--success);
+        }
+        .visa-step.current {
+            border-left: 3px solid var(--primary);
+            background: rgba(99,102,241,0.02);
+        }
+        .visa-step.pending {
+            border-left: 3px solid #e2e8f0;
+            opacity: 0.6;
+        }
+        .step-icon-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .visa-step.completed .step-icon-circle {
+            background: rgba(16,185,129,0.1);
+            color: var(--success);
+        }
+        .visa-step.current .step-icon-circle {
+            background: rgba(99,102,241,0.1);
+            color: var(--primary);
+            animation: pulse 2s infinite;
+        }
+        .visa-step.pending .step-icon-circle {
+            background: #f1f5f9;
+            color: #cbd5e1;
+        }
+        .step-info h4 {
+            margin: 0 0 4px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .step-info p {
+            margin: 0 0 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .step-date {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .step-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .doc-mini-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid rgba(0,0,0,0.04);
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .doc-mini-item .doc-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        .countdown-card {
+            background: var(--primary-gradient);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .countdown-card .days {
+            font-family: 'Outfit';
+            font-size: 48px;
+            font-weight: 800;
+        }
+        .countdown-card .label {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+        .visa-timeline-connector {
+            position: absolute;
+            left: 47px;
+            top: 72px;
+            bottom: -12px;
+            width: 2px;
+            background: #e2e8f0;
+        }
+        .visa-step.completed .visa-timeline-connector {
+            background: var(--success);
+        }
+        .visa-step.current .visa-timeline-connector {
+            background: linear-gradient(180deg, var(--primary), #e2e8f0);
+        }
+        @media (max-width: 900px) { .visa-layout { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="feature-page">
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-brand">
+            <a href="../index.html" style="display: flex; align-items: center; text-decoration: none; cursor: pointer;">
+                <div class="logo-icon">
+                    <img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image" style="width:90px;height:90px;">
+                </div>
+                <div class="brand-text">
+                    <span class="logo" style="font-size:2rem;font-weight:800;color:#005A9C;">EduBridge BD</span>
+                    <span class="tagline" style="font-size:1rem;color:#6C757D;">Bridge to Global Education</span>
+                </div>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="study-abroad-steps.html" class="nav-link">Study abroad steps</a></li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link">Study destinations <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="study-in-usa.html"><i class="fas fa-flag-usa"></i> Study in USA</a>
+                    <a href="study-in-uk.html"><i class="fas fa-flag"></i> Study in UK</a>
+                    <a href="study-in-canada.html"><i class="fas fa-leaf"></i> Study in Canada</a>
+                    <a href="study-in-australia.html"><i class="fas fa-globe-oceania"></i> Study in Australia</a>
+                    <a href="destinations.html"><i class="fas fa-globe"></i> All Destinations</a>
+                </div>
+            </li>
+            <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Find a course</a></li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link">IELTS <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="what-is-ielts.html"><i class="fas fa-question-circle"></i> What is IELTS?</a>
+                    <a href="why-edubridge-ielts.html"><i class="fas fa-star"></i> Why EduBridge IELTS?</a>
+                    <a href="ielts-preparation.html"><i class="fas fa-graduation-cap"></i> IELTS Preparation</a>
+                </div>
+            </li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link active">Student Essentials <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu mega-dropdown student-essentials">
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-bullseye"></i> Planning Tools</h4>
+                        <a href="document-checklist.html"><i class="fas fa-clipboard-list"></i> Document Checklist</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-money-bill-wave"></i> Funding & Scholarships</h4>
+                        <a href="scholarship-finder.html"><i class="fas fa-search-dollar"></i> Scholarship Finder</a>
+                        <a href="application-tracker.html"><i class="fas fa-tasks"></i> Application Tracker</a>
+                        <a href="scholarships.html"><i class="fas fa-graduation-cap"></i> All Scholarships</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-university"></i> University Selection</h4>
+                        <a href="university-matcher.html"><i class="fas fa-university"></i> University Matcher</a>
+                        <a href="find-courses.html"><i class="fas fa-search"></i> Find Courses</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-robot"></i> Smart Assistance</h4>
+                        </div>
+                </div>
+            </li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <button class="btn-secondary" onclick="openWishlist()" title="Wishlist">
+                <i class="fas fa-heart"></i> <span class="wishlist-count">0</span>
+            </button>
+            <button class="btn-secondary" onclick="openLogin()" title="Login">
+                <i class="fas fa-user-circle"></i> Login
+            </button>
+            <button class="btn-primary" onclick="openSignup()" title="Get Started">
+                <i class="fas fa-rocket"></i> GET STARTED
+            </button>
+            
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="feature-container">
+
+    <div class="feature-header animate-in">
+        <div class="badge"><i class="fas fa-passport"></i> Visa Tracker</div>
+        <h1>Visa Application <span>Tracker</span></h1>
+        <p>Monitor every step of your visa process in real-time. Stay informed and reduce anxiety.</p>
+    </div>
+
+    <!-- Status Summary -->
+    <div class="stats-row animate-in animate-delay-1">
+        <div class="stat-mini-card">
+            <div class="stat-icon" style="background:rgba(99,102,241,0.1);color:#6366f1;"><i class="fas fa-passport"></i></div>
+            <div class="stat-value">F-1</div>
+            <div class="stat-label">Visa Type</div>
+        </div>
+        <div class="stat-mini-card">
+            <div class="stat-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><i class="fas fa-check"></i></div>
+            <div class="stat-value">4/7</div>
+            <div class="stat-label">Steps Done</div>
+        </div>
+        <div class="stat-mini-card">
+            <div class="stat-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-hourglass-half"></i></div>
+            <div class="stat-value">In Review</div>
+            <div class="stat-label">Current Status</div>
+        </div>
+        <div class="stat-mini-card">
+            <div class="stat-icon" style="background:rgba(14,165,233,0.1);color:#0ea5e9;"><i class="fas fa-flag"></i></div>
+            <div class="stat-value">🇺🇸 USA</div>
+            <div class="stat-label">Destination</div>
+        </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="glass-card-static animate-in animate-delay-1" style="margin-bottom:24px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-size:14px;font-weight:600;">Overall Progress</span>
+            <span style="font-size:14px;font-weight:700;color:var(--primary);">57%</span>
+        </div>
+        <div class="progress-bar-track" style="height:12px;">
+            <div class="progress-bar-fill" style="width:57%;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--text-muted);">
+            <span>Applied: Jan 15</span>
+            <span>Est. Completion: Mar 15</span>
+        </div>
+    </div>
+
+    <div class="visa-layout">
+        <!-- Steps -->
+        <div class="animate-in animate-delay-2">
+            <div class="visa-step completed">
+                <div class="visa-timeline-connector"></div>
+                <div class="step-icon-circle"><i class="fas fa-file-alt"></i></div>
+                <div class="step-info">
+                    <h4>1. Application Submitted</h4>
+                    <p>DS-160 form completed and submitted with correct information.</p>
+                    <div class="step-date"><i class="far fa-calendar"></i> January 15, 2026 · ✅ Completed</div>
+                </div>
+            </div>
+
+            <div class="visa-step completed">
+                <div class="visa-timeline-connector"></div>
+                <div class="step-icon-circle"><i class="fas fa-money-bill"></i></div>
+                <div class="step-info">
+                    <h4>2. SEVIS Fee Paid</h4>
+                    <p>I-901 SEVIS fee ($350) paid successfully via credit card.</p>
+                    <div class="step-date"><i class="far fa-calendar"></i> January 18, 2026 · ✅ Completed</div>
+                </div>
+            </div>
+
+            <div class="visa-step completed">
+                <div class="visa-timeline-connector"></div>
+                <div class="step-icon-circle"><i class="fas fa-calendar-check"></i></div>
+                <div class="step-info">
+                    <h4>3. Interview Scheduled</h4>
+                    <p>Visa interview appointment booked at US Embassy, Dhaka.</p>
+                    <div class="step-date"><i class="far fa-calendar"></i> January 22, 2026 · ✅ Completed</div>
+                </div>
+            </div>
+
+            <div class="visa-step completed">
+                <div class="visa-timeline-connector"></div>
+                <div class="step-icon-circle"><i class="fas fa-fingerprint"></i></div>
+                <div class="step-info">
+                    <h4>4. Biometrics Collected</h4>
+                    <p>Fingerprints and photo captured at VFS Global, Dhaka.</p>
+                    <div class="step-date"><i class="far fa-calendar"></i> February 1, 2026 · ✅ Completed</div>
+                </div>
+            </div>
+
+            <div class="visa-step current">
+                <div class="visa-timeline-connector"></div>
+                <div class="step-icon-circle"><i class="fas fa-comments"></i></div>
+                <div class="step-info">
+                    <h4>5. Interview Completed — Under Review</h4>
+                    <p>Interview was conducted on February 10. The consular officer asked about study plans, financial proof, and ties to Bangladesh. Application is currently under administrative processing.</p>
+                    <div class="step-date"><i class="far fa-calendar"></i> February 10, 2026 · ⏳ Processing (est. 2-4 weeks)</div>
+                    <div class="step-actions">
+                        <span class="tag tag-warning"><i class="fas fa-spinner fa-spin"></i> Under Review</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visa-step pending">
+                <div class="visa-timeline-connector"></div>
+                <div class="step-icon-circle"><i class="fas fa-stamp"></i></div>
+                <div class="step-info">
+                    <h4>6. Visa Approved</h4>
+                    <p>Waiting for final decision from the embassy.</p>
+                    <div class="step-date">⏳ Pending</div>
+                </div>
+            </div>
+
+            <div class="visa-step pending">
+                <div class="step-icon-circle"><i class="fas fa-envelope-open-text"></i></div>
+                <div class="step-info">
+                    <h4>7. Passport Returned with Visa</h4>
+                    <p>Passport will be returned via courier or collected from VFS.</p>
+                    <div class="step-date">⏳ Pending</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="animate-in animate-delay-3">
+            <div class="countdown-card">
+                <div class="label">Estimated Wait Time</div>
+                <div class="days">14</div>
+                <div class="label">days remaining</div>
+                <div style="margin-top:12px;font-size:12px;opacity:0.7;">Based on average processing times</div>
+            </div>
+
+            <div class="glass-card-static" style="margin-bottom:20px;">
+                <h3 style="font-family:'Outfit';font-size:16px;font-weight:700;margin:0 0 16px;"><i class="fas fa-folder-open" style="color:var(--primary);margin-right:8px;"></i>Documents Submitted</h3>
+                <div class="doc-mini-item">
+                    <div class="doc-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><i class="fas fa-check"></i></div>
+                    <span style="flex:1;">DS-160 Confirmation</span>
+                    <span class="tag tag-success">✓</span>
+                </div>
+                <div class="doc-mini-item">
+                    <div class="doc-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><i class="fas fa-check"></i></div>
+                    <span style="flex:1;">I-20 Form</span>
+                    <span class="tag tag-success">✓</span>
+                </div>
+                <div class="doc-mini-item">
+                    <div class="doc-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><i class="fas fa-check"></i></div>
+                    <span style="flex:1;">SEVIS Fee Receipt</span>
+                    <span class="tag tag-success">✓</span>
+                </div>
+                <div class="doc-mini-item">
+                    <div class="doc-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><i class="fas fa-check"></i></div>
+                    <span style="flex:1;">Bank Statements</span>
+                    <span class="tag tag-success">✓</span>
+                </div>
+                <div class="doc-mini-item">
+                    <div class="doc-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><i class="fas fa-check"></i></div>
+                    <span style="flex:1;">IELTS Score Report</span>
+                    <span class="tag tag-success">✓</span>
+                </div>
+                <div class="doc-mini-item">
+                    <div class="doc-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><i class="fas fa-check"></i></div>
+                    <span style="flex:1;">Passport Copy</span>
+                    <span class="tag tag-success">✓</span>
+                </div>
+            </div>
+
+            <div class="glass-card-static" style="margin-bottom:20px;">
+                <h3 style="font-family:'Outfit';font-size:16px;font-weight:700;margin:0 0 12px;"><i class="fas fa-lightbulb" style="color:var(--warning);margin-right:8px;"></i>Tips While Waiting</h3>
+                <ul style="font-size:13px;color:var(--text-secondary);line-height:2;padding-left:16px;margin:0;">
+                    <li>Don't make non-refundable travel bookings yet</li>
+                    <li>Keep your phone accessible for calls</li>
+                    <li>Check email for additional document requests</li>
+                    <li>Start planning accommodation research</li>
+                    <li>Connect with future classmates online</li>
+                </ul>
+            </div>
+
+            <div class="glass-card-static">
+                <h3 style="font-family:'Outfit';font-size:16px;font-weight:700;margin:0 0 12px;"><i class="fas fa-headset" style="color:var(--primary);margin-right:8px;"></i>Need Help?</h3>
+                <p style="font-size:13px;color:var(--text-secondary);margin:0 0 12px;">Our visa counselors are available to answer your questions.</p>
+                <button class="btn-primary-feat" style="width:100%;justify-content:center;"><i class="fas fa-phone"></i> Contact Counselor</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../assets/js/chatbot.js?v=4.0"></script>
+</body>
+</html>
+
+
+

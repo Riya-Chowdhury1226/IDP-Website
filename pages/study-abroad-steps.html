@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Abroad Steps - Your Complete Journey Guide | EduBridge BD</title>
+    <meta name="description" content="Follow our proven step-by-step guide to study abroad. From initial research to arriving at your destination — EduBridge BD guides you every step of the way.">
+    
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../assets/css/idp-style.css?v=2025.1.9">
+    <link rel="stylesheet" href="../assets/css/advanced-features.css?v=2025.1.9">
+    <link rel="stylesheet" href="../assets/css/study-destination-2025.css?v=2025.1.9">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; color: #1a202c; overflow-x: hidden; }
+
+        /* ============ HERO SECTION ============ */
+        .steps-hero {
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 40%, #24243e 100%);
+            overflow: hidden;
+            padding: 8rem 2rem 4rem;
+        }
+
+        .steps-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(102, 126, 234, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(245, 87, 108, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(118, 75, 162, 0.15) 0%, transparent 60%);
+            z-index: 1;
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            animation: particleFloat 8s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { top: 45%; left: 85%; animation-delay: 1.5s; width: 4px; height: 4px; }
+        .particle:nth-child(3) { top: 75%; left: 20%; animation-delay: 3s; width: 8px; height: 8px; }
+        .particle:nth-child(4) { top: 25%; left: 70%; animation-delay: 4.5s; }
+        .particle:nth-child(5) { top: 60%; left: 50%; animation-delay: 2s; width: 5px; height: 5px; }
+        .particle:nth-child(6) { top: 85%; left: 75%; animation-delay: 5.5s; width: 3px; height: 3px; }
+        .particle:nth-child(7) { top: 10%; left: 55%; animation-delay: 1s; width: 7px; height: 7px; }
+        .particle:nth-child(8) { top: 40%; left: 35%; animation-delay: 6s; }
+
+        @keyframes particleFloat {
+            0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.3; }
+            25% { transform: translateY(-30px) translateX(15px) scale(1.3); opacity: 0.7; }
+            50% { transform: translateY(-15px) translateX(-10px) scale(0.8); opacity: 0.5; }
+            75% { transform: translateY(-45px) translateX(20px) scale(1.1); opacity: 0.6; }
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 0.7rem 1.6rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5.5vw, 4.2rem);
+            font-weight: 800;
+            color: white;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-title .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #f5576c 50%, #ffa500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.75);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+            font-weight: 400;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .btn-hero {
+            padding: 1rem 2.2rem;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+        }
+
+        .btn-hero-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.35);
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 14px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-hero-outline {
+            background: rgba(255,255,255,0.06);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-hero-outline:hover {
+            background: rgba(255,255,255,0.12);
+            border-color: rgba(255,255,255,0.4);
+            transform: translateY(-3px);
+        }
+
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .scroll-line {
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(1); }
+            50% { opacity: 1; transform: scaleY(1.3); }
+        }
+
+        .hero-scroll-hint span {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ============ STEPS OVERVIEW ============ */
+        .steps-overview {
+            padding: 7rem 2rem;
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%);
+            position: relative;
+        }
+
+        .steps-overview .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .section-heading {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: #1a202c;
+            margin-bottom: 1rem;
+        }
+
+        .section-subheading {
+            font-size: 1.15rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Journey Path */
+        .journey-path {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .journey-connector {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f5576c, #ffa500, #10b981, #3b82f6);
+            border-radius: 2px;
+            z-index: 0;
+            display: none;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            border: 1px solid rgba(0,0,0,0.04);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            overflow: hidden;
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--step-color, linear-gradient(135deg, #667eea, #764ba2));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            transform-origin: left;
+        }
+
+        .step-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        .step-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .step-card:hover .step-icon-wrap {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .step-number-badge {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.2rem;
+            width: 36px;
+            height: 36px;
+            background: var(--step-color, linear-gradient(135deg, #667eea, #764ba2));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .step-icon-wrap {
+            width: 80px;
+            height: 80px;
+            background: var(--step-color, linear-gradient(135deg, #667eea, #764ba2));
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.8rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .step-icon-wrap i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .step-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 0.8rem;
+        }
+
+        .step-card p {
+            font-size: 0.95rem;
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: #667eea;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .step-link i {
+            transition: transform 0.3s ease;
+        }
+
+        .step-card:hover .step-link {
+            gap: 0.8rem;
+        }
+
+        .step-card:hover .step-link i {
+            transform: translateX(4px);
+        }
+
+        /* Step Colors */
+        .step-card:nth-child(1) { --step-color: linear-gradient(135deg, #667eea, #764ba2); }
+        .step-card:nth-child(2) { --step-color: linear-gradient(135deg, #f093fb, #f5576c); }
+        .step-card:nth-child(3) { --step-color: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .step-card:nth-child(4) { --step-color: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .step-card:nth-child(5) { --step-color: linear-gradient(135deg, #fa709a, #fee140); }
+        .step-card:nth-child(6) { --step-color: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+
+        /* ============ INTERACTIVE TIMELINE ============ */
+        .timeline-section {
+            padding: 7rem 2rem;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #1e293b 100%);
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+        .timeline-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3Cpattern id='grid' width='10' height='10' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 10 0 L 0 0 0 10' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='0.5'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23grid)'/%3E%3C/svg%3E");
+            opacity: 0.8;
+        }
+
+        .timeline-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .vertical-timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .vertical-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 30px;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, #667eea, #764ba2, #f5576c, #43e97b, #ffa500, #a18cd1);
+            border-radius: 2px;
+        }
+
+        .tl-item {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.6s ease;
+        }
+
+        .tl-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .tl-marker {
+            position: absolute;
+            left: 14px;
+            top: 4px;
+            width: 34px;
+            height: 34px;
+            background: var(--tl-color, #667eea);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 0.85rem;
+            box-shadow: 0 0 0 6px rgba(102, 126, 234, 0.15), 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+
+        .tl-content {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 2rem;
+            border-radius: 18px;
+            transition: all 0.4s ease;
+        }
+
+        .tl-content:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateX(8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .tl-content h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: white;
+        }
+
+        .tl-content p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .tl-content .tl-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tl-tag {
+            background: rgba(255,255,255,0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .tl-item:nth-child(1) .tl-marker { --tl-color: #667eea; }
+        .tl-item:nth-child(2) .tl-marker { --tl-color: #f5576c; }
+        .tl-item:nth-child(3) .tl-marker { --tl-color: #4facfe; }
+        .tl-item:nth-child(4) .tl-marker { --tl-color: #43e97b; }
+        .tl-item:nth-child(5) .tl-marker { --tl-color: #ffa500; }
+        .tl-item:nth-child(6) .tl-marker { --tl-color: #a18cd1; }
+
+        /* ============ WHY EDUBRIDGE ============ */
+        .why-edubridge {
+            padding: 7rem 2rem;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reason-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0,0,0,0.04);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reason-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.03) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.1);
+        }
+
+        .reason-card:hover::after {
+            opacity: 1;
+        }
+
+        .reason-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.25);
+        }
+
+        .reason-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 0.6rem;
+        }
+
+        .reason-card p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* ============ CTA SECTION ============ */
+        .cta-section-steps {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f5576c 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section-steps::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 50%);
+        }
+
+        .cta-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-inner h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+
+        .cta-inner p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta {
+            padding: 1rem 2.2rem;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+        }
+
+        .btn-cta-white {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .btn-cta-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(0,0,0,0.2);
+        }
+
+        .btn-cta-ghost {
+            background: rgba(255,255,255,0.12);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-cta-ghost:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ============ ANIMATIONS ============ */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============ RESPONSIVENESS ============ */
+        @media (max-width: 1024px) {
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .steps-hero {
+                min-height: 80vh;
+                padding: 7rem 1.5rem 3rem;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .hero-cta-group, .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-hero, .btn-cta {
+                width: 100%;
+                max-width: 320px;
+                justify-content: center;
+            }
+
+            .vertical-timeline::before {
+                left: 20px;
+            }
+
+            .tl-item {
+                padding-left: 60px;
+            }
+
+            .tl-marker {
+                left: 5px;
+                width: 30px;
+                height: 30px;
+                font-size: 0.75rem;
+            }
+
+            .reasons-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .journey-connector {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="destination-page">
+    <!-- Navigation (Same as Study in USA) -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html" style="display: flex; align-items: center; text-decoration: none; cursor: pointer;">
+                    <div class="logo-icon">
+                        <img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image" style="width:90px;height:90px;">
+                    </div>
+                    <div class="brand-text">
+                        <span class="logo" style="font-size:2rem;font-weight:800;color:#005A9C;">EduBridge BD</span>
+                        <span class="tagline" style="font-size:1rem;color:#6C757D;">Bridge to Global Education</span>
+                    </div>
+                </a>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="study-abroad-steps.html" class="nav-link active">Study abroad steps</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Study destinations <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="study-in-usa.html"><i class="fas fa-flag-usa"></i> Study in USA</a>
+                        <a href="study-in-uk.html"><i class="fas fa-flag"></i> Study in UK</a>
+                        <a href="study-in-canada.html"><i class="fas fa-leaf"></i> Study in Canada</a>
+                        <a href="study-in-australia.html"><i class="fas fa-globe-oceania"></i> Study in Australia</a>
+                        <a href="destinations.html"><i class="fas fa-globe"></i> All Destinations</a>
+                    </div>
+                </li>
+                <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Find a course</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">IELTS <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="what-is-ielts.html"><i class="fas fa-question-circle"></i> What is IELTS?</a>
+                        <a href="why-edubridge-ielts.html"><i class="fas fa-star"></i> Why EduBridge IELTS?</a>
+                        <a href="ielts-preparation.html"><i class="fas fa-graduation-cap"></i> IELTS Preparation</a>
+                    </div>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Student Essentials <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu mega-dropdown student-essentials">
+                        <div class="dropdown-section">
+                            <h4><i class="fas fa-bullseye"></i> Planning Tools</h4>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4><i class="fas fa-money-bill-wave"></i> Funding & Scholarships</h4>
+                            <a href="scholarship-finder.html"><i class="fas fa-search-dollar"></i> Scholarship Finder</a>
+                            <a href="application-tracker.html"><i class="fas fa-tasks"></i> Application Tracker</a>
+                            <a href="scholarships.html"><i class="fas fa-graduation-cap"></i> All Scholarships</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4><i class="fas fa-university"></i> University Selection</h4>
+                            <a href="university-matcher.html"><i class="fas fa-university"></i> University Matcher</a>
+                            <a href="find-courses.html"><i class="fas fa-search"></i> Find Courses</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4><i class="fas fa-robot"></i> Smart Assistance</h4>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="btn-secondary" onclick="openWishlist()" title="Wishlist">
+                    <i class="fas fa-heart"></i> <span class="wishlist-count">0</span>
+                </button>
+                <button class="btn-secondary" onclick="openLogin()" title="Login">
+                    <i class="fas fa-user-circle"></i> Login
+                </button>
+                <button class="btn-primary" onclick="openSignup()" title="Get Started">
+                    <i class="fas fa-rocket"></i> GET STARTED
+                </button>
+                
+                <!-- Mobile Menu Toggle -->
+                <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="mobile-menu-logo">
+                <div class="mobile-logo-icon">
+                    <img src="../assets/images/logo.png" alt="EduBridge Logo" class="mobile-logo-image">
+                </div>
+                <span>EduBridge BD</span>
+            </div>
+            <button class="mobile-menu-close" onclick="closeMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <ul class="mobile-menu-items">
+            <li class="mobile-menu-item">
+                <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="study-abroad-steps.html" class="active"><i class="fas fa-route"></i> Study Abroad Steps</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="destinations.html"><i class="fas fa-globe-americas"></i> Study Destinations</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="find-courses.html"><i class="fas fa-search"></i> Find a Course</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="what-is-ielts.html"><i class="fas fa-language"></i> IELTS</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="steps-hero">
+        <div class="hero-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <div class="hero-inner">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Your Complete Roadmap to Success
+            </div>
+
+            <h1 class="hero-title">
+                Your <span class="gradient-text">Study Abroad</span><br>Journey Starts Here
+            </h1>
+
+            <p class="hero-description">
+                From your first spark of inspiration to settling into your new campus — follow our proven 6-step guide designed for Bangladeshi students aiming for world-class education.
+            </p>
+
+            <div class="hero-cta-group">
+                <a href="#steps" class="btn-hero btn-hero-primary" onclick="document.querySelector('#steps').scrollIntoView({behavior: 'smooth'}); return false;">
+                    <i class="fas fa-route"></i> Explore All Steps
+                </a>
+                <a href="contact.html" class="btn-hero btn-hero-outline">
+                    <i class="fas fa-headset"></i> Talk to a Counselor
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-scroll-hint">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- Steps Overview -->
+    <section class="steps-overview" id="steps">
+        <div class="section-header">
+            <div class="section-tag-pill"><i class="fas fa-map-signs"></i> 6 Essential Steps</div>
+            <h2 class="section-heading">Your Study Abroad Roadmap</h2>
+            <p class="section-subheading">Each step brings you closer to your dream of studying at a world-class university. Click any step to learn more.</p>
+        </div>
+
+        <div class="journey-path">
+            <div class="steps-grid">
+                <!-- Step 1 -->
+                <div class="step-card animate-on-scroll">
+                    <div class="step-number-badge">01</div>
+                    <div class="step-icon-wrap">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Why Study Abroad?</h3>
+                    <p>Discover the life-changing benefits of international education and how it can transform your career and worldview.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-card animate-on-scroll">
+                    <div class="step-number-badge">02</div>
+                    <div class="step-icon-wrap">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Where & What to Study?</h3>
+                    <p>Find the perfect country, university, and program that matches your goals, budget, and aspirations.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-card animate-on-scroll">
+                    <div class="step-number-badge">03</div>
+                    <div class="step-icon-wrap">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>How Do I Apply?</h3>
+                    <p>Master the application process — from gathering documents to writing standout personal statements.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-card animate-on-scroll">
+                    <div class="step-number-badge">04</div>
+                    <div class="step-icon-wrap">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>After Receiving an Offer</h3>
+                    <p>Congratulations! Learn what to do next — accepting your offer, paying deposits, and visa applications.</p>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="step-card animate-on-scroll">
+                    <div class="step-number-badge">05</div>
+                    <div class="step-icon-wrap">
+                        <i class="fas fa-suitcase"></i>
+                    </div>
+                    <h3>Prepare to Depart</h3>
+                    <p>Pack with confidence — essential checklists, visa documents, travel tips, and pre-departure guidance.</p>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="step-card animate-on-scroll">
+                    <div class="step-number-badge">06</div>
+                    <div class="step-icon-wrap">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Arrive & Thrive</h3>
+                    <p>Hit the ground running — settling in, campus life, building networks, and making the most of your experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+        <div class="timeline-wrapper">
+            <div class="section-header" style="text-align:center; margin-bottom:4rem;">
+                <div class="section-tag-pill"><i class="fas fa-clock"></i> Recommended Timeline</div>
+                <h2 class="section-heading" style="color:white;">When Should You Start?</h2>
+                <p class="section-subheading" style="color:rgba(255,255,255,0.6);">Follow this timeline to ensure you're on track for a smooth study abroad journey.</p>
+            </div>
+
+            <div class="vertical-timeline">
+                <div class="tl-item">
+                    <div class="tl-marker">1</div>
+                    <div class="tl-content">
+                        <h3>18-24 Months Before Departure</h3>
+                        <p>Begin researching destinations and programs. Take career assessments. Attend education fairs and connect with EduBridge counselors.</p>
+                        <div class="tl-tags">
+                            <span class="tl-tag">Research</span>
+                            <span class="tl-tag">Planning</span>
+                            <span class="tl-tag">Counseling</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tl-item">
+                    <div class="tl-marker">2</div>
+                    <div class="tl-content">
+                        <h3>12-18 Months Before Departure</h3>
+                        <p>Start IELTS/TOEFL preparation. Take standardized tests (GRE/GMAT/SAT). Shortlist universities and check requirements.</p>
+                        <div class="tl-tags">
+                            <span class="tl-tag">IELTS</span>
+                            <span class="tl-tag">Test Prep</span>
+                            <span class="tl-tag">Shortlisting</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tl-item">
+                    <div class="tl-marker">3</div>
+                    <div class="tl-content">
+                        <h3>8-12 Months Before Departure</h3>
+                        <p>Prepare application documents. Write personal statements. Gather recommendation letters. Submit applications before deadlines.</p>
+                        <div class="tl-tags">
+                            <span class="tl-tag">Applications</span>
+                            <span class="tl-tag">Documents</span>
+                            <span class="tl-tag">SOPs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tl-item">
+                    <div class="tl-marker">4</div>
+                    <div class="tl-content">
+                        <h3>4-8 Months Before Departure</h3>
+                        <p>Receive offers. Accept your preferred offer. Pay deposits. Apply for scholarships and financial aid. Begin visa process.</p>
+                        <div class="tl-tags">
+                            <span class="tl-tag">Offers</span>
+                            <span class="tl-tag">Visa</span>
+                            <span class="tl-tag">Scholarships</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tl-item">
+                    <div class="tl-marker">5</div>
+                    <div class="tl-content">
+                        <h3>1-4 Months Before Departure</h3>
+                        <p>Complete visa interview. Book accommodation. Arrange travel insurance. Attend pre-departure orientation. Book flights.</p>
+                        <div class="tl-tags">
+                            <span class="tl-tag">Travel</span>
+                            <span class="tl-tag">Accommodation</span>
+                            <span class="tl-tag">Insurance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tl-item">
+                    <div class="tl-marker">6</div>
+                    <div class="tl-content">
+                        <h3>Arrival & First Month</h3>
+                        <p>Airport pickup and arrival. Orientation week. Open bank account. Register with your institution. Explore campus and settle in.</p>
+                        <div class="tl-tags">
+                            <span class="tl-tag">Arrival</span>
+                            <span class="tl-tag">Orientation</span>
+                            <span class="tl-tag">Settling In</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why EduBridge -->
+    <section class="why-edubridge">
+        <div class="section-header" style="text-align:center; margin-bottom:4rem;">
+            <div class="section-tag-pill"><i class="fas fa-shield-alt"></i> Why EduBridge BD</div>
+            <h2 class="section-heading">We're With You Every Step</h2>
+            <p class="section-subheading">EduBridge BD isn't just a consultancy — we're your partner throughout the entire journey.</p>
+        </div>
+
+        <div class="reasons-grid">
+            <div class="reason-card animate-on-scroll">
+                <div class="reason-icon"><i class="fas fa-user-tie"></i></div>
+                <h3>Expert Counselors</h3>
+                <p>Our team of certified education counselors has helped 10,000+ students find their dream universities across 30+ countries.</p>
+            </div>
+            <div class="reason-card animate-on-scroll">
+                <div class="reason-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                <h3>Free Consultation</h3>
+                <p>Get personalized guidance at no cost. We believe every student deserves access to world-class advice.</p>
+            </div>
+            <div class="reason-card animate-on-scroll">
+                <div class="reason-icon"><i class="fas fa-globe-americas"></i></div>
+                <h3>700+ Partner Universities</h3>
+                <p>Direct partnerships with top universities in USA, UK, Canada, Australia, and more for smoother applications.</p>
+            </div>
+            <div class="reason-card animate-on-scroll">
+                <div class="reason-icon"><i class="fas fa-award"></i></div>
+                <h3>98% Visa Success Rate</h3>
+                <p>Our thorough preparation and expert guidance ensures you walk into your visa interview with full confidence.</p>
+            </div>
+            <div class="reason-card animate-on-scroll">
+                <div class="reason-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Scholarship Assistance</h3>
+                <p>We help you identify and apply for scholarships that can significantly reduce your education costs.</p>
+            </div>
+            <div class="reason-card animate-on-scroll">
+                <div class="reason-icon"><i class="fas fa-headset"></i></div>
+                <h3>Post-Arrival Support</h3>
+                <p>Our support doesn't end at departure. We're here for you even after you've landed in your new country.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section-steps">
+        <div class="cta-inner">
+            <h2>Ready to Begin Your Journey?</h2>
+            <p>Take the first step towards your international education dream. Our expert counselors are ready to guide you through every step.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn-cta btn-cta-white">
+                    <i class="fas fa-calendar-check"></i> Book Free Consultation
+                </a>
+                <a href="tel:+8801234567890" class="btn-cta btn-cta-ghost">
+                    <i class="fas fa-phone"></i> Call Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as Study in USA) -->
+    <footer class="footer-2025">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>EduBridge BD</h3>
+                <p>Your trusted partner for study abroad success. We help students achieve their dreams of studying in top universities worldwide.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Study Destinations</h4>
+                <ul>
+                    <li><a href="study-in-usa.html">United States</a></li>
+                    <li><a href="study-in-uk.html">United Kingdom</a></li>
+                    <li><a href="study-in-canada.html">Canada</a></li>
+                    <li><a href="study-in-australia.html">Australia</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">University Selection</a></li>
+                    <li><a href="#">Visa Guidance</a></li>
+                    <li><a href="#">Scholarship Help</a></li>
+                    <li><a href="#">Test Preparation</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+8801234567890"><i class="fas fa-phone"></i> +880 123 456 7890</a></li>
+                    <li><a href="mailto:info@edubridge.bd"><i class="fas fa-envelope"></i> info@edubridge.bd</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 EduBridge BD. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="../assets/js/study-destination-2025.js"></script>
+    <script>
+        // Scroll Animation Observer
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 100);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.animate-on-scroll, .tl-item').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Scroll progress bar
+            window.addEventListener('scroll', () => {
+                const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+                let bar = document.querySelector('.scroll-progress-bar');
+                if (!bar) {
+                    bar = document.createElement('div');
+                    bar.className = 'scroll-progress-bar';
+                    bar.style.cssText = 'position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#667eea,#764ba2,#f5576c);z-index:10000;transition:width 0.15s ease;';
+                    document.body.appendChild(bar);
+                }
+                bar.style.width = scrolled + '%';
+            });
+
+            // Back to top
+            const backToTop = document.querySelector('.back-to-top');
+            if (backToTop) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 500) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                });
+                backToTop.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        });
+
+        // Nav helper functions
+        function openWishlist() {
+            window.location.href = 'login.html';
+        }
+        function openLogin() {
+            window.location.href = 'login.html';
+        }
+        function openSignup() {
+            window.location.href = 'signup.html';
+        }
+        function toggleMobileMenu() {
+            document.querySelector('.mobile-menu').classList.toggle('active');
+            document.querySelector('.mobile-menu-overlay').classList.toggle('active');
+            document.body.style.overflow = document.querySelector('.mobile-menu').classList.contains('active') ? 'hidden' : '';
+        }
+        function closeMobileMenu() {
+            document.querySelector('.mobile-menu').classList.remove('active');
+            document.querySelector('.mobile-menu-overlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    </script>
+    <script src="../assets/js/header-manager.js?v=1.1"></script>
+    <script src="../assets/js/chatbot.js?v=4.0"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate EduBridge Logo PNG</title>
+    <style>
+        body { 
+            font-family: 'Arial', sans-serif; 
+            padding: 20px; 
+            background: #F9F9F9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .generator {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        canvas { 
+            border: 1px solid #e2e8f0; 
+            background: white;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        button { 
+            padding: 16px 32px; 
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white; 
+            border: none; 
+            border-radius: 12px; 
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        button:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(99, 102, 241, 0.4);
+        }
+        .preview {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="generator">
+        <h1 style="color: #1e293b; margin-bottom: 10px;">EduBridge Bangladesh Logo Generator</h1>
+        <p style="color: #64748b; margin-bottom: 30px;">Generate high-quality PNG logo for your website</p>
+        
+        <div class="preview">
+            <h3>Main Logo (Recommended for Header)</h3>
+            <canvas id="mainLogo" width="400" height="100"></canvas>
+            <br>
+            <button onclick="generateMainLogo()">Generate Main Logo PNG</button>
+        </div>
+        
+        <div class="preview">
+            <h3>Square Logo (For Mobile & Social)</h3>
+            <canvas id="squareLogo" width="200" height="200"></canvas>
+            <br>
+            <button onclick="generateSquareLogo()">Generate Square Logo PNG</button>
+        </div>
+        
+        <div class="preview">
+            <h3>Icon Only (For Favicon)</h3>
+            <canvas id="iconLogo" width="80" height="80"></canvas>
+            <br>
+            <button onclick="generateIconLogo()">Generate Icon PNG</button>
+        </div>
+    </div>
+    
+    <script>
+        function createGradient(ctx, x1, y1, x2, y2) {
+            const gradient = ctx.createLinearGradient(x1, y1, x2, y2);
+            gradient.addColorStop(0, '#6366f1');
+            gradient.addColorStop(1, '#8b5cf6');
+            return gradient;
+        }
+        
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.arcTo(x + width, y, x + width, y + height, radius);
+            ctx.arcTo(x + width, y + height, x, y + height, radius);
+            ctx.arcTo(x, y + height, x, y, radius);
+            ctx.arcTo(x, y, x + width, y, radius);
+            ctx.closePath();
+        }
+        
+        function drawBridgeIcon(ctx, x, y, size) {
+            const scale = size / 60;
+            ctx.save();
+            ctx.translate(x + size/2, y + size/2);
+            ctx.scale(scale, scale);
+            
+            // Bridge base
+            ctx.fillStyle = 'white';
+            ctx.fillRect(-25, 20, 50, 4);
+            
+            // Bridge arch
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(0, 10, 20, 0.1 * Math.PI, 0.9 * Math.PI);
+            ctx.stroke();
+            
+            // Bridge pillars
+            ctx.fillStyle = 'white';
+            ctx.fillRect(-18, 15, 3, 8);
+            ctx.fillRect(15, 15, 3, 8);
+            
+            ctx.restore();
+        }
+        
+        function generateMainLogo() {
+            const canvas = document.getElementById('mainLogo');
+            const ctx = canvas.getContext('2d');
+            
+            // Clear and set high quality
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            
+            // Logo icon background
+            const gradient = createGradient(ctx, 20, 20, 80, 80);
+            ctx.fillStyle = gradient;
+            roundRect(ctx, 20, 20, 60, 60, 16);
+            ctx.fill();
+            
+            // Bridge icon
+            drawBridgeIcon(ctx, 20, 20, 60);
+            
+            // Main text
+            ctx.fillStyle = gradient;
+            ctx.font = 'bold 28px Arial, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('EduBridge BD', 100, 48);
+            
+            // Tagline
+            ctx.fillStyle = '#6366f1';
+            ctx.font = 'bold 12px Arial, sans-serif';
+            ctx.fillText('Bridge to Global Education', 100, 68);
+            
+            // Download
+            downloadCanvas('mainLogo', 'edubridge-logo.png');
+        }
+        
+        function generateSquareLogo() {
+            const canvas = document.getElementById('squareLogo');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            
+            // Background circle
+            const gradient = createGradient(ctx, 20, 20, 180, 180);
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(100, 100, 80, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Bridge icon (larger)
+            drawBridgeIcon(ctx, 40, 40, 120);
+            
+            // Text at bottom
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 16px Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('EduBridge', 100, 190);
+            
+            downloadCanvas('squareLogo', 'edubridge-square-logo.png');
+        }
+        
+        function generateIconLogo() {
+            const canvas = document.getElementById('iconLogo');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            
+            // Icon background
+            const gradient = createGradient(ctx, 0, 0, 80, 80);
+            ctx.fillStyle = gradient;
+            roundRect(ctx, 5, 5, 70, 70, 16);
+            ctx.fill();
+            
+            // Bridge icon
+            drawBridgeIcon(ctx, 5, 5, 70);
+            
+            downloadCanvas('iconLogo', 'edubridge-icon.png');
+        }
+        
+        function downloadCanvas(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png', 1.0);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show success message
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = '✓ Downloaded!';
+            button.style.background = '#10b981';
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.style.background = 'linear-gradient(135deg, #6366f1, #8b5cf6)';
+            }, 2000);
+        }
+        
+        // Auto-generate previews on load
+        window.onload = function() {
+            // Generate preview versions (smaller for display)
+            generateMainLogo();
+            generateSquareLogo();
+            generateIconLogo();
+        };
+    </script>
+</body>
+</html>
+
+
+
+

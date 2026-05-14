@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Preparation - Courses & Resources | EduBridge</title>
+    <meta name="description" content="Comprehensive IELTS preparation with expert-led courses, practice tests, and personalized study plans to achieve your target band score.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/idp-style.css?v=2025.1.9">
+    <link rel="stylesheet" href="../assets/css/advanced-features.css?v=2025.1.9">
+    <link rel="stylesheet" href="../assets/css/globe-hero.css?v=2025.1.9">
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <style>
+        :root { --primary: #6366f1; --primary-dark: #4f46e5; --secondary: #10b981; --accent: #f59e0b; --surface: #ffffff; --background: #f8fafc; --text: #0f172a; --text-muted: #64748b; --border: #e2e8f0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--background); color: var(--text); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Section Styles */
+        .section { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header .overline { font-size: 0.9rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 12px; display: block; }
+        .section-header h2 { font-size: 2.5rem; font-weight: 800; color: var(--text); margin-bottom: 16px; }
+        .section-header p { font-size: 1.1rem; color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+        
+        /* Course Cards */
+        .courses-section { background: var(--surface); }
+        .courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
+        .course-card { background: var(--background); border-radius: 24px; padding: 36px; border: 2px solid var(--border); transition: all 0.4s; position: relative; overflow: hidden; }
+        .course-card.featured { border-color: var(--primary); background: linear-gradient(180deg, #eef2ff 0%, var(--background) 50%); }
+        .course-card.featured::before { content: 'Most Popular'; position: absolute; top: 16px; right: 16px; background: linear-gradient(135deg, var(--primary), #a855f7); color: #fff; padding: 8px 16px; font-size: 0.75rem; font-weight: 700; border-radius: 50px; z-index: 10; }
+        .course-card:hover { transform: translateY(-10px); box-shadow: 0 25px 50px rgba(99, 102, 241, 0.15); }
+        .course-icon { width: 70px; height: 70px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 24px; }
+        .course-card:nth-child(1) .course-icon { background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #2563eb; }
+        .course-card:nth-child(2) .course-icon { background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #16a34a; }
+        .course-card:nth-child(3) .course-icon { background: linear-gradient(135deg, #fce7f3, #fbcfe8); color: #db2777; }
+        .course-card h3 { font-size: 1.4rem; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+        .course-card > p { color: var(--text-muted); line-height: 1.7; margin-bottom: 24px; }
+        .course-features { list-style: none; padding: 0; margin-bottom: 24px; }
+        .course-features li { padding: 10px 0; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); color: var(--text); font-size: 0.95rem; }
+        .course-features li:last-child { border-bottom: none; }
+        .course-features i { color: var(--secondary); }
+        .course-price { margin-bottom: 20px; }
+        .course-price .price { font-size: 2rem; font-weight: 800; color: var(--text); }
+        .course-price .duration { color: var(--text-muted); font-size: 0.95rem; }
+        .btn-course { display: block; width: 100%; padding: 16px; border-radius: 12px; font-size: 1rem; font-weight: 700; text-align: center; text-decoration: none; transition: all 0.3s; border: none; cursor: pointer; }
+        .btn-course.primary { background: var(--primary); color: #fff; }
+        .btn-course.primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-course.secondary { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-course.secondary:hover { background: var(--primary); color: #fff; }
+        
+        /* Study Plan Generator */
+        .planner-section { background: linear-gradient(135deg, #1e1b4b, #312e81); padding: 100px 0; }
+        .planner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .planner-info h2 { font-size: 2.5rem; font-weight: 800; color: #fff; margin-bottom: 20px; line-height: 1.2; }
+        .planner-info p { font-size: 1.1rem; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 32px; }
+        .planner-benefits { list-style: none; padding: 0; }
+        .planner-benefits li { display: flex; align-items: center; gap: 16px; padding: 12px 0; color: rgba(255,255,255,0.9); font-size: 1rem; }
+        .planner-benefits i { color: #10b981; font-size: 1.2rem; }
+        
+        .planner-form { background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); border-radius: 24px; padding: 40px; border: 1px solid rgba(255,255,255,0.1); }
+        .planner-form h3 { font-size: 1.5rem; font-weight: 700; color: #fff; text-align: center; margin-bottom: 28px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 0.9rem; font-weight: 600; color: rgba(255,255,255,0.9); margin-bottom: 8px; }
+        .form-group select, .form-group input { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; font-size: 1rem; font-family: inherit; }
+        .form-group select option { background: #1e1b4b; color: #fff; }
+        .form-group select:focus, .form-group input:focus { outline: none; border-color: var(--primary); }
+        .btn-generate { width: 100%; padding: 16px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), #a855f7); color: #fff; font-size: 1.05rem; font-weight: 700; border: none; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-generate:hover { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(99, 102, 241, 0.4); }
+        
+        /* Generated Plan Display */
+        .plan-result { display: none; margin-top: 24px; padding: 24px; background: rgba(16, 185, 129, 0.1); border-radius: 16px; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .plan-result.visible { display: block; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .plan-result h4 { color: #10b981; font-size: 1.1rem; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .plan-timeline { color: rgba(255,255,255,0.9); }
+        .plan-timeline .week { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; }
+        .plan-timeline .week:last-child { border-bottom: none; }
+        .plan-timeline .week-label { font-weight: 600; color: #a5b4fc; }
+        
+        /* Resources Section */
+        .resources-section { background: var(--background); }
+        .resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .resource-card { background: var(--surface); border-radius: 20px; padding: 28px; border: 2px solid var(--border); transition: all 0.3s; display: flex; gap: 20px; align-items: flex-start; }
+        .resource-card:hover { border-color: var(--primary); transform: translateY(-5px); box-shadow: 0 15px 30px rgba(99, 102, 241, 0.1); }
+        .resource-icon { width: 50px; height: 50px; border-radius: 14px; background: linear-gradient(135deg, #e0e7ff, #c7d2fe); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+        .resource-content h3 { font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+        .resource-content p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 12px; }
+        .resource-link { color: var(--primary); font-weight: 600; text-decoration: none; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 6px; }
+        .resource-link:hover { gap: 10px; }
+        
+        /* Tips Section with Tabs */
+        .tips-section { background: var(--surface); }
+        .tabs-container { max-width: 900px; margin: 0 auto; }
+        .tab-buttons { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 32px; overflow-x: auto; }
+        .tab-btn { padding: 16px 24px; background: none; border: none; font-size: 1rem; font-weight: 600; color: var(--text-muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.3s; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+        .tab-btn:hover { color: var(--text); }
+        .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: fadeIn 0.4s ease-out; }
+        .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .tip-card { background: var(--background); border-radius: 16px; padding: 24px; border: 1px solid var(--border); }
+        .tip-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .tip-card h4 i { color: var(--primary); }
+        .tip-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+        
+        /* CTA Section */
+        .cta-section { padding: 100px 0; background: linear-gradient(135deg, #10b981, #059669); text-align: center; }
+        .cta-section h2 { font-size: 2.5rem; font-weight: 800; color: #fff; margin-bottom: 20px; }
+        .cta-section p { font-size: 1.2rem; color: rgba(255,255,255,0.9); max-width: 600px; margin: 0 auto 32px; }
+        .cta-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .cta-btn { padding: 18px 40px; border-radius: 50px; font-size: 1.1rem; font-weight: 700; text-decoration: none; transition: all 0.3s; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; }
+        .cta-btn.primary { background: #fff; color: #10b981; }
+        .cta-btn.primary:hover { transform: translateY(-4px); box-shadow: 0 15px 40px rgba(0,0,0,0.2); }
+        .cta-btn.secondary { background: transparent; color: #fff; border: 2px solid #fff; }
+        .cta-btn.secondary:hover { background: #fff; color: #10b981; }
+        
+        /* Footer */
+        .modern-footer { background: #0f172a; padding: 60px 0 24px; color: #94a3b8; }
+        .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 48px; margin-bottom: 48px; }
+        .footer-brand h3 { font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 12px; }
+        .footer-column h4 { color: #fff; font-size: 0.95rem; font-weight: 600; margin-bottom: 16px; }
+        .footer-column ul { list-style: none; padding: 0; }
+        .footer-column li { margin-bottom: 10px; }
+        .footer-column a { color: #94a3b8; text-decoration: none; transition: color 0.3s; font-size: 0.9rem; }
+        .footer-column a:hover { color: #fff; }
+        .footer-bottom { border-top: 1px solid #1e293b; padding-top: 24px; text-align: center; color: #64748b; font-size: 0.9rem; }
+        
+        @media (max-width: 992px) { .planner-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; } .courses-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="destination-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html" style="display: flex; align-items: center; text-decoration: none;">
+                    <div class="logo-icon"><img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image" style="width:90px;height:90px;"></div>
+                    <div class="brand-text"><span class="logo" style="font-size:2rem;font-weight:800;color:#005A9C;">EduBridge BD</span><span class="tagline" style="font-size:1rem;color:#6C757D;">Bridge to Global Education</span></div>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="study-abroad-steps.html" class="nav-link">Study abroad steps</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Study destinations <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="study-in-usa.html"><i class="fas fa-flag-usa"></i> Study in USA</a>
+                        <a href="study-in-uk.html"><i class="fas fa-flag"></i> Study in UK</a>
+                        <a href="study-in-canada.html"><i class="fas fa-leaf"></i> Study in Canada</a>
+                        <a href="study-in-australia.html"><i class="fas fa-globe-oceania"></i> Study in Australia</a>
+                        <a href="destinations.html"><i class="fas fa-globe"></i> All Destinations</a>
+                    </div>
+                </li>
+                <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Find a course</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link active">IELTS <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="what-is-ielts.html"><i class="fas fa-question-circle"></i> What is IELTS?</a>
+                        <a href="why-edubridge-ielts.html"><i class="fas fa-star"></i> Why EduBridge IELTS?</a>
+                        <a href="ielts-preparation.html"><i class="fas fa-graduation-cap"></i> IELTS Preparation</a>
+                    </div>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Student Essentials <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu mega-dropdown student-essentials">
+                        
+                        <div class="dropdown-section"><h4><i class="fas fa-money-bill-wave"></i> Funding & Scholarships</h4><a href="scholarship-finder.html"><i class="fas fa-search-dollar"></i> Scholarship Finder</a><a href="application-tracker.html"><i class="fas fa-tasks"></i> Application Tracker</a><a href="scholarships.html"><i class="fas fa-graduation-cap"></i> All Scholarships</a></div>
+                        <div class="dropdown-section"><h4><i class="fas fa-university"></i> University Selection</h4><a href="university-matcher.html"><i class="fas fa-university"></i> University Matcher</a><a href="find-courses.html"><i class="fas fa-search"></i> Find Courses</a></div>
+                        <div class="dropdown-section"><h4><i class="fas fa-robot"></i> Smart Assistance</h4></div>
+                    </div>
+                </li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-secondary" onclick="openWishlist()" title="Wishlist"><i class="fas fa-heart"></i> <span class="wishlist-count">0</span></button>
+                <button class="btn-secondary" onclick="openLogin()" title="Login"><i class="fas fa-user-circle"></i> Login</button>
+                <button class="btn-primary" title="Get Started"><i class="fas fa-rocket"></i> GET STARTED</button>
+                <div class="mobile-menu-toggle" onclick="toggleMobileMenu()"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="mobile-menu-logo"><div class="mobile-logo-icon"><img src="../assets/images/logo.png" alt="EduBridge Logo" class="mobile-logo-image"></div><span>EduBridge BD</span></div>
+            <button class="mobile-menu-close" onclick="closeMobileMenu()"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="mobile-menu-items">
+            <li class="mobile-menu-item"><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li class="mobile-menu-item"><a href="destinations.html"><i class="fas fa-globe-americas"></i> Study Destinations</a></li>
+            <li class="mobile-menu-item"><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Globe Hero Section -->
+    <section class="globe-hero">
+        <div class="globe-hero-overlay"></div>
+        <div class="globe-canvas-container" id="globeCanvas"></div>
+        
+        <div class="globe-hero-content">
+            <div class="globe-hero-badge globe-hero-animate">
+                <span class="badge-dot"></span>
+                <span>Your Path to IELTS Success</span>
+                <span class="badge-dot"></span>
+            </div>
+            
+            <div class="globe-hero-title globe-hero-animate delay-1">
+                <span class="subtitle">Master English with</span>
+                <span class="main-title"><span>IELTS Preparation</span></span>
+                <span class="title-underline"></span>
+            </div>
+            
+            <div class="globe-hero-description globe-hero-animate delay-2">
+                <p>Expert-led courses, <span class="highlight">comprehensive practice tests</span></p>
+                <p>and personalized study plans to achieve your target band score</p>
+            </div>
+            
+            <div class="globe-hero-stats globe-hero-animate delay-3">
+                <div class="globe-stat"><span class="globe-stat-number" data-target="50" data-suffix="+">0</span><span class="globe-stat-label">Practice Tests</span></div>
+                <div class="globe-stat"><span class="globe-stat-number" data-target="100" data-suffix="+">0</span><span class="globe-stat-label">Video Lessons</span></div>
+                <div class="globe-stat"><span class="globe-stat-number" data-target="95" data-suffix="%">0</span><span class="globe-stat-label">Success Rate</span></div>
+                <div class="globe-stat"><span class="globe-stat-number" data-target="24" data-suffix="/7">0</span><span class="globe-stat-label">Support</span></div>
+            </div>
+            
+            <div class="globe-hero-actions globe-hero-animate delay-4">
+                <button class="btn-globe-primary" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">
+                    View Courses <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn-globe-secondary" onclick="document.getElementById('resources').scrollIntoView({behavior:'smooth'})">
+                    <i class="fas fa-clipboard-check"></i> Free Practice Tests
+                </button>
+            </div>
+        </div>
+        
+        <div class="globe-scroll-indicator"><div class="scroll-mouse"><div class="scroll-wheel"></div></div><span>Scroll</span></div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="section courses-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="overline">Preparation Courses</span>
+                <h2>Choose Your Learning Path</h2>
+                <p>Comprehensive courses designed to help you achieve your target band score</p>
+            </div>
+            
+            <div class="courses-grid">
+                <div class="course-card featured">
+                    <div class="course-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <h3>Live Online Classes</h3>
+                    <p>Interactive group sessions with certified instructors and real-time feedback.</p>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> Expert IELTS Instructors</li>
+                        <li><i class="fas fa-check-circle"></i> Live Interactive Sessions</li>
+                        <li><i class="fas fa-check-circle"></i> Personalized Feedback</li>
+                        <li><i class="fas fa-check-circle"></i> Flexible Scheduling</li>
+                    </ul>
+                    <div class="course-price">
+                        <span class="price">৳15,000</span>
+                        <span class="duration">/ 4 weeks</span>
+                    </div>
+                    <a href="contact.html" class="btn-course primary">Enroll Now</a>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Self-Study Program</h3>
+                    <p>Comprehensive materials, 50+ practice tests, and self-paced video modules.</p>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> Study at Your Pace</li>
+                        <li><i class="fas fa-check-circle"></i> Complete Study Materials</li>
+                        <li><i class="fas fa-check-circle"></i> 50+ Practice Tests</li>
+                        <li><i class="fas fa-check-circle"></i> Mobile Access</li>
+                    </ul>
+                    <div class="course-price">
+                        <span class="price">৳5,000</span>
+                        <span class="duration">/ lifetime access</span>
+                    </div>
+                    <a href="contact.html" class="btn-course secondary">Get Started</a>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-icon"><i class="fas fa-user-graduate"></i></div>
+                    <h3>Private Tutoring</h3>
+                    <p>One-on-one sessions with a dedicated IELTS expert for intensive preparation.</p>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> 1-on-1 Sessions</li>
+                        <li><i class="fas fa-check-circle"></i> Customized Plan</li>
+                        <li><i class="fas fa-check-circle"></i> Intensive Training</li>
+                        <li><i class="fas fa-check-circle"></i> Flexible Timing</li>
+                    </ul>
+                    <div class="course-price">
+                        <span class="price">৳2,000</span>
+                        <span class="duration">/ hour</span>
+                    </div>
+                    <a href="contact.html" class="btn-course secondary">Book Session</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Study Plan Generator -->
+    <section class="planner-section">
+        <div class="container">
+            <div class="planner-grid">
+                <div class="planner-info">
+                    <h2>Get Your Personalized Study Plan</h2>
+                    <p>Answer a few questions and we'll generate a customized IELTS preparation timeline based on your target score and test date.</p>
+                    <ul class="planner-benefits">
+                        <li><i class="fas fa-bullseye"></i> Goal-oriented approach</li>
+                        <li><i class="fas fa-calendar-alt"></i> Flexible scheduling</li>
+                        <li><i class="fas fa-chart-line"></i> Progress tracking</li>
+                        <li><i class="fas fa-clock"></i> Time-efficient preparation</li>
+                    </ul>
+                </div>
+                
+                <div class="planner-form">
+                    <h3>Create Your Study Plan</h3>
+                    <form id="studyPlanForm">
+                        <div class="form-group">
+                            <label for="currentLevel">Current English Level</label>
+                            <select id="currentLevel" required>
+                                <option value="">Select your level</option>
+                                <option value="beginner">Beginner (IELTS 4.0-5.0)</option>
+                                <option value="intermediate">Intermediate (IELTS 5.5-6.0)</option>
+                                <option value="upper">Upper-Intermediate (IELTS 6.5-7.0)</option>
+                                <option value="advanced">Advanced (IELTS 7.5+)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="targetScore">Target IELTS Score</label>
+                            <select id="targetScore" required>
+                                <option value="">Select target score</option>
+                                <option value="6.0">6.0</option>
+                                <option value="6.5">6.5</option>
+                                <option value="7.0">7.0</option>
+                                <option value="7.5">7.5</option>
+                                <option value="8.0">8.0+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="testDate">Target Test Date</label>
+                            <input type="date" id="testDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studyHours">Weekly Study Hours</label>
+                            <select id="studyHours" required>
+                                <option value="">Select hours</option>
+                                <option value="5">5-10 hours</option>
+                                <option value="15">10-15 hours</option>
+                                <option value="20">15-20 hours</option>
+                                <option value="25">20+ hours</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-generate">
+                            <i class="fas fa-magic"></i> Generate My Study Plan
+                        </button>
+                    </form>
+                    
+                    <div class="plan-result" id="planResult">
+                        <h4><i class="fas fa-check-circle"></i> Your Personalized Study Plan</h4>
+                        <div class="plan-timeline" id="planTimeline"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="section resources-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="overline">Free Resources</span>
+                <h2>Practice Materials</h2>
+                <p>Access high-quality practice materials to sharpen your IELTS skills</p>
+            </div>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-clipboard-check"></i></div>
+                    <div class="resource-content">
+                        <h3>Practice Tests</h3>
+                        <p>Full-length Academic & General tests under real exam conditions.</p>
+                        <a href="#" class="resource-link">Access Tests <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-headphones"></i></div>
+                    <div class="resource-content">
+                        <h3>Listening Practice</h3>
+                        <p>Improve listening skills with authentic audio and exercises.</p>
+                        <a href="#" class="resource-link">Start Listening <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-book-open"></i></div>
+                    <div class="resource-content">
+                        <h3>Reading Passages</h3>
+                        <p>Practice with academic passages and question types.</p>
+                        <a href="#" class="resource-link">Practice Reading <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-pen-fancy"></i></div>
+                    <div class="resource-content">
+                        <h3>Writing Tasks</h3>
+                        <p>Master Task 1 & 2 with sample questions and model answers.</p>
+                        <a href="#" class="resource-link">Practice Writing <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-comments"></i></div>
+                    <div class="resource-content">
+                        <h3>Speaking Practice</h3>
+                        <p>Enhance fluency with mock interviews and sample topics.</p>
+                        <a href="#" class="resource-link">Practice Speaking <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-spell-check"></i></div>
+                    <div class="resource-content">
+                        <h3>Vocabulary Builder</h3>
+                        <p>Expand vocabulary with IELTS-specific word lists.</p>
+                        <a href="#" class="resource-link">Build Vocabulary <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="section tips-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="overline">Expert Advice</span>
+                <h2>Tips & Strategies</h2>
+                <p>Proven strategies from 9.0-band scorers to boost your performance</p>
+            </div>
+            
+            <div class="tabs-container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="listening"><i class="fas fa-headphones"></i> Listening</button>
+                    <button class="tab-btn" data-tab="reading"><i class="fas fa-book-open"></i> Reading</button>
+                    <button class="tab-btn" data-tab="writing"><i class="fas fa-pen"></i> Writing</button>
+                    <button class="tab-btn" data-tab="speaking"><i class="fas fa-comments"></i> Speaking</button>
+                </div>
+                
+                <div class="tab-panel active" id="listening">
+                    <div class="tips-grid">
+                        <div class="tip-card"><h4><i class="fas fa-lightbulb"></i> Read Questions First</h4><p>Always read the questions before listening to understand what information you need.</p></div>
+                        <div class="tip-card"><h4><i class="fas fa-lightbulb"></i> Use Keywords</h4><p>Identify keywords and listen for synonyms or paraphrases in the audio.</p></div>
+                        <div class="tip-card"><h4><i class="fas fa-lightbulb"></i> Don't Stop Writing</h4><p>Keep writing even if you miss an answer. Don't let one affect the rest.</p></div>
+                    </div>
+                </div>
+                <div class="tab-panel" id="reading">
+                    <div class="tips-grid">
+                        <div class="tip-card"><h4><i class="fas fa-lightbulb"></i> Skim and Scan</h4><p>Quickly skim for main ideas, then scan for specific information.</p></div>
+                        <div class="tip-card"><h4><i class="fas fa-lightbulb"></i> Time Management</h4><p>Allocate 20 minutes per passage. Don't spend too long on one section.</p></div>
+                        <div class="tip-card"><h4><i class="fas fa-lightbulb"></i> Understand Question Types</h4><p>Familiarize yourself with different question types and their requirements.</p></div>
+                    </div>
+                </div>
+                <div class="tab-panel" id="writing">
+                    <div class="tips-grid">
+                        <div class="tip-card"><h4><i class="fas fa-lightbulb"></i> Plan Your Essay</h4><p>Spend 5 minutes planning your structure and main points before writing.</p></div>
+                        <div class="tip-card"><h4><i class="fas fa-lightbulb"></i> Use Varied Vocabulary</h4><p>Demonstrate range with synonyms and varied sentence structures.</p></div>
+                        <div class="tip-card"><h4><i class="fas fa-lightbulb"></i> Check Your Work</h4><p>Reserve 2-3 minutes to check grammar, spelling, and word count.</p></div>
+                    </div>
+                </div>
+                <div class="tab-panel" id="speaking">
+                    <div class="tips-grid">
+                        <div class="tip-card"><h4><i class="fas fa-lightbulb"></i> Practice Regularly</h4><p>Speak English daily to build confidence and improve fluency.</p></div>
+                        <div class="tip-card"><h4><i class="fas fa-lightbulb"></i> Use Examples</h4><p>Support answers with specific examples and personal experiences.</p></div>
+                        <div class="tip-card"><h4><i class="fas fa-lightbulb"></i> Stay Calm</h4><p>Don't panic if you make mistakes. Self-correct naturally and continue.</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Start Your IELTS Journey Today</h2>
+            <p>Join thousands of successful students who achieved their target scores with our proven methods</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="cta-btn primary"><i class="fas fa-graduation-cap"></i> Join a Course</a>
+                <a href="#resources" class="cta-btn secondary"><i class="fas fa-clipboard-check"></i> Take Free Test</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="modern-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand"><h3>EduBridge BD</h3><p>Your trusted partner for IELTS success and study abroad.</p></div>
+                <div class="footer-column"><h4>IELTS</h4><ul><li><a href="what-is-ielts.html">What is IELTS?</a></li><li><a href="why-edubridge-ielts.html">Why EduBridge?</a></li><li><a href="ielts-preparation.html">IELTS Preparation</a></li></ul></div>
+                <div class="footer-column"><h4>Destinations</h4><ul><li><a href="study-in-usa.html">United States</a></li><li><a href="study-in-uk.html">United Kingdom</a></li><li><a href="study-in-canada.html">Canada</a></li><li><a href="study-in-australia.html">Australia</a></li></ul></div>
+                <div class="footer-column"><h4>Support</h4><ul><li><a href="contact.html">Contact Us</a></li><li><a href="about.html">About</a></li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2025 EduBridge Bangladesh. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/idp-simple.js"></script>
+    <script src="../assets/js/header-manager.js?v=1.1"></script>
+    <script>
+        // Globe Animation
+        function initGlobe() {
+            const container = document.getElementById('globeCanvas');
+            if (!container || typeof THREE === 'undefined') return;
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+            const geometry = new THREE.SphereGeometry(5, 64, 64);
+            const material = new THREE.MeshBasicMaterial({ color: 0x6366f1, wireframe: true, transparent: true, opacity: 0.15 });
+            const globe = new THREE.Mesh(geometry, material);
+            scene.add(globe);
+            camera.position.z = 12;
+            function animate() { requestAnimationFrame(animate); globe.rotation.y += 0.002; globe.rotation.x += 0.0005; renderer.render(scene, camera); }
+            animate();
+            window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+        }
+
+        function initHeroAnimations() {
+            document.querySelectorAll('.globe-hero-animate').forEach((el, i) => setTimeout(() => el.classList.add('visible'), i * 100));
+            setTimeout(animateStats, 500);
+        }
+
+        function animateStats() {
+            document.querySelectorAll('.globe-stat-number').forEach(stat => {
+                const target = parseInt(stat.dataset.target);
+                const suffix = stat.dataset.suffix || '';
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) { current = target; clearInterval(timer); }
+                    stat.textContent = Math.floor(current) + suffix;
+                }, 40);
+            });
+        }
+
+        // Tab functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Study Plan Generator
+        document.getElementById('studyPlanForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const level = document.getElementById('currentLevel').value;
+            const target = document.getElementById('targetScore').value;
+            const testDate = new Date(document.getElementById('testDate').value);
+            const hours = parseInt(document.getElementById('studyHours').value);
+            
+            const today = new Date();
+            const weeksUntilTest = Math.ceil((testDate - today) / (7 * 24 * 60 * 60 * 1000));
+            
+            if (weeksUntilTest < 1) {
+                alert('Please select a future test date.');
+                return;
+            }
+            
+            // Generate study plan based on inputs
+            const plan = generateStudyPlan(level, target, weeksUntilTest, hours);
+            
+            // Display the plan
+            const planTimeline = document.getElementById('planTimeline');
+            planTimeline.innerHTML = plan.map((week, i) => `
+                <div class="week">
+                    <span class="week-label">Week ${i + 1}</span>
+                    <span>${week}</span>
+                </div>
+            `).join('');
+            
+            document.getElementById('planResult').classList.add('visible');
+        });
+
+        function generateStudyPlan(level, target, weeks, hours) {
+            const plan = [];
+            const phases = Math.min(weeks, 8);
+            
+            for (let i = 1; i <= phases; i++) {
+                if (i <= 2) {
+                    plan.push('Foundation: Grammar, Vocabulary & Basic Skills');
+                } else if (i <= 4) {
+                    plan.push('Skill Building: Listening & Reading Practice');
+                } else if (i <= 6) {
+                    plan.push('Advanced: Writing Tasks & Speaking Mock');
+                } else {
+                    plan.push('Final Prep: Full Mock Tests & Review');
+                }
+            }
+            
+            return plan;
+        }
+
+        // Set minimum date for test date input
+        document.getElementById('testDate').min = new Date().toISOString().split('T')[0];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => { initGlobe(); initHeroAnimations(); });
+    </script>
+</body>
+</html>
+
+
+
+

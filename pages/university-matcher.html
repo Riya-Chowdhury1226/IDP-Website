@@ -1,0 +1,2398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Matcher | EduBridge Bangladesh</title>
+    <meta name="description" content="Find your perfect university match with EduBridge BD's AI-powered university matcher. Compare universities, get personalized recommendations.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Reset & Base */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        :root {
+            --primary: #6366F1;
+            --primary-dark: #4F46E5;
+            --primary-light: #818CF8;
+            --accent: #EC4899;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --surface: #FFFFFF;
+            --background: #F8FAFC;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #94A3B8;
+            --border: #E2E8F0;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; }
+        button { font-family: inherit; cursor: pointer; }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #005A9C;
+        }
+
+        .tagline {
+            font-size: 12px;
+            color: #6C757D;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            padding: 10px 16px;
+            font-weight: 500;
+            font-size: 15px;
+            color: var(--text-secondary);
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            padding: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.2s ease;
+            border: 1px solid var(--border);
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s ease;
+        }
+
+        .dropdown-menu a:hover {
+            background: rgba(99, 102, 241, 0.08);
+            color: var(--primary);
+        }
+
+        .dropdown-menu a i {
+            width: 18px;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            border: none;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(99, 102, 241, 0.08);
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-lg {
+            padding: 14px 28px;
+            font-size: 16px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 8px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .um-hero {
+            position: relative;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 140px 24px 80px;
+            background: linear-gradient(135deg, 
+                rgba(99, 102, 241, 0.95) 0%, 
+                rgba(124, 58, 237, 0.9) 50%, 
+                rgba(236, 72, 153, 0.85) 100%);
+            overflow: hidden;
+        }
+
+        .um-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.15) 0%, transparent 25%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.1) 0%, transparent 30%);
+            pointer-events: none;
+        }
+
+        .um-hero-content {
+            position: relative;
+            text-align: center;
+            max-width: 800px;
+            color: white;
+        }
+
+        .um-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .um-hero-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .um-hero-subtitle {
+            font-size: clamp(16px, 2vw, 20px);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .um-hero-stats {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .um-hero-stat {
+            text-align: center;
+            padding: 16px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .um-hero-stat-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            display: block;
+        }
+
+        .um-hero-stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        /* Section Header */
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .profile-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .profile-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .profile-info h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a !important;
+            margin-bottom: 4px;
+        }
+
+        .profile-info p {
+            color: #64748b !important;
+            font-size: 15px;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Filters */
+        .filters-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .filters-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filters-header h3 i {
+            color: #6366f1;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .filter-select {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border);
+            background: white;
+            font-size: 15px;
+            color: #1e293b !important;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748B'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 20px;
+            padding-right: 48px;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        .filter-select option {
+            color: #1e293b;
+            background: white;
+            padding: 10px;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        /* University Grid */
+        .universities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .university-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .university-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .uni-header {
+            position: relative;
+            padding: 24px;
+            color: white;
+        }
+
+        .uni-header.usa { background: linear-gradient(135deg, #6366F1, #4F46E5); }
+        .uni-header.uk { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
+        .uni-header.canada { background: linear-gradient(135deg, #DC2626, #B91C1C); }
+        .uni-header.australia { background: linear-gradient(135deg, #059669, #047857); }
+
+        .uni-ranking {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+
+        .uni-logo {
+            width: 56px;
+            height: 56px;
+            background: white;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .uni-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .uni-location {
+            font-size: 14px;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .uni-body {
+            padding: 24px;
+        }
+
+        .match-score {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding: 16px;
+            background: var(--background);
+            border-radius: var(--radius-md);
+        }
+
+        .match-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .match-circle.high { 
+            background: linear-gradient(135deg, #10B981, #059669); 
+            color: white;
+        }
+        .match-circle.medium { 
+            background: linear-gradient(135deg, #F59E0B, #D97706); 
+            color: white;
+        }
+        .match-circle.low { 
+            background: linear-gradient(135deg, #EF4444, #DC2626); 
+            color: white;
+        }
+
+        .match-details h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a !important;
+            margin-bottom: 4px;
+        }
+
+        .match-details p {
+            font-size: 13px;
+            color: #64748b !important;
+        }
+
+        .uni-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .uni-stat {
+            text-align: center;
+            padding: 12px;
+            background: var(--background);
+            border-radius: var(--radius-sm);
+        }
+
+        .uni-stat-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a !important;
+            display: block;
+        }
+
+        .uni-stat-label {
+            font-size: 11px;
+            color: #64748b !important;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .program-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .program-tag {
+            padding: 6px 12px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+            color: #6366f1 !important;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .uni-actions {
+            display: flex;
+            gap: 8px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-card {
+            flex: 1;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 13px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-card-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-card-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-card-outline {
+            background: transparent;
+            border: 1px solid #e2e8f0;
+            color: #475569 !important;
+        }
+
+        .btn-card-outline:hover {
+            border-color: #6366f1;
+            color: #6366f1 !important;
+        }
+
+        .btn-card-outline.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .btn-card-outline.saved {
+            border-color: var(--danger);
+        }
+
+        .btn-card-outline.saved i {
+            color: var(--danger);
+        }
+
+        /* Comparison Section */
+        .comparison-section {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            margin-bottom: 48px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+
+        .comparison-empty {
+            text-align: center;
+            padding: 48px;
+            color: var(--text-muted);
+        }
+
+        .comparison-empty i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            text-align: center;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table th:first-child {
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .comparison-table td:first-child {
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--background);
+        }
+
+        .comparison-table .highlight {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* Recommendations */
+        .recommendations {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            margin-bottom: 48px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+
+        .rec-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .rec-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: var(--background);
+            border-radius: var(--radius-lg);
+            transition: all 0.3s ease;
+        }
+
+        .rec-card:hover {
+            background: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .rec-rank {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .rec-info {
+            flex: 1;
+        }
+
+        .rec-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a !important;
+            margin-bottom: 4px;
+        }
+
+        .rec-info p {
+            font-size: 14px;
+            color: #64748b !important;
+        }
+
+        .rec-match {
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .rec-match.high {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: white;
+            padding: 64px 0 32px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff, rgba(255,255,255,0.8));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .footer-column h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-column a {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            padding: 8px 0;
+            transition: color 0.2s ease;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-xl);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-large {
+            max-width: 800px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 8px;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .form-actions .btn {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        }
+
+        .form-actions .btn::before,
+        .form-actions .btn::after {
+            content: none !important;
+            display: none !important;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 16px 24px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            z-index: 99999;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 400px;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        .toast.warning {
+            background: var(--warning);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 120px 20px 60px;
+            }
+
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-actions {
+                justify-content: center;
+            }
+
+            .universities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .rec-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 72px;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 20px;
+            box-shadow: var(--shadow-lg);
+            border-top: 1px solid var(--border);
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 14px 0;
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--primary);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .no-results i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+    </style>
+    <!-- External CSS for Header -->
+    <link rel="stylesheet" href="../assets/css/idp-style.css">
+    <link rel="stylesheet" href="../assets/css/user-nav.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                    <a href="../index.html" style="display: flex; align-items: center; text-decoration: none; cursor: pointer;">
+                        <div class="logo-icon">
+                            <img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image" style="width:90px;height:90px;">
+                        </div>
+                        <div class="brand-text">
+                            <span class="logo" style="font-size:2rem;font-weight:800;color:#005A9C;">EduBridge BD</span>
+                            <span class="tagline" style="font-size:1rem;color:#6C757D;">Bridge to Global Education</span>
+                        </div>
+                    </a>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="study-abroad-steps.html" class="nav-link">Study abroad steps</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Study destinations <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="study-in-usa.html"><i class="fas fa-flag-usa"></i> Study in USA</a>
+                        <a href="study-in-uk.html"><i class="fas fa-flag"></i> Study in UK</a>
+                        <a href="study-in-canada.html"><i class="fas fa-leaf"></i> Study in Canada</a>
+                        <a href="study-in-australia.html"><i class="fas fa-globe-oceania"></i> Study in Australia</a>
+                        <a href="destinations.html"><i class="fas fa-globe"></i> All Destinations</a>
+                    </div>
+                </li>
+                <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Find a course</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">IELTS <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="what-is-ielts.html"><i class="fas fa-question-circle"></i> What is IELTS?</a>
+                        <a href="why-edubridge-ielts.html"><i class="fas fa-star"></i> Why EduBridge IELTS?</a>
+                        <a href="ielts-preparation.html"><i class="fas fa-graduation-cap"></i> IELTS Preparation</a>
+                    </div>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Student Essentials <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu mega-dropdown student-essentials">
+                        <div class="dropdown-section">
+                            <h4>💰 Funding & Scholarships</h4>
+                            <a href="scholarship-finder.html"><i class="fas fa-search-dollar"></i> Scholarship Finder</a>
+                            <a href="application-tracker.html"><i class="fas fa-tasks"></i> Application Tracker</a>
+                            <a href="scholarships.html"><i class="fas fa-graduation-cap"></i> All Scholarships</a>
+                            <a href="loan-calculator.html"><i class="fas fa-coins"></i> Loan & Aid Calculator</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>🏫 University Selection</h4>
+                            <a href="university-matcher.html"><i class="fas fa-university"></i> University Matcher</a>
+                            <a href="find-courses.html"><i class="fas fa-search"></i> Find Courses</a>
+                            <a href="compare-universities.html"><i class="fas fa-balance-scale"></i> Compare Universities</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>🛠️ Tools & Planning</h4>
+                            <a href="cost-calculator.html"><i class="fas fa-calculator"></i> Cost Calculator</a>
+                            <a href="document-checklist.html"><i class="fas fa-clipboard-list"></i> Document Checklist</a>
+                            <a href="intake-calendar.html"><i class="fas fa-calendar-alt"></i> Intake Calendar</a>
+                            <a href="visa-tracker.html"><i class="fas fa-passport"></i> Visa Tracker</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>🌟 Community & IELTS</h4>
+                            <a href="ielts-progress.html"><i class="fas fa-chart-line"></i> IELTS Progress</a>
+                            <a href="community-forum.html"><i class="fas fa-users"></i> Student Forum</a>
+                            <a href="alumni-network.html"><i class="fas fa-user-graduate"></i> Alumni Network</a>
+                            <a href="notification-center.html"><i class="fas fa-bell"></i> Notifications</a>
+                            </div>
+                    </div>
+                </li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="btn-secondary" onclick="openWishlist()" title="Wishlist">
+                    <i class="fas fa-heart"></i> <span class="wishlist-count" id="wishlistCount">0</span>
+                </button>
+                <button class="btn-secondary" onclick="openLogin()" title="Login">
+                    <i class="fas fa-user-circle"></i> Login
+                </button>
+                <button class="btn-primary" onclick="openSignup()" title="Get Started">
+                    <i class="fas fa-rocket"></i> GET STARTED
+                </button>
+                
+                <!-- Mobile Menu Toggle -->
+                <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Ultra-Modern Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="mobile-menu-logo">
+                <div class="mobile-logo-icon">
+                    <img src="../assets/images/logo.png" alt="EduBridge Logo" class="mobile-logo-image">
+                </div>
+                <span>EduBridge BD</span>
+            </div>
+            <button class="mobile-menu-close" onclick="closeMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <ul class="mobile-menu-items">
+            <li class="mobile-menu-item">
+                <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="study-abroad-steps.html"><i class="fas fa-route"></i> Study Abroad Steps</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="destinations.html"><i class="fas fa-globe-americas"></i> Study Destinations</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="find-courses.html"><i class="fas fa-search"></i> Find a Course</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="ielts.html"><i class="fas fa-language"></i> IELTS</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="scholarship-finder.html"><i class="fas fa-tools"></i> Student Essentials</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            </li>
+            <li class="mobile-menu-item">
+                <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="um-hero">
+        <div class="um-hero-content">
+            <div class="um-hero-badge">
+                <i class="fas fa-robot"></i> AI-Powered University Matching
+            </div>
+            <h1 class="um-hero-title">Find Your Perfect University Match</h1>
+            <p class="um-hero-subtitle">
+                Our intelligent matching system analyzes your profile against thousands of universities 
+                to find the perfect fit for your academic journey.
+            </p>
+            <div class="um-hero-stats">
+                <div class="um-hero-stat">
+                    <span class="um-hero-stat-value">5,000+</span>
+                    <span class="um-hero-stat-label">Universities</span>
+                </div>
+                <div class="um-hero-stat">
+                    <span class="um-hero-stat-value">50+</span>
+                    <span class="um-hero-stat-label">Countries</span>
+                </div>
+                <div class="um-hero-stat">
+                    <span class="um-hero-stat-value">98%</span>
+                    <span class="um-hero-stat-label">Match Accuracy</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Profile Card -->
+        <div class="profile-card" id="profileCard">
+            <div class="profile-icon">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+            <div class="profile-info">
+                <h3>Complete Your Profile</h3>
+                <p>Get personalized university recommendations based on your academic background, preferences, and goals.</p>
+            </div>
+            <div class="profile-actions">
+                <button class="btn btn-primary" onclick="openProfileSetup()">
+                    <i class="fas fa-edit"></i> Setup Profile
+                </button>
+                <button class="btn btn-secondary" onclick="showInfo()">
+                    <i class="fas fa-info-circle"></i> How It Works
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Filters -->
+        <div class="filters-card">
+            <div class="filters-header">
+                <h3><i class="fas fa-sliders-h"></i> Filter Universities</h3>
+                <button class="btn btn-secondary" onclick="resetFilters()">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+            <div class="filters-grid">
+                <select class="filter-select" id="countryFilter" onchange="applyFilters()">
+                    <option value="">All Countries</option>
+                    <option value="USA">United States</option>
+                    <option value="UK">United Kingdom</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                </select>
+                <select class="filter-select" id="programFilter" onchange="applyFilters()">
+                    <option value="">All Programs</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Business">Business & MBA</option>
+                    <option value="Medicine">Medicine & Health</option>
+                    <option value="Law">Law</option>
+                    <option value="Arts">Arts & Humanities</option>
+                </select>
+                <select class="filter-select" id="budgetFilter" onchange="applyFilters()">
+                    <option value="">Any Budget</option>
+                    <option value="low">Under $30,000/year</option>
+                    <option value="medium">$30,000 - $60,000/year</option>
+                    <option value="high">Above $60,000/year</option>
+                </select>
+                <select class="filter-select" id="rankingFilter" onchange="applyFilters()">
+                    <option value="">Any Ranking</option>
+                    <option value="top10">Top 10 Global</option>
+                    <option value="top50">Top 50 Global</option>
+                    <option value="top100">Top 100 Global</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Section Header -->
+        <div class="section-header">
+            <span class="section-tag">Top Matches</span>
+            <h2 class="section-title">Universities For You</h2>
+            <p class="section-subtitle">Based on your profile and preferences, here are your best university matches.</p>
+        </div>
+
+        <!-- Universities Grid -->
+        <div class="universities-grid" id="universitiesGrid">
+            <!-- Cards populated by JavaScript -->
+        </div>
+
+        <!-- Comparison Section -->
+        <div class="comparison-section" id="comparisonSection">
+            <div class="section-header">
+                <span class="section-tag">Compare</span>
+                <h2 class="section-title">University Comparison</h2>
+                <p class="section-subtitle">Select universities above to compare them side by side.</p>
+            </div>
+            <div id="comparisonContent" class="comparison-empty">
+                <i class="fas fa-balance-scale"></i>
+                <p>Click "Compare" on university cards to add them here</p>
+            </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="recommendations">
+            <div class="section-header">
+                <span class="section-tag">AI Insights</span>
+                <h2 class="section-title">Why These Universities?</h2>
+                <p class="section-subtitle">Our AI has analyzed your profile to provide these personalized recommendations.</p>
+            </div>
+            <div class="rec-list">
+                <div class="rec-card">
+                    <div class="rec-rank">1</div>
+                    <div class="rec-info">
+                        <h4>University of Toronto</h4>
+                        <p><strong>Why recommended:</strong> Excellent value for money with strong international student support, post-graduation work permit, and programs aligned with your interests.</p>
+                    </div>
+                    <span class="rec-match high">92% Match</span>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-rank">2</div>
+                    <div class="rec-info">
+                        <h4>University of Melbourne</h4>
+                        <p><strong>Why recommended:</strong> Great post-study work opportunities in Australia, diverse student community, and strong industry connections.</p>
+                    </div>
+                    <span class="rec-match high">88% Match</span>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-rank">3</div>
+                    <div class="rec-info">
+                        <h4>Harvard University</h4>
+                        <p><strong>Why recommended:</strong> World's top-ranked institution with unparalleled alumni network and research opportunities.</p>
+                    </div>
+                    <span class="rec-match high">85% Match</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>EduBridge BD</h3>
+                    <p>Your trusted partner for study abroad success. Making global education accessible to students from Bangladesh and beyond.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Study Destinations</h4>
+                    <a href="study-in-usa.html">United States</a>
+                    <a href="study-in-uk.html">United Kingdom</a>
+                    <a href="study-in-canada.html">Canada</a>
+                    <a href="study-in-australia.html">Australia</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Student Tools</h4>
+                    <a href="university-matcher.html">University Matcher</a>
+                    <a href="scholarship-finder.html">Scholarship Finder</a>
+                    <a href="find-courses.html">Find Courses</a>
+                    <a href="loan-calculator.html">Loan Calculator</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="about.html">About Us</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EduBridge Bangladesh. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Profile Setup Modal -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: white; border-radius: 16px 16px 0 0;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 48px; height: 48px; background: rgba(255,255,255,0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-user-graduate" style="font-size: 20px;"></i>
+                    </div>
+                    <div>
+                        <h2 style="font-size: 22px; font-weight: 700; margin: 0;">Student Profile Setup</h2>
+                        <p style="font-size: 14px; opacity: 0.9; margin: 4px 0 0 0;">Tell us about yourself for personalized recommendations</p>
+                    </div>
+                </div>
+                <button class="modal-close" onclick="closeModal('profileModal')" style="color: white; opacity: 0.8;">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 28px;">
+                <form id="profileForm" onsubmit="saveProfile(event)">
+                    <!-- Personal Info Section -->
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="font-size: 14px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-user" style="color: #6366f1;"></i> Personal Information
+                        </h3>
+                        <div class="form-group">
+                            <label for="studentName" style="font-weight: 600; color: #1e293b;">Full Name</label>
+                            <input type="text" id="studentName" placeholder="Enter your full name" required style="color: #1e293b; border: 2px solid #e2e8f0; padding: 14px 16px; border-radius: 10px; font-size: 15px;">
+                        </div>
+                    </div>
+
+                    <!-- Academic Info Section -->
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="font-size: 14px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-graduation-cap" style="color: #6366f1;"></i> Academic Background
+                        </h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="educationLevel" style="font-weight: 600; color: #1e293b;">Current Education Level</label>
+                                <select id="educationLevel" required style="color: #1e293b; border: 2px solid #e2e8f0; padding: 14px 16px; border-radius: 10px; font-size: 15px; background: white;">
+                                    <option value="">Select your level</option>
+                                    <option value="highschool">High School / A-Levels</option>
+                                    <option value="bachelors">Bachelor's Degree</option>
+                                    <option value="masters">Master's Degree</option>
+                                    <option value="phd">PhD / Doctorate</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="gpa" style="font-weight: 600; color: #1e293b;">GPA / Grade</label>
+                                <input type="text" id="gpa" placeholder="e.g., 3.5 / 4.0 or 85%" style="color: #1e293b; border: 2px solid #e2e8f0; padding: 14px 16px; border-radius: 10px; font-size: 15px;">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ieltsScore" style="font-weight: 600; color: #1e293b;">English Proficiency (IELTS)</label>
+                                <select id="ieltsScore" style="color: #1e293b; border: 2px solid #e2e8f0; padding: 14px 16px; border-radius: 10px; font-size: 15px; background: white;">
+                                    <option value="">Select your score</option>
+                                    <option value="5.5">Band 5.5</option>
+                                    <option value="6.0">Band 6.0</option>
+                                    <option value="6.5">Band 6.5</option>
+                                    <option value="7.0">Band 7.0</option>
+                                    <option value="7.5">Band 7.5</option>
+                                    <option value="8.0">Band 8.0+</option>
+                                    <option value="none">Not taken yet</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="preferredProgram" style="font-weight: 600; color: #1e293b;">Field of Study</label>
+                                <select id="preferredProgram" required style="color: #1e293b; border: 2px solid #e2e8f0; padding: 14px 16px; border-radius: 10px; font-size: 15px; background: white;">
+                                    <option value="">Select your field</option>
+                                    <option value="Computer Science">Computer Science & IT</option>
+                                    <option value="Engineering">Engineering</option>
+                                    <option value="Business">Business & Management</option>
+                                    <option value="Medicine">Medicine & Healthcare</option>
+                                    <option value="Law">Law & Legal Studies</option>
+                                    <option value="Arts">Arts & Humanities</option>
+                                    <option value="Science">Natural Sciences</option>
+                                    <option value="Social">Social Sciences</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preferences Section -->
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="font-size: 14px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-sliders-h" style="color: #6366f1;"></i> Study Preferences
+                        </h3>
+                        <div class="form-group">
+                            <label for="budget" style="font-weight: 600; color: #1e293b;">Annual Budget (Tuition + Living)</label>
+                            <select id="budget" required style="color: #1e293b; border: 2px solid #e2e8f0; padding: 14px 16px; border-radius: 10px; font-size: 15px; background: white;">
+                                <option value="">Select your budget range</option>
+                                <option value="low">Under $30,000 / year</option>
+                                <option value="medium">$30,000 - $60,000 / year</option>
+                                <option value="high">$60,000 - $100,000 / year</option>
+                                <option value="premium">Above $100,000 / year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label style="font-weight: 600; color: #1e293b; margin-bottom: 12px; display: block;">Preferred Study Destinations</label>
+                            <div class="checkbox-group" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                                <label style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 10px; cursor: pointer; transition: all 0.2s;">
+                                    <input type="checkbox" name="countries" value="USA" style="width: 18px; height: 18px; accent-color: #6366f1;">
+                                    <span style="display: flex; align-items: center; gap: 8px; color: #1e293b; font-weight: 500;">
+                                        <img src="https://flagcdn.com/w20/us.png" alt="USA" style="width: 20px; border-radius: 2px;"> United States
+                                    </span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 10px; cursor: pointer; transition: all 0.2s;">
+                                    <input type="checkbox" name="countries" value="UK" style="width: 18px; height: 18px; accent-color: #6366f1;">
+                                    <span style="display: flex; align-items: center; gap: 8px; color: #1e293b; font-weight: 500;">
+                                        <img src="https://flagcdn.com/w20/gb.png" alt="UK" style="width: 20px; border-radius: 2px;"> United Kingdom
+                                    </span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 10px; cursor: pointer; transition: all 0.2s;">
+                                    <input type="checkbox" name="countries" value="Canada" style="width: 18px; height: 18px; accent-color: #6366f1;">
+                                    <span style="display: flex; align-items: center; gap: 8px; color: #1e293b; font-weight: 500;">
+                                        <img src="https://flagcdn.com/w20/ca.png" alt="Canada" style="width: 20px; border-radius: 2px;"> Canada
+                                    </span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 10px; cursor: pointer; transition: all 0.2s;">
+                                    <input type="checkbox" name="countries" value="Australia" style="width: 18px; height: 18px; accent-color: #6366f1;">
+                                    <span style="display: flex; align-items: center; gap: 8px; color: #1e293b; font-weight: 500;">
+                                        <img src="https://flagcdn.com/w20/au.png" alt="Australia" style="width: 20px; border-radius: 2px;"> Australia
+                                    </span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 10px; cursor: pointer; transition: all 0.2s;">
+                                    <input type="checkbox" name="countries" value="Germany" style="width: 18px; height: 18px; accent-color: #6366f1;">
+                                    <span style="display: flex; align-items: center; gap: 8px; color: #1e293b; font-weight: 500;">
+                                        <img src="https://flagcdn.com/w20/de.png" alt="Germany" style="width: 20px; border-radius: 2px;"> Germany
+                                    </span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 10px; cursor: pointer; transition: all 0.2s;">
+                                    <input type="checkbox" name="countries" value="Ireland" style="width: 18px; height: 18px; accent-color: #6366f1;">
+                                    <span style="display: flex; align-items: center; gap: 8px; color: #1e293b; font-weight: 500;">
+                                        <img src="https://flagcdn.com/w20/ie.png" alt="Ireland" style="width: 20px; border-radius: 2px;"> Ireland
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions" style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 28px; padding-top: 24px; border-top: 1px solid #e2e8f0;">
+                        <button type="button" class="btn" onclick="closeModal('profileModal')" style="padding: 14px 28px; background: #f1f5f9; color: #64748b; border: none; border-radius: 10px; font-weight: 600; font-size: 15px; cursor: pointer; font-family: inherit;">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn" style="padding: 14px 28px; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: white; border: none; border-radius: 10px; font-weight: 600; font-size: 15px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-family: inherit; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);">
+                            <i class="fas fa-check"></i> Save Profile
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div class="modal-overlay" id="wishlistModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-heart"></i> Your Wishlist</h2>
+                <button class="modal-close" onclick="closeModal('wishlistModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="wishlistContent">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- University Details Modal -->
+    <div class="modal-overlay" id="universityModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="uniModalTitle"><i class="fas fa-university"></i> University Details</h2>
+                <button class="modal-close" onclick="closeModal('universityModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="uniModalContent">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // University Data
+        const universities = {
+            toronto: { 
+                id: 'toronto',
+                name: 'University of Toronto', 
+                country: 'Canada', 
+                countryClass: 'canada',
+                ranking: 18, 
+                tuition: 'CAD $58,000',
+                tuitionNum: 58000,
+                accept: '43%', 
+                ielts: '6.5',
+                ieltsNum: 6.5,
+                match: 92,
+                matchLevel: 'high',
+                programs: ['Computer Science', 'Engineering', 'Business'],
+                description: 'The University of Toronto is a globally top-ranked public research university in Toronto, Ontario, Canada.',
+                highlights: ['Post-graduation work permit', 'Strong research programs', 'Diverse student community'],
+                deadline: 'January 15, 2027',
+                location: 'Toronto, ON, Canada',
+                icon: 'fa-maple-leaf'
+            },
+            harvard: { 
+                id: 'harvard',
+                name: 'Harvard University', 
+                country: 'USA', 
+                countryClass: 'usa',
+                ranking: 1, 
+                tuition: '$54,002',
+                tuitionNum: 54002,
+                accept: '3.4%', 
+                ielts: '7.0',
+                ieltsNum: 7.0,
+                match: 85,
+                matchLevel: 'high',
+                programs: ['Business', 'Medicine', 'Law'],
+                description: 'Harvard University is a private Ivy League research university in Cambridge, Massachusetts.',
+                highlights: ['World\'s top university', 'Extensive alumni network', 'Need-blind admissions'],
+                deadline: 'January 1, 2027',
+                location: 'Cambridge, MA, USA',
+                icon: 'fa-landmark'
+            },
+            oxford: { 
+                id: 'oxford',
+                name: 'University of Oxford', 
+                country: 'UK', 
+                countryClass: 'uk',
+                ranking: 2, 
+                tuition: '£28,370',
+                tuitionNum: 35000,
+                accept: '17.5%', 
+                ielts: '7.0',
+                ieltsNum: 7.0,
+                match: 78,
+                matchLevel: 'medium',
+                programs: ['Medicine', 'Law', 'Philosophy'],
+                description: 'The University of Oxford is a collegiate research university in Oxford, England.',
+                highlights: ['Tutorial-based teaching', 'Historic excellence', 'Strong research output'],
+                deadline: 'October 15, 2026',
+                location: 'Oxford, UK',
+                icon: 'fa-graduation-cap'
+            },
+            melbourne: { 
+                id: 'melbourne',
+                name: 'University of Melbourne', 
+                country: 'Australia', 
+                countryClass: 'australia',
+                ranking: 14, 
+                tuition: 'AUD $45,000',
+                tuitionNum: 45000,
+                accept: '70%', 
+                ielts: '6.5',
+                ieltsNum: 6.5,
+                match: 88,
+                matchLevel: 'high',
+                programs: ['Engineering', 'Medicine', 'Arts'],
+                description: 'The University of Melbourne is a public research university located in Melbourne, Australia.',
+                highlights: ['Post-study work visa', 'High employability', 'Beautiful campus'],
+                deadline: 'November 30, 2026',
+                location: 'Melbourne, VIC, Australia',
+                icon: 'fa-globe-oceania'
+            },
+            mit: { 
+                id: 'mit',
+                name: 'MIT', 
+                country: 'USA', 
+                countryClass: 'usa',
+                ranking: 3, 
+                tuition: '$57,590',
+                tuitionNum: 57590,
+                accept: '3.9%', 
+                ielts: '7.0',
+                ieltsNum: 7.0,
+                match: 75,
+                matchLevel: 'medium',
+                programs: ['Engineering', 'Computer Science', 'Physics'],
+                description: 'Massachusetts Institute of Technology is a private research university in Cambridge, Massachusetts.',
+                highlights: ['Best for STEM', 'Innovation hub', 'Strong industry connections'],
+                deadline: 'January 1, 2027',
+                location: 'Cambridge, MA, USA',
+                icon: 'fa-cogs'
+            },
+            cambridge: { 
+                id: 'cambridge',
+                name: 'University of Cambridge', 
+                country: 'UK', 
+                countryClass: 'uk',
+                ranking: 4, 
+                tuition: '£29,500',
+                tuitionNum: 36500,
+                accept: '21%', 
+                ielts: '7.5',
+                ieltsNum: 7.5,
+                match: 72,
+                matchLevel: 'medium',
+                programs: ['Natural Sciences', 'Engineering', 'Economics'],
+                description: 'The University of Cambridge is a collegiate public research university in Cambridge, United Kingdom.',
+                highlights: ['800+ years of excellence', 'College system', 'Nobel laureate faculty'],
+                deadline: 'October 15, 2026',
+                location: 'Cambridge, UK',
+                icon: 'fa-book'
+            }
+        };
+
+        // State
+        let compareList = [];
+        let wishlist = JSON.parse(localStorage.getItem('universityWishlist')) || [];
+        let userProfile = JSON.parse(localStorage.getItem('userProfile')) || null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderUniversities();
+            updateWishlistCount();
+            updateProfileCard();
+            initHeaderScroll();
+        });
+
+        // Header scroll effect
+        function initHeaderScroll() {
+            const header = document.querySelector('.navbar');
+            if (!header) return;
+            window.addEventListener('scroll', () => {
+                header.classList.toggle('scrolled', window.scrollY > 50);
+            });
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.querySelector('.mobile-menu');
+            const overlay = document.querySelector('.mobile-menu-overlay');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            
+            if (menu) menu.classList.toggle('active');
+            if (overlay) overlay.classList.toggle('active');
+            if (toggle) toggle.classList.toggle('active');
+            document.body.classList.toggle('menu-open');
+        }
+
+        function closeMobileMenu() {
+            const menu = document.querySelector('.mobile-menu');
+            const overlay = document.querySelector('.mobile-menu-overlay');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            
+            if (menu) menu.classList.remove('active');
+            if (overlay) overlay.classList.remove('active');
+            if (toggle) toggle.classList.remove('active');
+            document.body.classList.remove('menu-open');
+        }
+
+        // Render Universities
+        function renderUniversities() {
+            const grid = document.getElementById('universitiesGrid');
+            let html = '';
+            
+            Object.values(universities).forEach(uni => {
+                html += `
+                    <div class="university-card" data-university="${uni.id}">
+                        <div class="uni-header ${uni.countryClass}">
+                            <span class="uni-ranking">#${uni.ranking} World</span>
+                            <div class="uni-logo"><i class="fas ${uni.icon}"></i></div>
+                            <h3 class="uni-name">${uni.name}</h3>
+                            <p class="uni-location"><i class="fas fa-map-marker-alt"></i> ${uni.location}</p>
+                        </div>
+                        <div class="uni-body">
+                            <div class="match-score">
+                                <div class="match-circle ${uni.matchLevel}">${uni.match}%</div>
+                                <div class="match-details">
+                                    <h4>${uni.match >= 85 ? 'Excellent' : uni.match >= 75 ? 'Good' : 'Fair'} Match</h4>
+                                    <p>${uni.match >= 85 ? 'Strong fit for your profile' : uni.match >= 75 ? 'Worth applying' : 'Consider carefully'}</p>
+                                </div>
+                            </div>
+                            <div class="uni-stats">
+                                <div class="uni-stat">
+                                    <span class="uni-stat-value">${uni.tuition}</span>
+                                    <span class="uni-stat-label">Tuition/Year</span>
+                                </div>
+                                <div class="uni-stat">
+                                    <span class="uni-stat-value">${uni.accept}</span>
+                                    <span class="uni-stat-label">Accept Rate</span>
+                                </div>
+                                <div class="uni-stat">
+                                    <span class="uni-stat-value">${uni.ielts}</span>
+                                    <span class="uni-stat-label">IELTS Min</span>
+                                </div>
+                            </div>
+                            <div class="program-tags">
+                                ${uni.programs.map(p => `<span class="program-tag">${p}</span>`).join('')}
+                            </div>
+                            <div class="uni-actions">
+                                <button class="btn-card btn-card-primary" onclick="viewUniversity('${uni.id}')">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="btn-card btn-card-outline ${compareList.includes(uni.id) ? 'active' : ''}" onclick="toggleCompare('${uni.id}', this)">
+                                    <i class="fas fa-balance-scale"></i> Compare
+                                </button>
+                                <button class="btn-card btn-card-outline ${wishlist.includes(uni.id) ? 'saved' : ''}" onclick="toggleWishlist('${uni.id}', this)">
+                                    <i class="${wishlist.includes(uni.id) ? 'fas' : 'far'} fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            grid.innerHTML = html;
+        }
+
+        // Filter Functions
+        function applyFilters() {
+            const countryFilter = document.getElementById('countryFilter').value;
+            const programFilter = document.getElementById('programFilter').value;
+            const budgetFilter = document.getElementById('budgetFilter').value;
+            const rankingFilter = document.getElementById('rankingFilter').value;
+
+            const cards = document.querySelectorAll('.university-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const uniId = card.getAttribute('data-university');
+                const uni = universities[uniId];
+                let show = true;
+
+                if (countryFilter && uni.country !== countryFilter) show = false;
+                if (programFilter && !uni.programs.some(p => p.includes(programFilter))) show = false;
+                
+                if (budgetFilter) {
+                    const tuition = uni.tuitionNum;
+                    if (budgetFilter === 'low' && tuition >= 30000) show = false;
+                    if (budgetFilter === 'medium' && (tuition < 30000 || tuition > 60000)) show = false;
+                    if (budgetFilter === 'high' && tuition <= 60000) show = false;
+                }
+                
+                if (rankingFilter) {
+                    const rank = uni.ranking;
+                    if (rankingFilter === 'top10' && rank > 10) show = false;
+                    if (rankingFilter === 'top50' && rank > 50) show = false;
+                    if (rankingFilter === 'top100' && rank > 100) show = false;
+                }
+
+                card.style.display = show ? 'block' : 'none';
+                if (show) visibleCount++;
+            });
+
+            if (visibleCount === 0) {
+                showToast('No universities match your filters. Try adjusting your criteria.', 'warning');
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('countryFilter').value = '';
+            document.getElementById('programFilter').value = '';
+            document.getElementById('budgetFilter').value = '';
+            document.getElementById('rankingFilter').value = '';
+            
+            document.querySelectorAll('.university-card').forEach(card => {
+                card.style.display = 'block';
+            });
+            
+            showToast('Filters reset successfully');
+        }
+
+        // Compare Functions
+        function toggleCompare(uniId, button) {
+            if (compareList.includes(uniId)) {
+                compareList = compareList.filter(id => id !== uniId);
+                button.classList.remove('active');
+                showToast(`${universities[uniId].name} removed from comparison`);
+            } else if (compareList.length < 3) {
+                compareList.push(uniId);
+                button.classList.add('active');
+                showToast(`${universities[uniId].name} added to comparison`);
+            } else {
+                showToast('Maximum 3 universities can be compared', 'warning');
+                return;
+            }
+            updateComparisonSection();
+        }
+
+        function updateComparisonSection() {
+            const content = document.getElementById('comparisonContent');
+            
+            if (compareList.length === 0) {
+                content.innerHTML = `
+                    <div class="comparison-empty">
+                        <i class="fas fa-balance-scale"></i>
+                        <p>Click "Compare" on university cards to add them here</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '<table class="comparison-table"><thead><tr><th>Criteria</th>';
+            compareList.forEach(id => {
+                html += `<th>${universities[id].name} <button onclick="removeFromCompare('${id}')" style="background:rgba(255,255,255,0.2);border:none;color:white;padding:4px 8px;border-radius:4px;cursor:pointer;margin-left:8px;font-size:11px;"><i class="fas fa-times"></i></button></th>`;
+            });
+            html += '</tr></thead><tbody>';
+
+            const criteria = [
+                { key: 'ranking', label: 'World Ranking', icon: 'fa-trophy', format: v => '#' + v },
+                { key: 'tuition', label: 'Tuition/Year', icon: 'fa-money-bill-wave', format: v => v },
+                { key: 'accept', label: 'Acceptance Rate', icon: 'fa-chart-line', format: v => v },
+                { key: 'ielts', label: 'IELTS Minimum', icon: 'fa-language', format: v => v },
+                { key: 'country', label: 'Country', icon: 'fa-globe', format: v => v },
+                { key: 'match', label: 'Match Score', icon: 'fa-bullseye', format: v => v + '%' },
+                { key: 'deadline', label: 'Deadline', icon: 'fa-calendar', format: v => v }
+            ];
+
+            criteria.forEach(c => {
+                html += `<tr><td><i class="fas ${c.icon}" style="color:var(--primary);margin-right:8px;"></i> ${c.label}</td>`;
+                
+                let values = compareList.map(id => universities[id][c.key]);
+                let bestValue = null;
+                if (c.key === 'ranking') bestValue = Math.min(...values.filter(v => typeof v === 'number'));
+                else if (c.key === 'match') bestValue = Math.max(...values);
+
+                compareList.forEach(id => {
+                    const value = universities[id][c.key];
+                    const isBest = value === bestValue && bestValue !== null;
+                    html += `<td${isBest ? ' class="highlight"' : ''}>${c.format(value)}</td>`;
+                });
+                html += '</tr>';
+            });
+
+            html += '</tbody></table>';
+            html += '<div style="text-align:center;margin-top:20px;"><button class="btn btn-secondary" onclick="clearComparison()"><i class="fas fa-trash"></i> Clear Comparison</button></div>';
+            
+            content.innerHTML = html;
+        }
+
+        function removeFromCompare(uniId) {
+            compareList = compareList.filter(id => id !== uniId);
+            updateComparisonSection();
+            renderUniversities();
+            showToast(`${universities[uniId].name} removed from comparison`);
+        }
+
+        function clearComparison() {
+            compareList = [];
+            updateComparisonSection();
+            renderUniversities();
+            showToast('Comparison cleared');
+        }
+
+        // Wishlist Functions
+        function toggleWishlist(uniId, button) {
+            if (wishlist.includes(uniId)) {
+                wishlist = wishlist.filter(id => id !== uniId);
+                button.classList.remove('saved');
+                button.innerHTML = '<i class="far fa-heart"></i>';
+                showToast(`${universities[uniId].name} removed from wishlist`);
+            } else {
+                wishlist.push(uniId);
+                button.classList.add('saved');
+                button.innerHTML = '<i class="fas fa-heart"></i>';
+                showToast(`${universities[uniId].name} saved to wishlist!`);
+            }
+            localStorage.setItem('universityWishlist', JSON.stringify(wishlist));
+            updateWishlistCount();
+        }
+
+        function updateWishlistCount() {
+            document.getElementById('wishlistCount').textContent = wishlist.length;
+        }
+
+        function openWishlist() {
+            const content = document.getElementById('wishlistContent');
+            
+            if (wishlist.length === 0) {
+                content.innerHTML = `
+                    <div style="text-align:center;padding:40px;color:var(--text-muted);">
+                        <i class="far fa-heart" style="font-size:48px;margin-bottom:16px;opacity:0.5;display:block;"></i>
+                        <p>Your wishlist is empty</p>
+                        <p style="font-size:14px;margin-top:8px;">Click the heart icon on university cards to save them here</p>
+                    </div>
+                `;
+            } else {
+                let html = '';
+                wishlist.forEach(uniId => {
+                    const uni = universities[uniId];
+                    html += `
+                        <div style="display:flex;align-items:center;gap:16px;padding:16px;background:var(--background);border-radius:var(--radius-md);margin-bottom:12px;">
+                            <div style="flex:1;">
+                                <h4 style="font-weight:600;margin-bottom:4px;">${uni.name}</h4>
+                                <p style="font-size:14px;color:var(--text-muted);">${uni.location} • ${uni.match}% match</p>
+                            </div>
+                            <button onclick="removeFromWishlistModal('${uniId}')" style="background:none;border:none;color:var(--danger);cursor:pointer;padding:8px;font-size:16px;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+                content.innerHTML = html;
+            }
+            
+            openModal('wishlistModal');
+        }
+
+        function removeFromWishlistModal(uniId) {
+            wishlist = wishlist.filter(id => id !== uniId);
+            localStorage.setItem('universityWishlist', JSON.stringify(wishlist));
+            updateWishlistCount();
+            renderUniversities();
+            openWishlist();
+            showToast(`${universities[uniId].name} removed from wishlist`);
+        }
+
+        // View University Details
+        function viewUniversity(uniId) {
+            const uni = universities[uniId];
+            const content = document.getElementById('uniModalContent');
+            
+            content.innerHTML = `
+                <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+                    <div style="width:60px;height:60px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:white;font-size:24px;">#${uni.ranking}</div>
+                    <div style="flex:1;">
+                        <h3 style="font-size:24px;font-weight:700;">${uni.name}</h3>
+                        <p style="color:var(--text-muted);"><i class="fas fa-map-marker-alt"></i> ${uni.location}</p>
+                    </div>
+                    <span style="padding:8px 16px;background:${uni.match >= 80 ? 'rgba(16,185,129,0.1)' : 'rgba(245,158,11,0.1)'};color:${uni.match >= 80 ? '#059669' : '#D97706'};border-radius:100px;font-weight:700;">${uni.match}% Match</span>
+                </div>
+                
+                <p style="color:var(--text-secondary);margin-bottom:24px;line-height:1.7;">${uni.description}</p>
+                
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;">
+                    <div style="text-align:center;padding:16px;background:var(--background);border-radius:var(--radius-md);">
+                        <div style="font-size:18px;font-weight:700;">${uni.tuition}</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Tuition/Year</div>
+                    </div>
+                    <div style="text-align:center;padding:16px;background:var(--background);border-radius:var(--radius-md);">
+                        <div style="font-size:18px;font-weight:700;">${uni.accept}</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Accept Rate</div>
+                    </div>
+                    <div style="text-align:center;padding:16px;background:var(--background);border-radius:var(--radius-md);">
+                        <div style="font-size:18px;font-weight:700;">${uni.ielts}</div>
+                        <div style="font-size:12px;color:var(--text-muted);">IELTS Min</div>
+                    </div>
+                    <div style="text-align:center;padding:16px;background:var(--background);border-radius:var(--radius-md);">
+                        <div style="font-size:18px;font-weight:700;">#${uni.ranking}</div>
+                        <div style="font-size:12px;color:var(--text-muted);">World Rank</div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom:24px;">
+                    <h4 style="font-weight:600;margin-bottom:12px;"><i class="fas fa-star" style="color:var(--warning);"></i> Key Highlights</h4>
+                    <ul style="list-style:none;">
+                        ${uni.highlights.map(h => `<li style="padding:8px 0;color:var(--text-secondary);"><i class="fas fa-check-circle" style="color:var(--success);margin-right:10px;"></i>${h}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div style="margin-bottom:24px;">
+                    <h4 style="font-weight:600;margin-bottom:12px;"><i class="fas fa-book" style="color:var(--primary);"></i> Popular Programs</h4>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                        ${uni.programs.map(p => `<span class="program-tag">${p}</span>`).join('')}
+                    </div>
+                </div>
+                
+                <div style="padding:16px;background:#FEF3C7;border-radius:var(--radius-md);margin-bottom:24px;">
+                    <p style="color:#92400E;font-weight:500;"><i class="fas fa-calendar-alt"></i> Application Deadline: ${uni.deadline}</p>
+                </div>
+                
+                <div style="display:flex;gap:12px;">
+                    <button class="btn btn-primary" style="flex:1;" onclick="window.open('https://www.google.com/search?q=${encodeURIComponent(uni.name)}', '_blank')">
+                        <i class="fas fa-external-link-alt"></i> Visit Website
+                    </button>
+                    <button class="btn btn-secondary" onclick="toggleCompareFromModal('${uniId}')">
+                        <i class="fas fa-balance-scale"></i> Compare
+                    </button>
+                    <button class="btn btn-secondary" onclick="toggleWishlistFromModal('${uniId}')">
+                        <i class="${wishlist.includes(uniId) ? 'fas' : 'far'} fa-heart"></i>
+                    </button>
+                </div>
+            `;
+            
+            openModal('universityModal');
+        }
+
+        function toggleCompareFromModal(uniId) {
+            if (compareList.includes(uniId)) {
+                showToast(`${universities[uniId].name} is already in comparison`);
+            } else if (compareList.length >= 3) {
+                showToast('Maximum 3 universities can be compared', 'warning');
+            } else {
+                compareList.push(uniId);
+                updateComparisonSection();
+                renderUniversities();
+                closeModal('universityModal');
+                showToast(`${universities[uniId].name} added to comparison`);
+                setTimeout(() => {
+                    document.getElementById('comparisonSection').scrollIntoView({ behavior: 'smooth' });
+                }, 300);
+            }
+        }
+
+        function toggleWishlistFromModal(uniId) {
+            if (wishlist.includes(uniId)) {
+                wishlist = wishlist.filter(id => id !== uniId);
+                showToast(`${universities[uniId].name} removed from wishlist`);
+            } else {
+                wishlist.push(uniId);
+                showToast(`${universities[uniId].name} saved to wishlist!`);
+            }
+            localStorage.setItem('universityWishlist', JSON.stringify(wishlist));
+            updateWishlistCount();
+            renderUniversities();
+            viewUniversity(uniId);
+        }
+
+        // Check if user is authenticated
+        function isAuthenticated() {
+            const userData = localStorage.getItem('user');
+            return userData !== null;
+        }
+
+        // Profile Functions
+        function openProfileSetup() {
+            // Check authentication first
+            if (!isAuthenticated()) {
+                showToast('Please login to setup your profile', 'warning');
+                setTimeout(() => {
+                    window.location.href = 'login.html?redirect=university-matcher.html';
+                }, 1500);
+                return;
+            }
+
+            if (userProfile) {
+                document.getElementById('studentName').value = userProfile.name || '';
+                document.getElementById('educationLevel').value = userProfile.education || '';
+                document.getElementById('gpa').value = userProfile.gpa || '';
+                document.getElementById('ieltsScore').value = userProfile.ielts || '';
+                document.getElementById('budget').value = userProfile.budget || '';
+                document.getElementById('preferredProgram').value = userProfile.program || '';
+                
+                document.querySelectorAll('input[name="countries"]').forEach(cb => {
+                    cb.checked = userProfile.countries && userProfile.countries.includes(cb.value);
+                });
+            }
+            openModal('profileModal');
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+            
+            const selectedCountries = [];
+            document.querySelectorAll('input[name="countries"]:checked').forEach(cb => {
+                selectedCountries.push(cb.value);
+            });
+            
+            userProfile = {
+                name: document.getElementById('studentName').value,
+                education: document.getElementById('educationLevel').value,
+                gpa: document.getElementById('gpa').value,
+                ielts: document.getElementById('ieltsScore').value,
+                budget: document.getElementById('budget').value,
+                countries: selectedCountries,
+                program: document.getElementById('preferredProgram').value
+            };
+            
+            localStorage.setItem('userProfile', JSON.stringify(userProfile));
+            closeModal('profileModal');
+            updateProfileCard();
+            showToast('Profile saved successfully!');
+        }
+
+        function updateProfileCard() {
+            const card = document.getElementById('profileCard');
+            const info = card.querySelector('.profile-info');
+            const btn = card.querySelector('.btn-primary');
+            
+            if (userProfile && userProfile.name) {
+                info.innerHTML = `
+                    <h3>Welcome, ${userProfile.name}!</h3>
+                    <p>Your profile is complete. We've personalized your university recommendations based on your preferences.</p>
+                `;
+                btn.innerHTML = '<i class="fas fa-edit"></i> Edit Profile';
+            }
+        }
+
+        function showInfo() {
+            showToast('Complete your profile to get personalized university recommendations based on your academic background and preferences.');
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Toast Notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.className = 'toast ' + type;
+            
+            const icon = type === 'error' ? 'fa-exclamation-circle' : 
+                        type === 'warning' ? 'fa-exclamation-triangle' : 
+                        'fa-check-circle';
+            
+            toast.innerHTML = `<i class="fas ${icon}"></i> ${message}`;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Auth Functions (stubs)
+        function openLogin() {
+            window.location.href = 'login.html';
+        }
+
+        function openSignup() {
+            window.location.href = 'signup.html';
+        }
+    </script>
+    <script src="../assets/js/idp-simple.js"></script>
+</body>
+</html>
+
+
+

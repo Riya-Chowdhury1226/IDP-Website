@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - IDP Education</title>
+    
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/idp-style.css">
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Password validation
+            function validatePassword(password) {
+                const minLength = password.length >= 8;
+                const hasUpper = /[A-Z]/.test(password);
+                const hasLower = /[a-z]/.test(password);
+                const hasNumber = /[0-9]/.test(password);
+                const hasSymbol = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+                
+                return {
+                    valid: minLength && hasUpper && hasLower && hasNumber && hasSymbol,
+                    minLength,
+                    hasUpper,
+                    hasLower,
+                    hasNumber,
+                    hasSymbol
+                };
+            }
+            
+            // Password toggle functionality
+            document.querySelectorAll('.password-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const input = this.previousElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                    } else {
+                        input.type = 'password';
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                    }
+                });
+            });
+            
+            // Real-time password validation
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const requirements = document.getElementById('password-requirements');
+            
+            if (passwordInput) {
+                passwordInput.addEventListener('input', function() {
+                    const validation = validatePassword(this.value);
+                    const passwordField = this.parentElement;
+                    
+                    if (validation.valid) {
+                        passwordField.style.borderColor = 'var(--color-success)';
+                        this.style.borderColor = 'var(--color-success)';
+                    } else {
+                        passwordField.style.borderColor = 'var(--color-error)';
+                        this.style.borderColor = 'var(--color-error)';
+                    }
+                    
+                    // Update password requirements display
+                    if (requirements) {
+                        requirements.innerHTML = `
+                            <div class="${validation.minLength ? 'valid' : 'invalid'}">✓ At least 8 characters</div>
+                            <div class="${validation.hasUpper ? 'valid' : 'invalid'}">✓ Contains uppercase letter</div>
+                            <div class="${validation.hasLower ? 'valid' : 'invalid'}">✓ Contains lowercase letter</div>
+                            <div class="${validation.hasNumber ? 'valid' : 'invalid'}">✓ Contains number</div>
+                            <div class="${validation.hasSymbol ? 'valid' : 'invalid'}">✓ Contains symbol</div>
+                        `;
+                    }
+                });
+            }
+            
+            // Confirm password validation
+            if (confirmPasswordInput && passwordInput) {
+                confirmPasswordInput.addEventListener('input', function() {
+                    const passwordField = this.parentElement;
+                    if (this.value === passwordInput.value && validatePassword(passwordInput.value).valid) {
+                        passwordField.style.borderColor = 'var(--color-success)';
+                        this.style.borderColor = 'var(--color-success)';
+                    } else {
+                        passwordField.style.borderColor = 'var(--color-error)';
+                        this.style.borderColor = 'var(--color-error)';
+                    }
+                });
+            }
+        });
+    </script>
+    
+    <style>
+        /* Modern Variables - Light Theme */
+        :root {
+            --color-primary: #0056b3;
+            --color-primary-dark: #004494;
+            --color-primary-light: #4a8cca;
+            --color-accent: #ff6b35;
+            --color-secondary: #ff6b35;
+            --color-text: #333333;
+            --color-text-light: #666666;
+            --color-text-muted: #888888;
+            --color-heading: #0c2340;
+            --color-bg-main: #ffffff;
+            --color-bg-alt: #f7f9fc;
+            --color-bg-light: #ebf3fa;
+            --color-white: #ffffff;
+            --color-border: #dbe5f1;
+            --color-error: #dc3545;
+            --color-success: #28a745;
+            --border-radius-sm: 6px;
+            --border-radius-md: 10px;
+            --border-radius-lg: 16px;
+            --radius-small: 6px;
+            --radius-medium: 10px;
+            --radius-large: 16px;
+            --radius-circle: 50%;
+            --shadow-small: 0 2px 5px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 5px 15px rgba(0, 0, 0, 0.07);
+            --shadow-large: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --box-shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --box-shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.07);
+            --box-shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        /* Base Styles with Animations - Light Theme */
+        .signup-section {
+            padding: 100px 0 60px;
+            background: #f8fbff;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Animated background elements */
+        .signup-section::before,
+        .signup-section::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            opacity: 0.03;
+            filter: blur(80px);
+            animation: float 20s infinite alternate ease-in-out;
+        }
+        
+        .signup-section::before {
+            background: var(--color-primary);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+        
+        .signup-section::after {
+            background: var(--color-accent);
+            bottom: -100px;
+            left: -100px;
+            animation-delay: -10s;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.05); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+        
+        .signup-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: flex-start;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s forwards ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .signup-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 3rem;
+            box-shadow: var(--shadow-medium);
+            border: 1px solid var(--color-border);
+            position: relative;
+            overflow: hidden;
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+        
+        .signup-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-large);
+        }
+        
+        /* Card shine effect */
+        .signup-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                135deg,
+                transparent 0%,
+                transparent 35%,
+                rgba(0, 86, 179, 0.08) 35%,
+                rgba(0, 86, 179, 0.08) 40%,
+                transparent 40%,
+                transparent 100%
+            );
+            transform: rotate(45deg);
+            transition: all 1s;
+            animation: shine 6s infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes shine {
+            0% { left: -100%; opacity: 0; }
+            20% { left: 100%; opacity: 0.6; }
+            100% { left: 100%; opacity: 0.6; }
+        }
+        
+        .signup-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--color-heading);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            animation: textGradient 6s infinite alternate;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .signup-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            border-radius: 5px;
+        }
+        
+        @keyframes textGradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        
+        .signup-header p {
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            opacity: 0;
+            animation: fadeIn 0.6s forwards ease-out 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .signup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        
+        /* Staggered animation for form fields */
+        .signup-form .form-group:nth-child(1) { animation: fadeInUp 0.4s forwards 0.1s; }
+        .signup-form .form-group:nth-child(2) { animation: fadeInUp 0.4s forwards 0.2s; }
+        .signup-form .form-group:nth-child(3) { animation: fadeInUp 0.4s forwards 0.3s; }
+        .signup-form .form-group:nth-child(4) { animation: fadeInUp 0.4s forwards 0.4s; }
+        .signup-form .form-group:nth-child(5) { animation: fadeInUp 0.4s forwards 0.5s; }
+        .signup-form .form-group:nth-child(6) { animation: fadeInUp 0.4s forwards 0.6s; }
+        .signup-form .form-group:nth-child(7) { animation: fadeInUp 0.4s forwards 0.7s; }
+        .signup-form .form-group:nth-child(8) { animation: fadeInUp 0.4s forwards 0.8s; }
+        
+        .form-group label {
+            font-weight: 600;
+            color: var(--color-heading);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-group label::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            display: inline-block;
+            opacity: 0;
+            transition: var(--transition-normal);
+            box-shadow: 0 0 5px rgba(0, 86, 179, 0.3);
+        }
+        
+        .form-group input:focus + label::after,
+        .form-group select:focus + label::after {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+        
+        .form-group input,
+        .form-group select {
+            padding: 16px 18px;
+            border: 1.5px solid var(--color-border);
+            border-radius: var(--border-radius-md);
+            font-size: 1rem;
+            line-height: 1.5;
+            font-family: 'Inter', sans-serif;
+            transition: all var(--transition-normal);
+            background-color: white;
+            color: #333333;
+            box-shadow: var(--shadow-small);
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 54px; /* Fixed height for consistency */
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.08);
+            transform: translateY(-1px);
+        }
+        
+        .password-input:focus-within .password-toggle {
+            color: var(--color-primary);
+        }
+        
+        .password-input:hover .password-toggle {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+        
+        .form-group input:not(:placeholder-shown):valid {
+            border-color: var(--color-success);
+            background-color: rgba(40, 167, 69, 0.02);
+        }
+        
+        .password-input {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .password-input input[type="password"],
+        .password-input input[type="text"] {
+            padding-right: 45px; /* Make space for the eye icon */
+            width: 100%;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--color-text-light);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            z-index: 2;
+        }
+        
+        /* Add hover effect for better interactivity */
+        .password-toggle:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+            color: var(--color-primary);
+        }
+        
+        /* Active state for better feedback */
+        .password-toggle:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+        
+        .password-toggle:hover {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: var(--color-primary);
+        }
+        
+        .checkbox-container {
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--color-text);
+            cursor: pointer;
+            padding: 8px 0;
+            transition: var(--transition-normal);
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+        
+        .checkbox-label:hover {
+            color: var(--color-primary);
+        }
+        
+        .checkbox-label input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .checkbox-custom {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--color-border);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-normal);
+            flex-shrink: 0;
+        }
+        
+        .checkbox-label input[type="checkbox"]:checked + .checkbox-custom {
+            border-color: var(--color-primary);
+            background-color: var(--color-primary);
+        }
+        
+        .checkbox-label input[type="checkbox"]:checked + .checkbox-custom::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .btn-signup {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 16px 28px;
+            border-radius: var(--border-radius-md);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            margin-top: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 86, 179, 0.3);
+            animation: pulse-subtle 2s infinite;
+        }
+        
+        @keyframes pulse-subtle {
+            0% { box-shadow: 0 10px 25px -5px rgba(0, 86, 179, 0.3); }
+            50% { box-shadow: 0 12px 30px -5px rgba(0, 86, 179, 0.45); }
+            100% { box-shadow: 0 10px 25px -5px rgba(0, 86, 179, 0.3); }
+        }
+        
+        /* Password requirements */
+        #password-requirements {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+        
+        #password-requirements div {
+            margin: 0.25rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        #password-requirements .valid {
+            color: var(--color-success);
+        }
+        
+        #password-requirements .invalid {
+            color: var(--color-error);
+        }
+        
+        /* Input validation styles */
+        .form-group input:not(:placeholder-shown):valid {
+            border-color: var(--color-success);
+            background-color: rgba(40, 167, 69, 0.02);
+        }
+        
+        .form-group input:not(:placeholder-shown):invalid {
+            border-color: var(--color-error);
+            background-color: rgba(220, 53, 69, 0.02);
+        }
+        
+        .btn-signup::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-secondary) 100%);
+            z-index: -1;
+            transition: all 0.6s ease-in-out;
+            opacity: 0.7;
+        }
+        
+        .btn-signup:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.6);
+        }
+        
+        .btn-signup:hover::before {
+            left: 0;
+            opacity: 1;
+        }
+        
+        .btn-signup:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 15px -5px rgba(99, 102, 241, 0.4);
+        }
+        
+        .btn-signup:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            animation: none;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .signup-divider {
+            text-align: center;
+            margin: 2rem 0;
+            position: relative;
+            opacity: 0;
+            animation: fadeIn 0.4s forwards 1s;
+        }
+        
+        .signup-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--color-border);
+        }
+        
+        .signup-divider span {
+            background: var(--color-card);
+            padding: 0 1.25rem;
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+            position: relative;
+        }
+        
+        .social-signup {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            opacity: 0;
+            animation: fadeIn 0.4s forwards 1.2s;
+        }
+        
+        .btn-social {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 12px 16px;
+            border: 1.5px solid var(--color-border);
+            border-radius: var(--border-radius-md);
+            background: var(--color-card);
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-social::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: var(--transition-normal);
+        }
+        
+        .btn-social:hover {
+            border-color: var(--color-primary);
+            background: rgba(99, 102, 241, 0.03);
+            transform: translateY(-2px);
+        }
+        
+        .btn-social:hover::before {
+            left: 100%;
+            transition: 0.8s;
+        }
+        
+        .btn-social.google {
+            color: #ea4335;
+        }
+        
+        .btn-social.facebook {
+            color: #1877f2;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-border);
+            opacity: 0;
+            animation: fadeIn 0.4s forwards 1.4s;
+        }
+        
+        .login-link a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 5px;
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition-normal);
+            display: inline-block;
+        }
+        
+        .login-link a:hover {
+            background: rgba(99, 102, 241, 0.08);
+            transform: translateY(-1px);
+        }
+        
+        .signup-benefits {
+            background: white;
+            color: var(--color-text);
+            border-radius: var(--border-radius-lg);
+            padding: 3.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            height: fit-content;
+            opacity: 0;
+            animation: fadeIn 0.8s forwards 0.6s;
+            border: 1px solid rgba(0, 86, 179, 0.15);
+        }
+        
+        /* Professional subtle pattern background */
+        .signup-benefits::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230056b3' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+                linear-gradient(135deg, rgba(240, 247, 255, 0.8) 0%, rgba(255, 255, 255, 0.9) 100%);
+            z-index: 0;
+            animation: moveBg 120s infinite alternate linear;
+            opacity: 0.7;
+        }
+        
+        @keyframes moveBg {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+        
+        .benefits-decorative-element {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(0, 86, 179, 0.05) 0%, rgba(0, 86, 179, 0.01) 100%);
+            border-radius: 20px;
+            transform: rotate(45deg);
+            z-index: 0;
+            border: 1px solid rgba(0, 86, 179, 0.08);
+        }
+        
+        .benefits-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .signup-benefits h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            color: var(--color-heading);
+            display: inline-block;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .signup-benefits h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            border-radius: 2px;
+        }
+        
+        .benefits-subtitle {
+            font-size: 1.25rem;
+            color: #333;
+            max-width: 90%;
+            margin: 1.5rem auto 0;
+            line-height: 1.7;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .benefits-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .benefit-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            position: relative;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: fadeInUp 0.6s forwards;
+            padding: 1.8rem;
+            border-radius: var(--border-radius-md);
+            transition: all 0.3s ease;
+            background: #ffffff;
+            border: 1px solid rgba(0, 86, 179, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .benefit-item:hover {
+            background: #ffffff;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+            border-color: rgba(0, 86, 179, 0.2);
+        }
+        
+        .benefit-item:nth-child(1) { animation-delay: 0.8s; }
+        .benefit-item:nth-child(2) { animation-delay: 1.0s; }
+        .benefit-item:nth-child(3) { animation-delay: 1.2s; }
+        .benefit-item:nth-child(4) { animation-delay: 1.4s; }
+        
+        .benefit-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: white;
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(0, 70, 170, 0.3);
+            transition: var(--transition-normal);
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .benefit-icon::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            background: rgba(255, 255, 255, 0.25);
+            opacity: 0;
+            transition: var(--transition-normal);
+        }
+        
+        .benefit-item:hover .benefit-icon {
+            transform: translateY(-3px) scale(1.05);
+        }
+        
+        .benefit-item:hover .benefit-icon::after {
+            opacity: 1;
+        }
+        
+        .benefit-text h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--color-primary-dark);
+            letter-spacing: -0.01em;
+            position: relative;
+        }
+        
+        .benefit-text p {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .error-message {
+            color: var(--color-error);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            opacity: 0;
+            height: 0;
+            overflow: hidden;
+            transition: all var(--transition-normal);
+        }
+        
+        .error-message:not(:empty) {
+            opacity: 1;
+            height: auto;
+            padding: 4px 0;
+        }
+        
+        .error-message::before {
+            content: '!';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            background: var(--color-error);
+            color: white;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        
+        .success-message {
+            color: var(--color-success);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        
+        .success-message::before {
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            background: var(--color-success);
+            color: white;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        
+        .loading-spinner {
+            width: 24px;
+            height: 24px;
+            border: 2.5px solid rgba(255, 255, 255, 0.3);
+            border-top: 2.5px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 1200px) {
+            .signup-container {
+                padding: 0 2rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .signup-section {
+                padding: 80px 0 60px;
+            }
+            
+            .signup-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .signup-benefits {
+                order: -1;
+                padding: 2.5rem;
+            }
+            
+            .benefits-header {
+                margin-bottom: 2rem;
+            }
+            
+            .signup-benefits h2 {
+                font-size: 2rem;
+                margin-bottom: 0.6rem;
+            }
+            
+            .benefits-subtitle {
+                font-size: 1rem;
+                max-width: 95%;
+            }
+            
+            .benefits-list {
+                gap: 2rem;
+            }
+        }
+        
+        /* Professional Testimonial Badge Styles */
+        .testimonial-badge {
+            margin-top: 3.5rem;
+            padding: 2rem;
+            background-color: white;
+            border-radius: var(--border-radius-lg);
+            position: relative;
+            border: 1px solid #e6edf5;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s forwards 1.6s;
+        }
+        
+        .testimonial-badge::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            background: var(--color-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-family: Georgia, serif;
+            line-height: 0.6;
+            box-shadow: 0 5px 15px rgba(0, 70, 170, 0.2);
+        }
+        
+        .testimonial-stars {
+            color: #FFD700;
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            gap: 0.3rem;
+            padding-left: 2px;
+        }
+        
+        .testimonial-badge p {
+            font-style: italic;
+            font-size: 1.15rem;
+            line-height: 1.65;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            color: #333;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            border-top: 1px solid #f0f4f8;
+            padding-top: 1.2rem;
+            margin-top: 0.5rem;
+        }
+        
+        .author-name {
+            font-weight: 700;
+            color: var(--color-heading);
+            font-size: 1.05rem;
+        }
+        
+        .author-university {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        
+        .author-university::before {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            background-color: var(--color-primary);
+            border-radius: 50%;
+        }
+        
+        /* Reveal animation for benefits section */
+        .reveal-animation {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: reveal 0.8s forwards ease-out;
+        }
+        
+        @keyframes reveal {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .social-signup {
+                grid-template-columns: 1fr;
+            }
+            
+            .signup-card {
+                padding: 2rem;
+            }
+            
+            .signup-benefits {
+                padding: 2rem;
+            }
+            
+            .benefit-item {
+                gap: 1rem;
+            }
+            
+            .benefit-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+            }
+            
+            .benefit-text h3 {
+                font-size: 1.2rem;
+            }
+            
+            .benefit-text p {
+                font-size: 1rem;
+            }
+            
+            .testimonial-badge {
+                padding: 1.5rem;
+                margin-top: 2.5rem;
+            }
+        }
+        
+        /* Dark mode support - optional */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-text: #e2e8f0;
+                --color-text-light: #94a3b8;
+                --color-background: #0f172a;
+                --color-card: #1e293b;
+                --color-border: #334155;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html" style="display: flex; align-items: center; text-decoration: none; cursor: pointer;">
+                    <div class="logo-icon">
+                        <img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image">
+                    </div>
+                    <div class="brand-text">
+                        <span class="logo">EduBridge BD</span>
+                        <span class="tagline">Bridge to Global Education</span>
+                    </div>
+                </a>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Find Courses</a></li>
+                <li><a href="destinations.html" class="nav-link"><i class="fas fa-globe"></i> Destinations</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="btn-secondary" onclick="openWishlist()" title="Wishlist">
+                    <i class="fas fa-heart"></i> <span class="wishlist-count">0</span>
+                </button>
+                <a href="login.html" class="btn-secondary">
+                    <i class="fas fa-user-circle"></i> Login
+                </a>
+                <button class="btn-primary active">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Signup Section -->
+    <section class="signup-section">
+        <div class="container">
+            <div class="signup-container">
+                <div class="signup-card">
+                    <div class="signup-header">
+                        <h1>Create Account</h1>
+                        <p>Start your study abroad journey with IDP Education</p>
+                    </div>
+                    
+                    <form class="signup-form" id="signupForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="first_name" placeholder="Enter your first name" autocomplete="given-name">
+                                <div class="error-message" id="firstNameError"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="last_name" placeholder="Enter your last name" autocomplete="family-name">
+                                <div class="error-message" id="lastNameError"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" placeholder="your.email@example.com" autocomplete="email">
+                            <div class="error-message" id="emailError"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="01783612229" pattern="(\+?880)?01[3-9]\d{8}" 
+                                title="Enter Bangladeshi phone number (11 digits starting with 01)" autocomplete="tel">
+                            <div class="error-message" id="phoneError"></div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dateOfBirth">Date of Birth</label>
+                                <input type="date" id="dateOfBirth" name="date_of_birth" autocomplete="bday">
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender" name="gender" autocomplete="sex">
+                                    <option value="" selected disabled>Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="nationality">Nationality</label>
+                            <input type="text" id="nationality" name="nationality" placeholder="e.g., Bangladeshi" autocomplete="country-name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password *</label>
+                            <div class="password-input">
+                                <input type="password" id="password" name="password" placeholder="Create a strong password" required autocomplete="new-password">
+                                <button type="button" class="password-toggle" aria-label="Show password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div id="password-requirements" class="password-requirements">
+                                <div class="invalid">✓ At least 8 characters</div>
+                                <div class="invalid">✓ Contains uppercase letter</div>
+                                <div class="invalid">✓ Contains lowercase letter</div>
+                                <div class="invalid">✓ Contains number</div>
+                                <div class="invalid">✓ Contains symbol</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password *</label>
+                            <div class="password-input">
+                                <input type="password" id="confirmPassword" name="confirm_password" placeholder="Confirm your password" required autocomplete="new-password">
+                                <button type="button" class="password-toggle" aria-label="Show password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message" id="confirmPasswordError"></div>
+                        </div>
+                        
+                        <div class="checkbox-container">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="terms" id="terms" required>
+                                <div class="checkbox-custom"></div>
+                                I agree to the <a href="#" style="color: var(--color-primary);">Terms of Service</a> and <a href="#" style="color: var(--color-primary);">Privacy Policy</a>
+                            </label>
+                            
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="newsletter" id="newsletter">
+                                <div class="checkbox-custom"></div>
+                                Subscribe to newsletter for study abroad updates
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn-signup" id="signupBtn">
+                            <span id="signupBtnText">
+                                Create Account
+                                <i class="fas fa-arrow-right"></i>
+                            </span>
+                            <div class="loading-spinner" id="signupSpinner" style="display: none;"></div>
+                        </button>
+                    </form>
+                    
+                    <div class="signup-divider">
+                        <span>Or sign up with</span>
+                    </div>
+                    
+                    <div class="social-signup">
+                        <button class="btn-social google" onclick="signupWithGoogle()">
+                            <i class="fab fa-google"></i>
+                            Google
+                        </button>
+                        <button class="btn-social facebook" onclick="signupWithFacebook()">
+                            <i class="fab fa-facebook-f"></i>
+                            Facebook
+                        </button>
+                    </div>
+                    
+                    <div class="login-link">
+                        <p>Already have an account? <a href="login.html">Sign in here</a></p>
+                    </div>
+                </div>
+                
+                <div class="signup-benefits">
+                    <div class="benefits-decorative-element"></div>
+                    <div class="benefits-header">
+                        <h2 class="reveal-animation">Why Choose EduBridge?</h2>
+                        <p class="benefits-subtitle reveal-animation" style="animation-delay: 0.1s;"><strong style="color: var(--color-primary-dark); font-weight: 600;">Join thousands of students</strong> who have trusted us with their future</p>
+                    </div>
+                    <div class="benefits-list">
+                        <div class="benefit-item reveal-animation">
+                            <div class="benefit-icon">
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                            <div class="benefit-text">
+                                <h3>Global Network</h3>
+                                <p>Access to <strong style="color: var(--color-primary-dark); font-size: 1.15rem;">800+</strong> partner universities across <strong style="color: var(--color-primary-dark); font-size: 1.15rem;">30+</strong> countries worldwide</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item reveal-animation" style="animation-delay: 0.2s;">
+                            <div class="benefit-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="benefit-text">
+                                <h3>Expert Guidance</h3>
+                                <p>Get <strong style="color: var(--color-primary-dark);">personalized counseling</strong> from certified education experts with <strong style="color: var(--color-primary-dark);">years of experience</strong></p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item reveal-animation" style="animation-delay: 0.4s;">
+                            <div class="benefit-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="benefit-text">
+                                <h3>Track Progress</h3>
+                                <p>Monitor your application status and deadlines in <strong style="color: var(--color-primary-dark);">real-time</strong> with our <strong style="color: var(--color-primary-dark);">intuitive dashboard</strong></p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item reveal-animation" style="animation-delay: 0.6s;">
+                            <div class="benefit-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div class="benefit-text">
+                                <h3>95% Success Rate</h3>
+                                <p>Join our community with <strong style="color: var(--color-primary-dark); font-size: 1.15rem;">industry-leading</strong> visa approval rates and student satisfaction</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-badge reveal-animation" style="animation-delay: 0.8s;">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"EduBridge transformed my study abroad journey. Their professional guidance helped me secure admission to my dream university with a partial scholarship. The application process was seamless, and their support was outstanding throughout."</p>
+                        <div class="testimonial-author">
+                            <span class="author-name">Sharmin</span>
+                            <span class="author-university">Leading University, Class of 2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Initialization message - no alerts needed
+        console.log('🚀 JavaScript is loading...');
+        // Using professional notifications instead of alerts
+        
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, initializing signup form...');
+            
+            // Test if ANY clicks work on the page
+            document.addEventListener('click', function(e) {
+                console.log('GLOBAL CLICK DETECTED on element:', e.target.tagName, e.target.id, e.target.className);
+            });
+            
+            // Password toggle function
+            window.togglePassword = function(inputId, iconId) {
+                const passwordInput = document.getElementById(inputId);
+                const passwordIcon = document.getElementById(iconId);
+                
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    passwordIcon.classList.remove('fa-eye');
+                    passwordIcon.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    passwordIcon.classList.remove('fa-eye-slash');
+                    passwordIcon.classList.add('fa-eye');
+                }
+            }
+
+            // Form validation and submission
+            const signupForm = document.getElementById('signupForm');
+            const signupBtn = document.getElementById('signupBtn');
+            
+            console.log('Signup form found:', signupForm);
+            console.log('Signup button found:', signupBtn);
+            
+            // Debug: Check if button exists and add multiple event handlers
+            if (signupBtn) {
+                console.log('Button element details:', {
+                    id: signupBtn.id,
+                    tagName: signupBtn.tagName,
+                    className: signupBtn.className,
+                    type: signupBtn.type,
+                    disabled: signupBtn.disabled
+                });
+                
+                // Add multiple ways to detect clicks
+                signupBtn.onclick = function(e) {
+                    console.log('onclick handler fired!');
+                };
+                
+                signupBtn.onmousedown = function(e) {
+                    console.log('mousedown detected on button');
+                };
+                
+                signupBtn.onmouseup = function(e) {
+                    console.log('mouseup detected on button');
+                };
+            } else {
+                console.error('BUTTON NOT FOUND! Cannot attach event listeners.');
+            }
+            
+            // Test direct button click
+            if (signupBtn) {
+                signupBtn.addEventListener('click', function(e) {
+                    console.log('Button clicked directly!');
+                    console.log('Form validity:', signupForm.checkValidity());
+                    
+                    // Check which fields are invalid
+                    const invalidFields = [];
+                    const inputs = signupForm.querySelectorAll('input[required]');
+                    inputs.forEach(input => {
+                        if (!input.checkValidity()) {
+                            invalidFields.push(input.name + ': ' + input.validationMessage);
+                        }
+                    });
+                    
+                    if (invalidFields.length > 0) {
+                        console.log('Invalid fields:', invalidFields);
+                    }
+                });
+            }
+            
+            if (signupForm) {
+                signupForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    console.log('Form submission started');
+                
+                // Clear previous errors
+                clearErrors();
+                
+                // Get form data
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData.entries());
+                console.log('Form data:', data);
+                
+                // Client-side validation
+                if (!validateForm(data)) {
+                    console.log('Validation failed');
+                    return;
+                }
+                
+                console.log('Validation passed, sending request...');
+                
+                // Show loading state
+                showLoading(true);
+            
+            try {
+                const response = await fetch('../api/auth_api.php?action=register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                    credentials: 'include'
+                });
+                
+                console.log('Response status:', response.status);
+                
+                // Get response as text first to debug JSON issues
+                const responseText = await response.text();
+                console.log('Raw response:', responseText);
+                
+                // Try to parse as JSON
+                let result;
+                try {
+                    result = JSON.parse(responseText);
+                    console.log('Parsed response data:', result);
+                } catch (parseError) {
+                    console.error('JSON parse error:', parseError);
+                    console.error('Response was not valid JSON:', responseText);
+                    throw new Error('Server returned invalid response. Please try again.');
+                }
+                
+                if (result.status === 'success') {
+                    showProfessionalNotification('Registration successful! You can now login.', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                } else {
+                    // Handle error message which can be string or object
+                    const errorMsg = typeof result.message === 'object' 
+                        ? Object.values(result.message).join(', ')
+                        : result.message || 'Registration failed';
+                    showProfessionalNotification('Error: ' + errorMsg, 'error');
+                    if (typeof result.message === 'object') {
+                        showErrors(result.message);
+                    }
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                showProfessionalNotification('Registration failed. Please check your network connection and try again.', 'error');
+            } finally {
+                showLoading(false);
+            }
+        });
+        } else {
+            console.error('Signup form not found!');
+        }
+
+        function validateForm(data) {
+            let isValid = true;
+            
+            // First name validation
+            if (!data.first_name || data.first_name.length < 2) {
+                showError('firstNameError', 'First name must be at least 2 characters');
+                isValid = false;
+            }
+            
+            // Last name validation
+            if (!data.last_name || data.last_name.length < 2) {
+                showError('lastNameError', 'Last name must be at least 2 characters');
+                isValid = false;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.email)) {
+                showError('emailError', 'Please enter a valid email address');
+                isValid = false;
+            }
+            
+            // Phone validation (Bangladeshi numbers)
+            if (data.phone) {
+                // Remove any spaces, dashes, or formatting
+                const cleanPhone = data.phone.replace(/[\s\-\(\)]/g, '');
+                
+                // Check for valid Bangladeshi phone formats:
+                // 01XXXXXXXXX (11 digits starting with 01)
+                // +88001XXXXXXXXX (with country code)
+                // 88001XXXXXXXXX (without + but with country code)
+                const bangladeshiPhoneRegex = /^(\+?880)?01[3-9]\d{8}$/;
+                
+                if (!bangladeshiPhoneRegex.test(cleanPhone)) {
+                    showError('phoneError', 'Please enter a valid Bangladeshi phone number (11 digits starting with 01)');
+                    isValid = false;
+                }
+            }
+            
+            // Password validation
+            if (data.password.length < 8) {
+                showError('passwordError', 'Password must be at least 8 characters');
+                isValid = false;
+            }
+            
+            if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(data.password)) {
+                showError('passwordError', 'Password must contain uppercase, lowercase, and number');
+                isValid = false;
+            }
+            
+            // Confirm password validation
+            if (data.password !== data.confirm_password) {
+                showError('confirmPasswordError', 'Passwords do not match');
+                isValid = false;
+            }
+            
+            // Terms validation
+            if (!data.terms) {
+                showProfessionalNotification('Please accept the Terms of Service and Privacy Policy', 'warning');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            if (errorElement) {
+                errorElement.textContent = message;
+            }
+        }
+
+        function showErrors(errors) {
+            Object.keys(errors).forEach(field => {
+                const errorElementId = field + 'Error';
+                showError(errorElementId, errors[field]);
+            });
+        }
+
+        function clearErrors() {
+            const errorElements = document.querySelectorAll('.error-message');
+            errorElements.forEach(element => {
+                element.textContent = '';
+            });
+        }
+
+        function showLoading(loading) {
+            const btn = document.getElementById('signupBtn');
+            const btnText = document.getElementById('signupBtnText');
+            const spinner = document.getElementById('signupSpinner');
+            
+            if (loading) {
+                btn.disabled = true;
+                btnText.style.display = 'none';
+                spinner.style.display = 'block';
+            } else {
+                btn.disabled = false;
+                btnText.style.display = 'flex';
+                spinner.style.display = 'none';
+            }
+        }
+
+        // Social signup functions
+        window.signupWithGoogle = function() {
+            showProfessionalNotification('Google signup integration coming soon', 'info');
+        }
+
+        window.signupWithFacebook = function() {
+            showProfessionalNotification('Facebook signup integration coming soon', 'info');
+        }
+        
+        }); // End DOMContentLoaded
+    </script>
+    <script src="../assets/js/auth-manager.js"></script>
+    <script src="../assets/js/edubridge-core.js"></script>
+    <script src="../assets/js/idp-simple.js"></script>
+</body>
+</html>
+
+
+
+

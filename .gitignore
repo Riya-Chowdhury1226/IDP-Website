@@ -1,0 +1,25 @@
+# Environment config (contains secrets)
+.env
+
+# Logs
+includes/logs/
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Composer
+vendor/
+
+# Old/backup files
+database/schema_old.sql
+*.bak
+
+# Rate limiter temp files
+/tmp/rate_limit_*

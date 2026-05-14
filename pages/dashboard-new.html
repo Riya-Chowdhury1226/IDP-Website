@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | EduBridge 2025</title>
+    <!-- Use FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Our New Premium CSS -->
+    <link rel="stylesheet" href="../assets/css/dashboard-v2.css">
+    <link rel="stylesheet" href="../assets/css/dashboard-2026-alive.css">
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="../index.html" class="brand">
+            <div class="logo-box"><img src="../assets/images/logo.png" alt="EduBridge" style="width:36px;height:36px;max-width:36px;max-height:36px;"></div>
+            <div class="brand-text-group">
+                <span class="brand-name">EduBridge BD</span>
+                <span class="brand-tagline">Bridge to Global Education</span>
+            </div>
+        </a>
+
+        <div class="nav-section">
+            <div class="nav-title">Menu</div>
+            <a href="#" class="nav-item active"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="find-courses.html" class="nav-item"><i class="fas fa-compass"></i> Find Courses</a>
+            <a href="university-matcher.html" class="nav-item"><i class="fas fa-university"></i> University Match</a>
+            <a href="application-tracker.html" class="nav-item"><i class="fas fa-file-alt"></i> Applications <span id="appCountSidebar" style="margin-left:auto; background:var(--primary); color:white; font-size:10px; padding:2px 6px; border-radius:10px;">0</span></a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Tools</div>
+            <a href="enrolled-courses.html" class="nav-item">
+                <i class="fas fa-graduation-cap"></i> Enrolled Courses 
+                <span class="enrolled-counter-badge" style="margin-left:auto; background:#10b981; color:white; font-size:10px; padding:2px 6px; border-radius:10px; display:none;">0</span>
+            </a>
+            <a href="scholarships.html" class="nav-item"><i class="fas fa-search-dollar"></i> Scholarships</a>
+            <a href="ielts-mock-test.html" class="nav-item"><i class="fas fa-language"></i> IELTS Mock Test</a>
+        </div>
+        
+        <div style="margin-top: auto;">
+            <div class="sidebar-profile-glass">
+                <div class="avatar" style="background: var(--primary-gradient);"><i class="fas fa-user-graduate"></i></div>
+                <div style="flex:1;">
+                    <div style="font-size: 14px; font-weight: 700; color: #1e293b;" id="sidebarName">Student</div>
+                    <div style="font-size: 12px; color: var(--text-muted); font-weight: 500;">View Profile</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar" style="display: grid; grid-template-columns: 1fr auto 1fr;">
+            <!-- Search -->
+            <div class="search-bar" style="grid-column: 2;">
+                <i class="fas fa-search" style="color: #94a3b8;"></i>
+                <input type="text" placeholder="Search for courses, universities...">
+            </div>
+            
+            <!-- Actions -->
+            <div class="top-actions" style="grid-column: 3; justify-self: end;">
+                <button class="icon-btn">
+                    <i class="far fa-bell"></i>
+                    <span class="notif-dot"></span>
+                </button>
+                
+                <!-- Profile Menu -->
+                <div class="user-profile-menu" id="userMenuBtn">
+                    <div class="user-avatar-small">S</div>
+                    <div class="user-info-text">
+                        <span class="user-name-top">Sharmin</span>
+                        <span class="user-role-top">Student</span>
+                    </div>
+                    <i class="fas fa-chevron-down" style="font-size: 10px; color: #94a3b8;"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Smart Hero Section: Next Best Action -->
+        <div class="hero-banner stagger-delay-1">
+            <div class="hero-bg"></div>
+            <div class="hero-header-row">
+                <div>
+                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                        <span class="ai-badge"><i class="fas fa-sparkles"></i> AI Insight</span>
+                        <span style="font-size:12px; color:#64748b;">Updated just now</span>
+                    </div>
+                    <h1 class="hero-title">Your application profile is <span style="color:#6366f1;">60% ready</span>.</h1>
+                    <p class="hero-subtitle">Hi <span id="welcomeName" style="font-weight:600; color:#4f46e5;">Student</span>, to maximize your chances for the Fall 2026 intake, we recommend completing your IELTS prep next.</p>
+                </div>
+            </div>
+            
+            <div class="hero-actions-container" style="margin-top: 24px;">
+                <a href="ielts.html" class="btn-primary-hero pulsating-glow">
+                    <i class="fas fa-play"></i> Resume IELTS Prep
+                </a>
+                <a href="university-matcher.html" class="btn-secondary-hero">
+                    <i class="fas fa-magic"></i> See 3 New Matches
+                </a>
+            </div>
+        </div>
+
+        <!-- Bento Grid Layout -->
+        <div class="bento-grid">
+            
+            <!-- Smart Stat 1 -->
+            <div class="card stat-card theme-indigo stagger-delay-2 interactive-card">
+                <div class="stat-top">
+                    <div class="stat-icon-box"><i class="fas fa-file-contract"></i></div>
+                    <div class="micro-trend positive"><i class="fas fa-arrow-up"></i> High Potential</div>
+                </div>
+                <div>
+                    <div class="stat-val count-up" data-target="0" id="statApplications">0</div>
+                    <div class="stat-label">Active Applications</div>
+                    <div class="stat-insight">Start one to boost chances</div>
+                </div>
+            </div>
+
+            <!-- Smart Stat 2 -->
+            <div class="card stat-card theme-emerald stagger-delay-2 interactive-card">
+                <div class="stat-top">
+                    <div class="stat-icon-box"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="micro-trend positive">Learning Active</div>
+                </div>
+                <div>
+                    <div class="stat-val count-up" data-target="0" id="statCourses">0</div>
+                    <div class="stat-label">Enrolled Courses</div>
+                    <div class="stat-insight">Continue your learning</div>
+                </div>
+            </div>
+
+            <!-- Smart Stat 3 -->
+            <div class="card stat-card theme-emerald stagger-delay-3 interactive-card">
+                <div class="stat-top">
+                    <div class="stat-icon-box"><i class="fas fa-user-check"></i></div>
+                </div>
+                <div>
+                    <div class="stat-val count-up" data-target="60" id="statProfile">0%</div>
+                    <div class="stat-label">Profile Strength</div>
+                    <div class="stat-insight" style="color:#10b981;">Good start! Keep going.</div>
+                </div>
+                <!-- Animated Mini Progress -->
+                <div class="mini-progress-track">
+                    <div class="mini-progress-bar" style="width: 60%;"></div>
+                </div>
+            </div>
+
+            <!-- Smart Stat 4 -->
+            <div class="card stat-card theme-cyan stagger-delay-3 interactive-card">
+                <div class="stat-top">
+                    <div class="stat-icon-box"><i class="fas fa-comments"></i></div>
+                    <div class="micro-trend new-badge">New Msg</div>
+                </div>
+                <div>
+                    <div class="stat-val count-up" data-target="2">0</div>
+                    <div class="stat-label">Consultations</div>
+                    <div class="stat-insight">Next: Tomorrow 10AM</div>
+                </div>
+            </div>
+
+            <!-- Urgent Learning Journey -->
+            <div class="card card-wide card-tall stagger-delay-4" style="display:flex; flex-direction:column; padding: 24px; overflow: hidden;">
+                <div class="section-head">
+                    <div class="heading">Learning Roadmap</div>
+                    <div class="live-indicator"><span class="blink-dot"></span> On Track</div>
+                </div>
+
+                <div class="timeline-wrapper" style="flex:1; border-left: 2px solid #e2e8f0; margin-left: 10px; padding-left: 24px; position:relative; display: flex; flex-direction: column; gap: 24px; max-width: 100%; box-sizing: border-box;">
+                    
+                    <!-- Course Item 1 - Active -->
+                    <div class="course-item active-course-glow" style="position:relative; margin: 0; width: 100%; max-width: 100%; box-sizing: border-box;">
+                        <!-- Timeline Dot (Centered on line) -->
+                        <div style="position:absolute; left:-31px; top:50%; transform:translateY(-50%); width:12px; height:12px; background:#6366f1; border-radius:50%; border:3px solid white; box-shadow:0 0 0 2px #6366f1; z-index: 2;"></div>
+                        
+                        <div class="course-thumb"><i class="fas fa-laptop-code"></i></div>
+                        <div style="flex:1; min-width: 0;"> <!-- added min-width to allow flex shrink -->
+                            <div class="course-info">
+                                <h4>Computer Science</h4>
+                                <p>University of Toronto • <span style="color:#eab308; font-weight:600;">Due: 14 Days</span></p>
+                            </div>
+                            <div class="progress-pill">
+                                <div class="progress-fill animated-stripe" style="width: 45%;"></div>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; margin-top:6px;">
+                                <span style="font-size:11px; font-weight:600; color:#4f46e5;">Module 3: Algorithms</span>
+                                <span style="font-size:11px; font-weight:700;">45%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Item 2 -->
+                    <div class="course-item" style="position:relative; margin: 0; width: 100%; max-width: 100%; box-sizing: border-box; background: #f8fafc; border:none;">
+                        <div style="position:absolute; left:-30px; top:50%; transform:translateY(-50%); width:10px; height:10px; background:#cbd5e1; border-radius:50%; border:2px solid white; z-index: 2;"></div>
+                        <div class="course-thumb" style="color: #64748b; background: white;"><i class="fas fa-chart-line"></i></div>
+                        <div style="flex:1;">
+                            <div class="course-info">
+                                <h4>Business Analytics</h4>
+                                <p>University of Melbourne</p>
+                            </div>
+                            <div class="progress-pill">
+                                <div class="progress-fill" style="width: 15%; background: #94a3b8;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Next Up Item -->
+                    <div class="course-item" style="position:relative; margin: 0; width: 100%; max-width: 100%; box-sizing: border-box; opacity: 0.7; border: 1px dashed #cbd5e1; background:transparent;">
+                        <div style="position:absolute; left:-29px; top:50%; transform:translateY(-50%); width:8px; height:8px; background:#cbd5e1; border-radius:50%; border:2px solid white; z-index: 2;"></div>
+                        <div class="course-thumb" style="background: transparent; color:#cbd5e1; border:1px solid #e2e8f0;"><i class="fas fa-lock"></i></div>
+                        <div style="flex:1;">
+                            <div class="course-info">
+                                <h4 style="color:#64748b;">IELTS Advanced Prep</h4>
+                                <p style="font-size:12px;">Locked • Finish previous modules</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#" class="btn-primary-hero pulsating-glow" style="width:100%; justify-content:center; margin-top: 32px; text-align:center;">
+                    Resume Module 3 <i class="fas fa-arrow-right" style="margin-left:8px;"></i>
+                </a>
+            </div>
+
+            <!-- Intelligent Quick Actions -->
+            <div class="card card-wide stagger-delay-4">
+                <div class="section-head">
+                    <div class="heading" id="actionHeading">Recommended Actions</div>
+                    <div id="viewAllEnrolled" style="display:none;"><a href="enrolled-courses.html" style="font-size:12px; color:var(--primary);">View All</a></div>
+                </div>
+                
+                <!-- Enrolled Courses List (Hidden by default) -->
+                <div id="enrolledCoursesList" style="display:none; flex-direction:column; gap:12px;"></div>
+
+                <!-- Default Quick Actions -->
+                <div class="actions-grid" id="quickActionsGrid">
+                    <a href="university-matcher.html" class="action-btn" title="AI Match" style="text-decoration:none;">
+                        <div class="action-badge">AI Best Fit</div>
+                        <i class="fas fa-magic action-icon" style="color:#7C3AED;"></i>
+                        <div class="action-label">Smart Match</div>
+                        <div class="action-sub">Based on your grades</div>
+                    </a>
+                    <a href="find-courses.html" class="action-btn" style="text-decoration:none;">
+                        <i class="fas fa-globe-americas action-icon" style="color:#0ea5e9;"></i>
+                        <div class="action-label">Browse Global</div>
+                        <div class="action-sub">Top 100 Unis</div>
+                    </a> <a href="ielts-mock-test.html" class="action-btn" style="text-decoration:none;">
+                        <i class="fas fa-file-signature action-icon" style="color:#EA580C;"></i>
+                        <div class="action-label">IELTS Mock</div>
+                        <div class="action-sub">Practice test</div>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Context Aware Activity -->
+            <div class="card card-wide stagger-delay-5" style="min-height: 200px;">
+                 <div class="section-head">
+                    <div class="heading">Smart Insights</div>
+                </div>
+                <div id="recentApplicationsList">
+                    <!-- AI Suggestion -->
+                    <div class="insight-card">
+                        <div class="insight-icon"><i class="fas fa-lightbulb"></i></div>
+                        <div>
+                            <div class="insight-title">Suggestion: Add a Safety School</div>
+                            <div class="insight-desc">You've applied to 2 aggressive targets. Adding a safety school balances your risk.</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0;">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background: #F1F5F9; display: flex; align-items: center; justify-content: center; font-size: 12px;"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <div style="font-size: 13px; font-weight: 600;">Application Viewed</div>
+                            <div style="font-size: 12px; color: var(--text-muted);">University of Toronto viewed your profile</div>
+                        </div>
+                        <div style="margin-left: auto; font-size: 11px; color: var(--text-muted);">2h ago</div>
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- End Bento Grid -->
+    </main>
+</div>
+
+<!-- Core Scripts -->
+<script>
+    document.addEventListener('DOMContentLoaded', async function() {
+        
+        // 1. Animation Utility
+        const animateValue = (elementId, start, end, duration) => {
+            const obj = document.getElementById(elementId);
+            if (!obj) return;
+            
+            // If the number is small, animate slower or just set it
+            if (end === 0) {
+                obj.innerHTML = "0";
+                return;
+            }
+
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    obj.innerHTML = end; 
+                }
+            };
+            window.requestAnimationFrame(step);
+        };
+
+        try {
+            // 2. Auth Check & Data Load
+            const authResponse = await fetch('../api/auth_api.php?action=current_user', { credentials: 'include' });
+            const authResult = await authResponse.json();
+
+            if (authResult.status === 'success' && authResult.data?.user) {
+                const user = authResult.data.user;
+                
+                // Personalization
+                const welcomeEl = document.getElementById('welcomeName');
+                if(welcomeEl) welcomeEl.textContent = user.first_name;
+                
+                const sidebarNameEl = document.getElementById('sidebarName');
+                if(sidebarNameEl) sidebarNameEl.textContent = user.first_name + ' ' + (user.last_name || '');
+                
+                // Load Real Stats
+                const dashResponse = await fetch('../api/dashboard.php', { credentials: 'include' });
+                const dashResult = await dashResponse.json();
+
+                if (dashResult.status === 'success' && dashResult.data) {
+                    const data = dashResult.data;
+                    
+                    // Animate to REAL values
+                    animateValue('statApplications', 0, parseInt(data.applicationsCount) || 0, 1000);
+                    animateValue('statCourses', 0, parseInt(data.enrolledCoursesCount) || 0, 1200);
+                    
+                    // Profile Logic
+                    const profileVal = parseInt(data.profileCompletion) || 0;
+                    const profEl = document.getElementById('statProfile');
+                    if(profEl) {
+                        profEl.innerHTML = profileVal + "%";
+                        // Update the visual bar width too
+                        const bar = document.querySelector('.mini-progress-bar');
+                        if(bar) bar.style.width = profileVal + "%";
+                    }
+                    
+                    // Sidebar Badge
+                    const sideCount = document.getElementById('appCountSidebar');
+                    if(sideCount) sideCount.textContent = data.applicationsCount || 0;
+
+                    // Update Enrolled Badge Globally
+                    const enrolledCount = parseInt(data.enrolledCoursesCount) || 0;
+                    const enrolledBadges = document.querySelectorAll('.enrolled-counter-badge');
+                    enrolledBadges.forEach(b => {
+                        b.textContent = enrolledCount;
+                        b.style.display = enrolledCount > 0 ? 'inline-flex' : 'none';
+                    });
+
+                    // Render Lists
+                    if(typeof renderEnrolled === 'function') renderEnrolled(data.enrolledCourses);
+                }
+            } else {
+                 console.log('User not logged in');
+                 // In production: window.location.href = 'login.html';
+            }
+
+        } catch (e) {
+            console.error('Dashboard Logic Error:', e);
+        }
+    });
+</script>
+
+</body>
+</html>
+```
+
+
+

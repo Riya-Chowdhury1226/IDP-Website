@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intake Calendar | EduBridge BD</title>
+    <meta name="description" content="View all university application deadlines filtered by country and intake season.">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/idp-style.css">
+    <link rel="stylesheet" href="../assets/css/new-features.css">
+    <style>
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin-bottom: 32px;
+        }
+        .cal-header {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            padding: 8px;
+            text-transform: uppercase;
+        }
+        .cal-day {
+            min-height: 80px;
+            background: white;
+            border-radius: 12px;
+            padding: 8px;
+            border: 1px solid rgba(0,0,0,0.03);
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .cal-day:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(99,102,241,0.1);
+            transform: translateY(-2px);
+        }
+        .cal-day.today {
+            border-color: var(--primary);
+            background: rgba(99,102,241,0.04);
+        }
+        .cal-day.other-month {
+            opacity: 0.3;
+        }
+        .cal-day .day-num {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        .cal-day.today .day-num {
+            background: var(--primary);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+        .cal-event {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-bottom: 2px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+        .cal-event.fall { background: rgba(239,68,68,0.1); color: #dc2626; }
+        .cal-event.spring { background: rgba(16,185,129,0.1); color: #059669; }
+        .cal-event.summer { background: rgba(245,158,11,0.1); color: #d97706; }
+
+        .month-nav {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .month-nav h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+            min-width: 200px;
+            text-align: center;
+        }
+        .month-nav button {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(0,0,0,0.08);
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            color: var(--text-secondary);
+        }
+        .month-nav button:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .deadline-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .deadline-card {
+            display: flex;
+            gap: 16px;
+            padding: 16px 20px;
+            background: white;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: all 0.3s;
+            align-items: center;
+        }
+        .deadline-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border-color: var(--primary);
+        }
+        .deadline-date-box {
+            min-width: 56px;
+            text-align: center;
+            padding: 8px;
+            border-radius: 12px;
+            background: rgba(99,102,241,0.06);
+        }
+        .deadline-date-box .month { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; }
+        .deadline-date-box .day { font-size: 22px; font-weight: 800; font-family: 'Outfit'; color: var(--text-primary); }
+        .content-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 24px;
+        }
+        .legend {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        @media (max-width: 1024px) {
+            .content-layout { grid-template-columns: 1fr; }
+            .calendar-grid { display: none; }
+        }
+    </style>
+</head>
+<body class="feature-page">
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-brand">
+            <a href="../index.html" style="display: flex; align-items: center; text-decoration: none; cursor: pointer;">
+                <div class="logo-icon">
+                    <img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image" style="width:90px;height:90px;">
+                </div>
+                <div class="brand-text">
+                    <span class="logo" style="font-size:2rem;font-weight:800;color:#005A9C;">EduBridge BD</span>
+                    <span class="tagline" style="font-size:1rem;color:#6C757D;">Bridge to Global Education</span>
+                </div>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="study-abroad-steps.html" class="nav-link">Study abroad steps</a></li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link">Study destinations <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="study-in-usa.html"><i class="fas fa-flag-usa"></i> Study in USA</a>
+                    <a href="study-in-uk.html"><i class="fas fa-flag"></i> Study in UK</a>
+                    <a href="study-in-canada.html"><i class="fas fa-leaf"></i> Study in Canada</a>
+                    <a href="study-in-australia.html"><i class="fas fa-globe-oceania"></i> Study in Australia</a>
+                    <a href="destinations.html"><i class="fas fa-globe"></i> All Destinations</a>
+                </div>
+            </li>
+            <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Find a course</a></li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link">IELTS <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="what-is-ielts.html"><i class="fas fa-question-circle"></i> What is IELTS?</a>
+                    <a href="why-edubridge-ielts.html"><i class="fas fa-star"></i> Why EduBridge IELTS?</a>
+                    <a href="ielts-preparation.html"><i class="fas fa-graduation-cap"></i> IELTS Preparation</a>
+                </div>
+            </li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link active">Student Essentials <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu mega-dropdown student-essentials">
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-bullseye"></i> Planning Tools</h4>
+                        <a href="document-checklist.html"><i class="fas fa-clipboard-list"></i> Document Checklist</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-money-bill-wave"></i> Funding & Scholarships</h4>
+                        <a href="scholarship-finder.html"><i class="fas fa-search-dollar"></i> Scholarship Finder</a>
+                        <a href="application-tracker.html"><i class="fas fa-tasks"></i> Application Tracker</a>
+                        <a href="scholarships.html"><i class="fas fa-graduation-cap"></i> All Scholarships</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-university"></i> University Selection</h4>
+                        <a href="university-matcher.html"><i class="fas fa-university"></i> University Matcher</a>
+                        <a href="find-courses.html"><i class="fas fa-search"></i> Find Courses</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-robot"></i> Smart Assistance</h4>
+                        </div>
+                </div>
+            </li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <button class="btn-secondary" onclick="openWishlist()" title="Wishlist">
+                <i class="fas fa-heart"></i> <span class="wishlist-count">0</span>
+            </button>
+            <button class="btn-secondary" onclick="openLogin()" title="Login">
+                <i class="fas fa-user-circle"></i> Login
+            </button>
+            <button class="btn-primary" onclick="openSignup()" title="Get Started">
+                <i class="fas fa-rocket"></i> GET STARTED
+            </button>
+            
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="feature-container">
+
+    <div class="feature-header animate-in">
+        <div class="badge"><i class="fas fa-calendar-alt"></i> Intake Calendar</div>
+        <h1>University <span>Intake Calendar</span></h1>
+        <p>Never miss a deadline. View all application deadlines filtered by country and intake season.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar animate-in animate-delay-1">
+        <select class="form-control" style="width:auto;" id="filterCountry" onchange="renderCalendar()">
+            <option value="all">All Countries</option>
+            <option value="usa">🇺🇸 USA</option>
+            <option value="uk">🇬🇧 UK</option>
+            <option value="canada">🇨🇦 Canada</option>
+            <option value="australia">🇦🇺 Australia</option>
+        </select>
+        <select class="form-control" style="width:auto;" id="filterIntake" onchange="renderCalendar()">
+            <option value="all">All Intakes</option>
+            <option value="fall">🍂 Fall (Sep)</option>
+            <option value="spring">🌱 Spring (Jan)</option>
+            <option value="summer">☀️ Summer (May)</option>
+        </select>
+        <button class="btn-outline" onclick="goToToday()"><i class="fas fa-crosshairs"></i> Today</button>
+    </div>
+
+    <div class="legend animate-in animate-delay-1">
+        <div class="legend-item"><div class="legend-dot" style="background:#dc2626;"></div> Fall Intake</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#059669;"></div> Spring Intake</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#d97706;"></div> Summer Intake</div>
+    </div>
+
+    <div class="content-layout">
+        <!-- Calendar -->
+        <div>
+            <div class="month-nav animate-in animate-delay-2">
+                <button onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                <h2 id="currentMonth">March 2026</h2>
+                <button onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="calendar-grid animate-in animate-delay-2" id="calendarGrid">
+                <!-- Generated dynamically -->
+            </div>
+        </div>
+
+        <!-- Upcoming Deadlines Sidebar -->
+        <div>
+            <div class="glass-card-static animate-in animate-delay-3">
+                <h3 style="font-family:'Outfit';font-size:16px;font-weight:700;margin:0 0 16px;"><i class="fas fa-clock" style="color:var(--warning);margin-right:8px;"></i>Upcoming Deadlines</h3>
+                <div class="deadline-list" id="deadlineList">
+                    <!-- Generated dynamically -->
+                </div>
+            </div>
+
+            <div class="glass-card-static animate-in animate-delay-4" style="margin-top:20px;">
+                <h3 style="font-family:'Outfit';font-size:16px;font-weight:700;margin:0 0 12px;"><i class="fas fa-bell" style="color:var(--primary);margin-right:8px;"></i>Reminders</h3>
+                <p style="font-size:13px;color:var(--text-secondary);margin:0 0 12px;">Get notified before deadlines</p>
+                <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px;cursor:pointer;">
+                    <input type="checkbox" checked id="remind30"> 30 days before
+                </label>
+                <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px;cursor:pointer;">
+                    <input type="checkbox" checked id="remind7"> 7 days before
+                </label>
+                <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+                    <input type="checkbox" id="remind1"> 1 day before
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chatbot -->
+<script src="../assets/js/chatbot.js?v=4.0"></script>
+
+<script>
+    // Deadline data
+    const deadlines = [
+        { date: '2026-03-01', uni: 'MIT', program: 'Computer Science MS', country: 'usa', intake: 'fall', urgent: true },
+        { date: '2026-03-15', uni: 'University of Toronto', program: 'Engineering PhD', country: 'canada', intake: 'fall', urgent: true },
+        { date: '2026-04-01', uni: 'Oxford University', program: 'MBA', country: 'uk', intake: 'fall', urgent: false },
+        { date: '2026-04-15', uni: 'Stanford University', program: 'Data Science MS', country: 'usa', intake: 'fall', urgent: false },
+        { date: '2026-05-01', uni: 'University of Melbourne', program: 'Business Analytics', country: 'australia', intake: 'spring', urgent: false },
+        { date: '2026-05-15', uni: 'Cambridge University', program: 'AI & ML', country: 'uk', intake: 'fall', urgent: false },
+        { date: '2026-06-01', uni: 'UBC', program: 'Software Engineering', country: 'canada', intake: 'spring', urgent: false },
+        { date: '2026-06-30', uni: 'Harvard University', program: 'Public Policy', country: 'usa', intake: 'fall', urgent: false },
+        { date: '2026-07-15', uni: 'Imperial College', program: 'Biomedical Engineering', country: 'uk', intake: 'fall', urgent: false },
+        { date: '2026-08-01', uni: 'University of Sydney', program: 'Nursing', country: 'australia', intake: 'spring', urgent: false },
+        { date: '2026-09-01', uni: 'McGill University', program: 'Medicine', country: 'canada', intake: 'spring', urgent: false },
+        { date: '2026-10-15', uni: 'Caltech', program: 'Physics', country: 'usa', intake: 'spring', urgent: false },
+    ];
+
+    let currentDate = new Date(2026, 2, 1); // March 2026
+
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+    function getFilteredDeadlines() {
+        const country = document.getElementById('filterCountry').value;
+        const intake = document.getElementById('filterIntake').value;
+        return deadlines.filter(d => {
+            if (country !== 'all' && d.country !== country) return false;
+            if (intake !== 'all' && d.intake !== intake) return false;
+            return true;
+        });
+    }
+
+    function renderCalendar() {
+        const grid = document.getElementById('calendarGrid');
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+
+        document.getElementById('currentMonth').textContent = `${months[month]} ${year}`;
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const lastDate = new Date(year, month + 1, 0).getDate();
+        const prevLastDate = new Date(year, month, 0).getDate();
+
+        const filtered = getFilteredDeadlines();
+        let html = days.map(d => `<div class="cal-header">${d}</div>`).join('');
+
+        // Previous month days
+        for (let i = firstDay - 1; i >= 0; i--) {
+            html += `<div class="cal-day other-month"><div class="day-num">${prevLastDate - i}</div></div>`;
+        }
+
+        // Current month days
+        const today = new Date();
+        for (let d = 1; d <= lastDate; d++) {
+            const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+            const isToday = today.getDate() === d && today.getMonth() === month && today.getFullYear() === year;
+            const dayEvents = filtered.filter(ev => ev.date === dateStr);
+
+            html += `<div class="cal-day ${isToday ? 'today' : ''}">
+                <div class="day-num">${d}</div>
+                ${dayEvents.map(ev => `<div class="cal-event ${ev.intake}" title="${ev.uni}: ${ev.program}">${ev.uni}</div>`).join('')}
+            </div>`;
+        }
+
+        // Next month days
+        const totalCells = firstDay + lastDate;
+        const remaining = 7 - (totalCells % 7);
+        if (remaining < 7) {
+            for (let i = 1; i <= remaining; i++) {
+                html += `<div class="cal-day other-month"><div class="day-num">${i}</div></div>`;
+            }
+        }
+
+        grid.innerHTML = html;
+        renderDeadlineList();
+    }
+
+    function renderDeadlineList() {
+        const container = document.getElementById('deadlineList');
+        const filtered = getFilteredDeadlines().sort((a,b) => new Date(a.date) - new Date(b.date));
+        const upcoming = filtered.slice(0, 6);
+
+        container.innerHTML = upcoming.map(d => {
+            const date = new Date(d.date);
+            const daysUntil = Math.ceil((date - new Date()) / (1000*60*60*24));
+            const urgency = daysUntil < 30 ? 'danger' : daysUntil < 60 ? 'warning' : 'info';
+            const flag = d.country === 'usa' ? '🇺🇸' : d.country === 'uk' ? '🇬🇧' : d.country === 'canada' ? '🇨🇦' : '🇦🇺';
+
+            return `
+                <div class="deadline-card">
+                    <div class="deadline-date-box">
+                        <div class="month">${months[date.getMonth()].substring(0,3)}</div>
+                        <div class="day">${date.getDate()}</div>
+                    </div>
+                    <div style="flex:1;">
+                        <div style="font-size:14px;font-weight:600;">${flag} ${d.uni}</div>
+                        <div style="font-size:12px;color:var(--text-muted);">${d.program}</div>
+                    </div>
+                    <span class="tag tag-${urgency}">${daysUntil}d</span>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function changeMonth(dir) {
+        currentDate.setMonth(currentDate.getMonth() + dir);
+        renderCalendar();
+    }
+
+    function goToToday() {
+        currentDate = new Date();
+        renderCalendar();
+    }
+
+    renderCalendar();
+</script>
+</body>
+</html>
+
+
+

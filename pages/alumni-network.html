@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Network | EduBridge BD</title>
+    <meta name="description" content="Connect with EduBridge alumni worldwide for mentorship, career advice, and networking.">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/idp-style.css">
+    <link rel="stylesheet" href="../assets/css/new-features.css">
+    <style>
+        .alumni-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .alumni-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: all 0.3s;
+        }
+        .alumni-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        .alumni-cover {
+            height: 80px;
+            position: relative;
+        }
+        .alumni-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 4px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            position: absolute;
+            bottom: -36px;
+            left: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .alumni-body {
+            padding: 48px 24px 24px;
+        }
+        .alumni-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 4px;
+        }
+        .alumni-role {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin: 0 0 12px;
+        }
+        .alumni-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .alumni-stats {
+            display: flex;
+            gap: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #f1f5f9;
+        }
+        .alumni-stat {
+            text-align: center;
+            flex: 1;
+        }
+        .alumni-stat .num {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .alumni-stat .label {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .alumni-actions {
+            display: flex;
+            gap: 8px;
+            padding: 16px 24px;
+            border-top: 1px solid #f8fafc;
+        }
+        .mentorship-banner {
+            background: var(--primary-gradient);
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            color: white;
+            text-align: center;
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+        .mentorship-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotateBg 20s linear infinite;
+        }
+        @keyframes rotateBg {
+            to { transform: rotate(360deg); }
+        }
+        .mentorship-banner h2 {
+            font-family: 'Outfit';
+            font-size: 32px;
+            font-weight: 800;
+            margin: 0 0 12px;
+            position: relative;
+        }
+        .mentorship-banner p {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 500px;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+    </style>
+</head>
+<body class="feature-page">
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-brand">
+            <a href="../index.html" style="display: flex; align-items: center; text-decoration: none; cursor: pointer;">
+                <div class="logo-icon">
+                    <img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image" style="width:90px;height:90px;">
+                </div>
+                <div class="brand-text">
+                    <span class="logo" style="font-size:2rem;font-weight:800;color:#005A9C;">EduBridge BD</span>
+                    <span class="tagline" style="font-size:1rem;color:#6C757D;">Bridge to Global Education</span>
+                </div>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="study-abroad-steps.html" class="nav-link">Study abroad steps</a></li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link">Study destinations <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="study-in-usa.html"><i class="fas fa-flag-usa"></i> Study in USA</a>
+                    <a href="study-in-uk.html"><i class="fas fa-flag"></i> Study in UK</a>
+                    <a href="study-in-canada.html"><i class="fas fa-leaf"></i> Study in Canada</a>
+                    <a href="study-in-australia.html"><i class="fas fa-globe-oceania"></i> Study in Australia</a>
+                    <a href="destinations.html"><i class="fas fa-globe"></i> All Destinations</a>
+                </div>
+            </li>
+            <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Find a course</a></li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link">IELTS <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="what-is-ielts.html"><i class="fas fa-question-circle"></i> What is IELTS?</a>
+                    <a href="why-edubridge-ielts.html"><i class="fas fa-star"></i> Why EduBridge IELTS?</a>
+                    <a href="ielts-preparation.html"><i class="fas fa-graduation-cap"></i> IELTS Preparation</a>
+                </div>
+            </li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link active">Student Essentials <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu mega-dropdown student-essentials">
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-bullseye"></i> Planning Tools</h4>
+                        <a href="document-checklist.html"><i class="fas fa-clipboard-list"></i> Document Checklist</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-money-bill-wave"></i> Funding & Scholarships</h4>
+                        <a href="scholarship-finder.html"><i class="fas fa-search-dollar"></i> Scholarship Finder</a>
+                        <a href="application-tracker.html"><i class="fas fa-tasks"></i> Application Tracker</a>
+                        <a href="scholarships.html"><i class="fas fa-graduation-cap"></i> All Scholarships</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-university"></i> University Selection</h4>
+                        <a href="university-matcher.html"><i class="fas fa-university"></i> University Matcher</a>
+                        <a href="find-courses.html"><i class="fas fa-search"></i> Find Courses</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-robot"></i> Smart Assistance</h4>
+                        </div>
+                </div>
+            </li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <button class="btn-secondary" onclick="openWishlist()" title="Wishlist">
+                <i class="fas fa-heart"></i> <span class="wishlist-count">0</span>
+            </button>
+            <button class="btn-secondary" onclick="openLogin()" title="Login">
+                <i class="fas fa-user-circle"></i> Login
+            </button>
+            <button class="btn-primary" onclick="openSignup()" title="Get Started">
+                <i class="fas fa-rocket"></i> GET STARTED
+            </button>
+            
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="feature-container">
+
+    <div class="feature-header animate-in">
+        <div class="badge"><i class="fas fa-user-graduate"></i> Alumni Network</div>
+        <h1>Alumni <span>Network</span></h1>
+        <p>Connect with EduBridge alumni for mentorship, career advice, and real-world insights about studying abroad.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row animate-in animate-delay-1">
+        <div class="stat-mini-card">
+            <div class="stat-icon" style="background:rgba(99,102,241,0.1);color:#6366f1;"><i class="fas fa-user-graduate"></i></div>
+            <div class="stat-value">2,450</div>
+            <div class="stat-label">Alumni</div>
+        </div>
+        <div class="stat-mini-card">
+            <div class="stat-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><i class="fas fa-globe"></i></div>
+            <div class="stat-value">35</div>
+            <div class="stat-label">Countries</div>
+        </div>
+        <div class="stat-mini-card">
+            <div class="stat-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-handshake"></i></div>
+            <div class="stat-value">890</div>
+            <div class="stat-label">Mentorships</div>
+        </div>
+        <div class="stat-mini-card">
+            <div class="stat-icon" style="background:rgba(14,165,233,0.1);color:#0ea5e9;"><i class="fas fa-building"></i></div>
+            <div class="stat-value">150+</div>
+            <div class="stat-label">Companies</div>
+        </div>
+    </div>
+
+    <!-- Mentorship Banner -->
+    <div class="mentorship-banner animate-in animate-delay-1">
+        <h2>🤝 Find Your Mentor</h2>
+        <p>Get matched with alumni who've walked your path. Learn from their experiences and avoid common mistakes.</p>
+        <button class="btn-primary-feat" style="background:white;color:var(--primary);box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+            <i class="fas fa-magic"></i> Get Mentor Recommendations
+        </button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar animate-in animate-delay-2">
+        <div class="search-input-wrap" style="flex:1;margin-bottom:0;">
+            <i class="fas fa-search"></i>
+            <input type="text" id="alumniSearch" placeholder="Search by name, university, or company..." oninput="filterAlumni()">
+        </div>
+        <select class="form-control" style="width:auto;" id="filterCountryAlumni" onchange="filterAlumni()">
+            <option value="all">All Countries</option>
+            <option value="usa">🇺🇸 USA</option>
+            <option value="uk">🇬🇧 UK</option>
+            <option value="canada">🇨🇦 Canada</option>
+            <option value="australia">🇦🇺 Australia</option>
+        </select>
+        <select class="form-control" style="width:auto;" id="filterField" onchange="filterAlumni()">
+            <option value="all">All Fields</option>
+            <option value="cs">Computer Science</option>
+            <option value="business">Business</option>
+            <option value="engineering">Engineering</option>
+            <option value="medicine">Medicine</option>
+        </select>
+    </div>
+
+    <!-- Alumni Grid -->
+    <div class="alumni-grid animate-in animate-delay-2" id="alumniGrid">
+        <!-- Dynamic -->
+    </div>
+</div>
+
+<script src="../assets/js/chatbot.js?v=4.0"></script>
+
+<script>
+    const alumni = [
+        { name: 'Farhan Rahman', initials: 'FR', color: '#6366f1', grad: 'linear-gradient(135deg, #6366f1, #a78bfa)', university: 'MIT', country: 'usa', degree: "MS Computer Science '24", company: 'Google', role: 'Software Engineer', field: 'cs', mentoring: true, mentees: 12, sessions: 48, rating: 4.9, tags: ['#google', '#ml', '#visa'] },
+        { name: 'Nusrat Jahan', initials: 'NJ', color: '#10b981', grad: 'linear-gradient(135deg, #10b981, #6ee7b7)', university: 'Oxford', country: 'uk', degree: "MBA '23", company: 'McKinsey', role: 'Associate', field: 'business', mentoring: true, mentees: 8, sessions: 32, rating: 4.8, tags: ['#consulting', '#mba', '#uk'] },
+        { name: 'Reza Ahmed', initials: 'RA', color: '#f59e0b', grad: 'linear-gradient(135deg, #f59e0b, #fcd34d)', university: 'University of Toronto', country: 'canada', degree: "PhD Engineering '22", company: 'Tesla', role: 'Research Engineer', field: 'engineering', mentoring: true, mentees: 5, sessions: 20, rating: 4.7, tags: ['#research', '#ev', '#canada'] },
+        { name: 'Tasnim Akter', initials: 'TA', color: '#0ea5e9', grad: 'linear-gradient(135deg, #0ea5e9, #7dd3fc)', university: 'University of Melbourne', country: 'australia', degree: "BSc Nursing '24", company: 'Royal Melbourne Hospital', role: 'Registered Nurse', field: 'medicine', mentoring: true, mentees: 15, sessions: 60, rating: 5.0, tags: ['#healthcare', '#australia', '#visa'] },
+        { name: 'Imran Hossain', initials: 'IH', color: '#8b5cf6', grad: 'linear-gradient(135deg, #8b5cf6, #c4b5fd)', university: 'Stanford', country: 'usa', degree: "MS Data Science '23", company: 'Meta', role: 'Data Scientist', field: 'cs', mentoring: true, mentees: 10, sessions: 40, rating: 4.9, tags: ['#ai', '#meta', '#scholarship'] },
+        { name: 'Sadia Islam', initials: 'SI', color: '#ec4899', grad: 'linear-gradient(135deg, #ec4899, #f9a8d4)', university: 'Cambridge', country: 'uk', degree: "MPhil Economics '24", company: 'World Bank', role: 'Economist', field: 'business', mentoring: false, mentees: 0, sessions: 0, rating: 0, tags: ['#economics', '#worldbank', '#research'] },
+        { name: 'Kamal Uddin', initials: 'KU', color: '#14b8a6', grad: 'linear-gradient(135deg, #14b8a6, #5eead4)', university: 'UBC', country: 'canada', degree: "MS Software Eng '23", company: 'Amazon', role: 'SDE II', field: 'cs', mentoring: true, mentees: 7, sessions: 28, rating: 4.6, tags: ['#amazon', '#swe', '#canada'] },
+        { name: 'Raihana Begum', initials: 'RB', color: '#f43f5e', grad: 'linear-gradient(135deg, #f43f5e, #fda4af)', university: 'Harvard', country: 'usa', degree: "MPH Public Health '22", company: 'WHO', role: 'Health Specialist', field: 'medicine', mentoring: true, mentees: 20, sessions: 85, rating: 5.0, tags: ['#publichealth', '#who', '#global'] },
+    ];
+
+    function renderAlumni(data) {
+        const container = document.getElementById('alumniGrid');
+        container.innerHTML = data.map(a => `
+            <div class="alumni-card">
+                <div class="alumni-cover" style="background:${a.grad};">
+                    <div class="alumni-avatar" style="background:${a.color};">${a.initials}</div>
+                </div>
+                <div class="alumni-body">
+                    <h3 class="alumni-name">${a.name}</h3>
+                    <div class="alumni-role">${a.role} at ${a.company} · ${a.university}</div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">${a.degree}</div>
+                    <div class="alumni-tags">
+                        ${a.tags.map(t => `<span class="tag tag-primary">${t}</span>`).join('')}
+                        ${a.mentoring ? '<span class="tag tag-success"><i class="fas fa-check"></i> Accepting Mentees</span>' : ''}
+                    </div>
+                    <div class="alumni-stats">
+                        <div class="alumni-stat">
+                            <div class="num">${a.mentees}</div>
+                            <div class="label">Mentees</div>
+                        </div>
+                        <div class="alumni-stat">
+                            <div class="num">${a.sessions}</div>
+                            <div class="label">Sessions</div>
+                        </div>
+                        <div class="alumni-stat">
+                            <div class="num">${a.rating > 0 ? '⭐ ' + a.rating : '—'}</div>
+                            <div class="label">Rating</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="alumni-actions">
+                    <button class="btn-secondary-feat btn-sm" style="flex:1;justify-content:center;"><i class="fas fa-comment"></i> Message</button>
+                    ${a.mentoring ? '<button class="btn-primary-feat btn-sm" style="flex:1;justify-content:center;"><i class="fas fa-user-plus"></i> Request Mentorship</button>' : '<button class="btn-outline btn-sm" style="flex:1;justify-content:center;" disabled>Not Available</button>'}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function filterAlumni() {
+        const search = document.getElementById('alumniSearch').value.toLowerCase();
+        const country = document.getElementById('filterCountryAlumni').value;
+        const field = document.getElementById('filterField').value;
+
+        const filtered = alumni.filter(a => {
+            if (search && !a.name.toLowerCase().includes(search) && !a.university.toLowerCase().includes(search) && !a.company.toLowerCase().includes(search)) return false;
+            if (country !== 'all' && a.country !== country) return false;
+            if (field !== 'all' && a.field !== field) return false;
+            return true;
+        });
+
+        renderAlumni(filtered);
+    }
+
+    renderAlumni(alumni);
+</script>
+</body>
+</html>
+
+
+

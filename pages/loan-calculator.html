@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan & Financial Aid Master | EduBridge BD</title>
+    <meta name="description" content="Calculate education loan EMIs, compare top lenders, and explore fully-funded scholarships for your international studies.">
+    
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Site Styles -->
+    <link rel="stylesheet" href="../assets/css/idp-style.css">
+    <link rel="stylesheet" href="../assets/css/advanced-features.css">
+    <link rel="stylesheet" href="../assets/css/user-nav.css">
+    <link rel="stylesheet" href="../assets/css/new-features.css">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --glass-white: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --shadow-premium: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        body.feature-page {
+            background: radial-gradient(at 0% 0%, #e0e7ff 0px, transparent 50%),
+                        radial-gradient(at 100% 0%, #f3e8ff 0px, transparent 50%),
+                        radial-gradient(at 100% 100%, #dcfce7 0px, transparent 50%),
+                        radial-gradient(at 0% 100%, #fee2e2 0px, transparent 50%),
+                        #f8fafc;
+        }
+
+        /* Hero Section */
+        .calculator-hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 99px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 24px;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .calculator-hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 16px;
+            color: #1e293b;
+            line-height: 1.1;
+        }
+
+        .calculator-hero h1 span {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .calculator-hero p {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main App Container */
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto 100px;
+            padding: 0 20px;
+        }
+
+        /* Performance Tabs */
+        .calc-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 8px;
+            border-radius: 20px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-trigger {
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            border-radius: 14px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-trigger.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1);
+        }
+
+        /* Layouts */
+        .calc-panel {
+            display: none;
+            animation: panelFade 0.5s ease-out;
+        }
+
+        .calc-panel.active {
+            display: block;
+        }
+
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .loan-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        /* Inputs Card */
+        .inputs-card {
+            background: var(--glass-white);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 32px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-premium);
+        }
+
+        .control-group {
+            margin-bottom: 28px;
+        }
+
+        .control-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .control-header label {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 16px;
+        }
+
+        .control-value {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .modern-slider {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .modern-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+            transition: all 0.2s;
+        }
+
+        .modern-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .select-modern {
+            width: 100%;
+            padding: 14px;
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: #1e293b;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .select-modern:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Results Card */
+        .results-card {
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: var(--shadow-premium);
+            position: sticky;
+            top: 120px;
+        }
+
+        .emi-display {
+            text-align: center;
+            padding: 32px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border-radius: 24px;
+            color: white;
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emi-display::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotateGlow 10s linear infinite;
+        }
+
+        @keyframes rotateGlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .emi-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .emi-amount {
+            font-family: 'Outfit', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .emi-meta {
+            font-size: 14px;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .chart-section {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .pie-container {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .pie-labels {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .pie-label-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid #ccc;
+        }
+
+        .pie-label-item.principal { border-color: #6366f1; }
+        .pie-label-item.interest { border-color: #f59e0b; }
+        .pie-label-item.moratorium { border-color: #ef4444; }
+
+        .pie-label-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .pie-label-value {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            color: #1e293b;
+            font-size: 15px;
+        }
+
+        /* Lender Table */
+        .lenders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 24px;
+        }
+
+        .lender-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lender-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.1);
+        }
+
+        .lender-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .lender-logo-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .lender-meta h4 {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .lender-tag {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            border-radius: 4px;
+        }
+
+        .lender-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .l-stat {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        .l-stat-val {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            color: #1e293b;
+            font-size: 16px;
+        }
+
+        .l-stat-label {
+            font-size: 11px;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        /* Aid Options */
+        .aid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .aid-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid #f1f5f9;
+            display: flex;
+            gap: 16px;
+            transition: all 0.3s;
+        }
+
+        .aid-card:hover {
+            border-color: var(--secondary);
+            background: rgba(16, 185, 129, 0.02);
+            transform: scale(1.02);
+        }
+
+        .aid-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 900px) {
+            .loan-grid { grid-template-columns: 1fr; }
+            .calculator-hero h1 { font-size: 2rem; }
+            .chart-section { flex-direction: column; gap: 24px; }
+            .pie-container { margin: 0 auto; }
+        }
+
+        /* Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="feature-page">
+    <!-- Navigation (Unified Header) -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html" style="display: flex; align-items: center; text-decoration: none; cursor: pointer;">
+                    <div class="logo-icon">
+                        <img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image" style="width:90px;height:90px;">
+                    </div>
+                    <div class="brand-text">
+                        <span class="logo" style="font-size:2rem;font-weight:800;color:#005A9C;">EduBridge BD</span>
+                        <span class="tagline" style="font-size:1rem;color:#6C757D;">Bridge to Global Education</span>
+                    </div>
+                </a>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="study-abroad-steps.html" class="nav-link">Study abroad steps</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Study destinations <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="study-in-usa.html"><i class="fas fa-flag-usa"></i> Study in USA</a>
+                        <a href="study-in-uk.html"><i class="fas fa-flag"></i> Study in UK</a>
+                        <a href="study-in-canada.html"><i class="fas fa-leaf"></i> Study in Canada</a>
+                        <a href="study-in-australia.html"><i class="fas fa-globe-oceania"></i> Study in Australia</a>
+                        <a href="destinations.html"><i class="fas fa-globe"></i> All Destinations</a>
+                    </div>
+                </li>
+                <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Find a course</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">IELTS <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="what-is-ielts.html"><i class="fas fa-question-circle"></i> What is IELTS?</a>
+                        <a href="why-edubridge-ielts.html"><i class="fas fa-star"></i> Why EduBridge IELTS?</a>
+                        <a href="ielts-preparation.html"><i class="fas fa-graduation-cap"></i> IELTS Preparation</a>
+                    </div>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Student Essentials <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu mega-dropdown student-essentials">
+                        <div class="dropdown-section">
+                            <h4>💰 Funding & Scholarships</h4>
+                            <a href="scholarship-finder.html"><i class="fas fa-search-dollar"></i> Scholarship Finder</a>
+                            <a href="application-tracker.html"><i class="fas fa-tasks"></i> Application Tracker</a>
+                            <a href="scholarships.html"><i class="fas fa-graduation-cap"></i> All Scholarships</a>
+                            <a href="loan-calculator.html" class="active"><i class="fas fa-coins"></i> Loan & Aid Calculator</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>🏫 University Selection</h4>
+                            <a href="university-matcher.html"><i class="fas fa-university"></i> University Matcher</a>
+                            <a href="find-courses.html"><i class="fas fa-search"></i> Find Courses</a>
+                            <a href="compare-universities.html"><i class="fas fa-balance-scale"></i> Compare Universities</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>🛠️ Tools & Planning</h4>
+                            <a href="cost-calculator.html"><i class="fas fa-calculator"></i> Cost Calculator</a>
+                            <a href="document-checklist.html"><i class="fas fa-clipboard-list"></i> Document Checklist</a>
+                            <a href="intake-calendar.html"><i class="fas fa-calendar-alt"></i> Intake Calendar</a>
+                            <a href="visa-tracker.html"><i class="fas fa-passport"></i> Visa Tracker</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <h4>🌟 Community & IELTS</h4>
+                            <a href="ielts-progress.html"><i class="fas fa-chart-line"></i> IELTS Progress</a>
+                            <a href="community-forum.html"><i class="fas fa-users"></i> Student Forum</a>
+                            <a href="alumni-network.html"><i class="fas fa-user-graduate"></i> Alumni Network</a>
+                            <a href="notification-center.html"><i class="fas fa-bell"></i> Notifications</a>
+                            </div>
+                    </div>
+                </li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="btn-secondary" onclick="openWishlist()" title="Wishlist">
+                    <i class="fas fa-heart"></i> <span class="wishlist-count">0</span>
+                </button>
+                <button class="btn-secondary" onclick="openLogin()" title="Login">
+                    <i class="fas fa-user-circle"></i> Login
+                </button>
+                <button class="btn-primary" onclick="openSignup()" title="Get Started">
+                    <i class="fas fa-rocket"></i> GET STARTED
+                </button>
+                
+                <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="calculator-hero reveal">
+        <div class="hero-badge">
+            <i class="fas fa-shield-halved"></i> 100% Reliable Calculations
+        </div>
+        <h1>Master Your <span>Education Funding</span></h1>
+        <p>Smart tools to estimate your student loan EMI, compare interest rates from top banks, and unlock life-changing scholarships.</p>
+    </header>
+
+    <main class="app-container">
+        <!-- Tabs Nav -->
+        <div class="calc-tabs reveal" style="animation-delay: 0.2s;">
+            <button class="tab-trigger active" onclick="showPanel('loan', this)"><i class="fas fa-calculator"></i> EMI Calculator</button>
+            <button class="tab-trigger" onclick="showPanel('lenders', this)"><i class="fas fa-building-columns"></i> Top Lenders</button>
+            <button class="tab-trigger" onclick="showPanel('aid', this)"><i class="fas fa-gift"></i> Financial Aid</button>
+        </div>
+
+        <!-- Panel: Loan Calculator -->
+        <div id="panel-loan" class="calc-panel active">
+            <div class="loan-grid">
+                <!-- Left: Inputs -->
+                <section class="inputs-card reveal" style="animation-delay: 0.3s;">
+                    <div class="control-group">
+                        <div class="control-header">
+                            <label>Required Loan Amount</label>
+                            <span class="control-value" id="val-amount">৳30,00,000</span>
+                        </div>
+                        <input type="range" class="modern-slider" id="input-amount" min="500000" max="10000000" step="100000" value="3000000" oninput="updateCalculation()">
+                        <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;margin-top:8px;">
+                            <span>৳5 Lac</span><span>৳50 Lac</span><span>৳1 Crore</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-header">
+                            <label>Annual Interest Rate</label>
+                            <span class="control-value" id="val-interest">9.5%</span>
+                        </div>
+                        <input type="range" class="modern-slider" id="input-interest" min="5" max="18" step="0.5" value="9.5" oninput="updateCalculation()">
+                        <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;margin-top:8px;">
+                            <span>5%</span><span>Avg: 11%</span><span>18%</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-header">
+                            <label>Loan Tenure (Years)</label>
+                            <span class="control-value" id="val-tenure">10 Years</span>
+                        </div>
+                        <input type="range" class="modern-slider" id="input-tenure" min="1" max="25" step="1" value="10" oninput="updateCalculation()">
+                        <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;margin-top:8px;">
+                            <span>1 Yr</span><span>12 Yrs</span><span>25 Yrs</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label style="display:block;margin-bottom:10px;font-family:'Outfit';font-weight:700;">Moratorium Period (Interest Only)</label>
+                        <select class="select-modern" id="input-moratorium" onchange="updateCalculation()">
+                            <option value="0">No Moratorium (Immediate EMI)</option>
+                            <option value="12" selected>1 Year (During Study)</option>
+                            <option value="24">2 Years</option>
+                            <option value="36">3 Years</option>
+                        </select>
+                    </div>
+
+                    <div style="padding:20px;background:rgba(99,102,241,0.05);border-radius:20px;border:1px solid rgba(99,102,241,0.1);">
+                        <div style="display:flex;gap:12px;margin-bottom:12px;">
+                            <i class="fas fa-lightbulb" style="color:var(--accent);font-size:20px;"></i>
+                            <h4 style="margin:0;font-family:'Outfit';">Master Tip</h4>
+                        </div>
+                        <p style="font-size:13px;color:#64748b;margin:0;line-height:1.5;">Opting for a moratorium period helps you focus on studies, but remember that interest continues to accrue on the principal amount.</p>
+                    </div>
+                </section>
+
+                <!-- Right: Dashboard -->
+                <section class="results-card reveal" style="animation-delay: 0.4s;">
+                    <div class="emi-display">
+                        <div class="emi-label">Monthly EMI (Post Moratorium)</div>
+                        <div class="emi-amount" id="res-emi">৳0</div>
+                        <div class="emi-meta" id="res-date">Payments start in Aug 2026</div>
+                    </div>
+
+                    <div class="chart-section">
+                        <div class="pie-container">
+                            <svg viewBox="0 0 36 36" style="transform: rotate(-90deg); width: 100%; height: 100%;">
+                                <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#f1f5f9" stroke-width="3"></circle>
+                                <circle id="pie-principal" cx="18" cy="18" r="15.915" fill="transparent" stroke="#6366f1" stroke-width="3" stroke-dasharray="0 100"></circle>
+                                <circle id="pie-interest" cx="18" cy="18" r="15.915" fill="transparent" stroke="#f59e0b" stroke-width="3" stroke-dasharray="0 100" stroke-dashoffset="0"></circle>
+                                <circle id="pie-mora" cx="18" cy="18" r="15.915" fill="transparent" stroke="#ef4444" stroke-width="3" stroke-dasharray="0 100" stroke-dashoffset="0"></circle>
+                            </svg>
+                            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;">
+                                <div style="font-size:10px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Payable</div>
+                                <div id="res-total" style="font-family:'Outfit';font-weight:900;font-size:18px;color:#1e293b;">৳0</div>
+                            </div>
+                        </div>
+
+                        <div class="pie-labels">
+                            <div class="pie-label-item principal">
+                                <span class="pie-label-text">Principal Amount</span>
+                                <span class="pie-label-value" id="val-principal-p">৳0</span>
+                            </div>
+                            <div class="pie-label-item interest">
+                                <span class="pie-label-text">Loan Interest</span>
+                                <span class="pie-label-value" id="val-interest-p">৳0</span>
+                            </div>
+                            <div class="pie-label-item moratorium" id="item-mora-p">
+                                <span class="pie-label-text">Moratorium Int.</span>
+                                <span class="pie-label-value" id="val-moratorium-p">৳0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr style="border:none;border-top:1px solid #f1f5f9;margin:32px 0;">
+
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <div>
+                            <div style="font-size:12px;color:#94a3b8;font-weight:700;">ELIGIBILITY SCORE</div>
+                            <div style="font-family:'Outfit';font-weight:800;color:var(--secondary);font-size:24px;">92/100</div>
+                        </div>
+                        <button class="btn-primary-feat" onclick="openSignup()" style="padding:10px 20px;">Apply Now <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Panel: Lenders -->
+        <div id="panel-lenders" class="calc-panel">
+            <div class="lenders-grid" id="lenders-container">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+
+        <!-- Panel: Financial Aid -->
+        <div id="panel-aid" class="calc-panel">
+            <div class="aid-grid" id="aid-container">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Site Scripts -->
+    <script src="../assets/js/edubridge-core.js"></script>
+    <script src="../assets/js/header-manager.js"></script>
+    <script src="../assets/js/idp-simple.js"></script>
+    <script src="../assets/js/auth-manager.js"></script>
+    <script src="../assets/js/chatbot.js?v=4.0"></script>
+
+    <script>
+        // Data Configuration
+        const LENDERS = [
+            { name: 'Sonali Bank', type: 'Govt. Policy', rate: '7.5%', max: '৳50 Lac', tenure: '15 Yrs', icon: '🏛️', color: '#6366f1' },
+            { name: 'BRAC Bank', type: 'Private Sec.', rate: '10.5%', max: '৳80 Lac', tenure: '12 Yrs', icon: '💼', color: '#10b981' },
+            { name: 'Eastern Bank', type: 'Education First', rate: '11.0%', max: '৳1 Crore', tenure: '10 Yrs', icon: '🏢', color: '#0ea5e9' },
+            { name: 'Prodigy Finance', type: 'International', rate: '9.2%', max: '$150k', tenure: '15 Yrs', icon: '🌍', color: '#8b5cf6' },
+            { name: 'MPOWER', type: 'No-CoSigner', rate: '10.4%', max: '$100k', tenure: '10 Yrs', icon: '⚡', color: '#f59e0b' },
+            { name: 'HSBC Student', type: 'Global Network', rate: '8.8%', max: '৳2 Crore', tenure: '20 Yrs', icon: '🏦', color: '#ef4444' }
+        ];
+
+        const SCHOLARSHIPS = [
+            { title: 'Fulbright Scholars', origin: 'USA Govt.', amount: 'Full Funding', category: 'Graduate', icon: '🎓' },
+            { title: 'Chevening UK', origin: 'British FCO', amount: 'Full Funding', category: 'Master\'s', icon: '🇬🇧' },
+            { title: 'Erasmus Mundus', origin: 'Europe Union', amount: '€24,000/Yr', category: 'Joint Degrees', icon: '🇪🇺' },
+            { title: 'Vanier CGS', origin: 'Canada Govt.', amount: '$50,000/Yr', category: 'PhD Level', icon: '🍁' },
+            { title: 'Australia Awards', origin: 'DFAT AU', amount: 'Course + Living', category: 'All Levels', icon: '🌏' },
+            { title: 'DAAD Germany', origin: 'Germany Govt.', amount: '€934/Month', category: 'Master\'s', icon: '🇩🇪' }
+        ];
+
+        // UI Logic
+        function showPanel(panelId, btn) {
+            document.querySelectorAll('.calc-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-trigger').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(`panel-${panelId}`).classList.add('active');
+            btn.classList.add('active');
+
+            if (panelId === 'lenders') renderLenders();
+            if (panelId === 'aid') renderAid();
+        }
+
+        function formatCurrency(val) {
+            if (val >= 10000000) return '৳' + (val / 10000000).toFixed(2) + ' Cr';
+            if (val >= 100000) return '৳' + (val / 100000).toFixed(2) + ' Lac';
+            return '৳' + Math.round(val).toLocaleString();
+        }
+
+        function updateCalculation() {
+            const P = parseFloat(document.getElementById('input-amount').value);
+            const air = parseFloat(document.getElementById('input-interest').value);
+            const Y = parseInt(document.getElementById('input-tenure').value);
+            const mora = parseInt(document.getElementById('input-moratorium').value);
+
+            // Update Labels
+            document.getElementById('val-amount').textContent = formatCurrency(P);
+            document.getElementById('val-interest').textContent = air + '%';
+            document.getElementById('val-tenure').textContent = Y + ' Years';
+
+            // Math
+            const r = air / 12 / 100;
+            const n = Y * 12;
+
+            // Moratorium Interest Accrual
+            const moraInterest = P * r * mora;
+            const effectivePrincipal = P + moraInterest;
+
+            // EMI = [P x r x (1+r)^n] / [(1+r)^n - 1]
+            const emi = (effectivePrincipal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            const totalPayable = emi * n;
+            const totalInterest = totalPayable - effectivePrincipal;
+
+            // Update Dashboard
+            document.getElementById('res-emi').textContent = formatCurrency(emi);
+            document.getElementById('res-total').textContent = formatCurrency(totalPayable);
+            
+            document.getElementById('val-principal-p').textContent = formatCurrency(P);
+            document.getElementById('val-interest-p').textContent = formatCurrency(totalInterest);
+            document.getElementById('val-moratorium-p').textContent = formatCurrency(moraInterest);
+
+            const moraItem = document.getElementById('item-mora-p');
+            moraItem.style.display = mora > 0 ? 'flex' : 'none';
+
+            // Date Estimation
+            const startDate = new Date();
+            startDate.setMonth(startDate.getMonth() + mora + 1);
+            const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            document.getElementById('res-date').textContent = `Payments start around ${monthNames[startDate.getMonth()]} ${startDate.getFullYear()}`;
+
+            // Update Pie Chart
+            updatePie(P, totalInterest, moraInterest, totalPayable);
+        }
+
+        function updatePie(p, i, m, total) {
+            const pPct = (p / total) * 100;
+            const iPct = (i / total) * 100;
+            const mPct = (m / total) * 100;
+
+            const circleP = document.getElementById('pie-principal');
+            const circleI = document.getElementById('pie-interest');
+            const circleM = document.getElementById('pie-mora');
+
+            circleP.setAttribute('stroke-dasharray', `${pPct} 100`);
+            
+            circleI.setAttribute('stroke-dasharray', `${iPct} 100`);
+            circleI.setAttribute('stroke-dashoffset', `-${pPct}`);
+            
+            circleM.setAttribute('stroke-dasharray', `${mPct} 100`);
+            circleM.setAttribute('stroke-dashoffset', `-${pPct + iPct}`);
+        }
+
+        function renderLenders() {
+            const container = document.getElementById('lenders-container');
+            container.innerHTML = LENDERS.map(l => `
+                <div class="lender-card reveal visible">
+                    <div class="lender-header">
+                        <div class="lender-logo-circle" style="background: ${l.color}15; color: ${l.color}">${l.icon}</div>
+                        <div class="lender-meta">
+                            <h4>${l.name}</h4>
+                            <span class="lender-tag">${l.type}</span>
+                        </div>
+                    </div>
+                    <div class="lender-stats">
+                        <div class="l-stat">
+                            <div class="l-stat-val">${l.rate}</div>
+                            <div class="l-stat-label">Min Rate</div>
+                        </div>
+                        <div class="l-stat">
+                            <div class="l-stat-val">${l.max}</div>
+                            <div class="l-stat-label">Max Loan</div>
+                        </div>
+                    </div>
+                    <button class="btn-secondary-feat" style="width:100%; justify-content:center;">Check Eligibility</button>
+                </div>
+            `).join('');
+        }
+
+        function renderAid() {
+            const container = document.getElementById('aid-container');
+            container.innerHTML = SCHOLARSHIPS.map(s => `
+                <div class="aid-card reveal visible">
+                    <div class="aid-card-icon">${s.icon}</div>
+                    <div>
+                        <h4 style="margin:0 0 4px;font-family:'Outfit';">${s.title}</h4>
+                        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">${s.origin} • ${s.category}</div>
+                        <div style="font-weight:800;color:var(--secondary);font-size:14px;">${s.amount}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("visible");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        document.addEventListener("DOMContentLoaded", () => {
+            updateCalculation();
+            setTimeout(reveal, 100);
+        });
+    </script>
+</body>
+</html>
+
+
+

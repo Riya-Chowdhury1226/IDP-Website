@@ -1,0 +1,52 @@
+/* Hero section Course text styling */
+.page-header .text-gradient {
+    color: #ffffff !important; /* Force white color */
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    animation: coursePulse 2s ease-in-out infinite;
+    display: inline-block;
+    position: relative;
+}
+
+/* Pulsing animation for the Course text */
+@keyframes coursePulse {
+    0% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+}
+
+/* Glowing underline effect */
+.page-header .text-gradient::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #ffffff;
+    animation: glowLine 2s ease-in-out infinite;
+}
+
+@keyframes glowLine {
+    0% {
+        opacity: 0.3;
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+    }
+    50% {
+        opacity: 1;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    }
+    100% {
+        opacity: 0.3;
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+    }
+}

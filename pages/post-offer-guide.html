@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post-Offer Success Guide | EduBridge BD</title>
+    <meta name="description"
+        content="The ultimate guide for students after receiving a university offer. Learn how to accept your offer, prepare for departure, and thrive in your new destination.">
+
+    <!-- Modern Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../assets/css/idp-style.css?v=2025.1.9">
+    <link rel="stylesheet" href="../assets/css/advanced-features.css?v=2025.1.9">
+    <link rel="stylesheet" href="../assets/css/study-destination-2025.css?v=2025.1.9">
+
+    <style>
+        :root {
+            --primary-accent: #10b981;
+            --secondary-accent: #7c3aed;
+            --tertiary-accent: #ea580c;
+            --card-bg: #ffffff;
+            --section-gap: 4rem;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            color: #1a202c;
+            background-color: #f8fafc;
+        }
+
+        /* ============ HERO ============ */
+        .page-hero {
+            position: relative;
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 8rem 2rem 4rem;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-title {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ============ NAVIGATION TABS ============ */
+        .guide-nav {
+            background: white;
+            position: sticky;
+            top: 70px;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .guide-nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 0 1.5rem;
+        }
+
+        .nav-tab {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #64748b;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-tab:hover {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .nav-tab.active-1 {
+            background: #ecfdf5;
+            color: #065f46;
+        }
+
+        .nav-tab.active-2 {
+            background: #f5f3ff;
+            color: #5b21b6;
+        }
+
+        .nav-tab.active-3 {
+            background: #fff7ed;
+            color: #9a3412;
+        }
+
+        /* ============ GUIDES SECTIONS ============ */
+        .guide-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem 5rem;
+        }
+
+        .guide-section {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: var(--section-gap);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .section-header {
+            margin-bottom: 2.5rem;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 1.5rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .badge-1 {
+            background: #ecfdf5;
+            color: #10b981;
+        }
+
+        .badge-2 {
+            background: #f5f3ff;
+            color: #7c3aed;
+        }
+
+        .badge-3 {
+            background: #fff7ed;
+            color: #ea580c;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        /* Compact List Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            background: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            transform: translateY(-5px);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .card-1 h3 {
+            color: #10b981;
+        }
+
+        .card-2 h3 {
+            color: #7c3aed;
+        }
+
+        .card-3 h3 {
+            color: #ea580c;
+        }
+
+        .info-card p {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .checklist li {
+            font-size: 0.85rem;
+            color: #475569;
+            padding: 0.3rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checklist li::before {
+            content: '✓';
+            font-weight: 800;
+        }
+
+        .checklist-1 li::before {
+            color: #10b981;
+        }
+
+        .checklist-2 li::before {
+            color: #7c3aed;
+        }
+
+        .checklist-3 li::before {
+            color: #ea580c;
+        }
+
+        @media (max-width: 768px) {
+            .guide-nav-inner {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .nav-tab {
+                font-size: 0.8rem;
+                padding: 0.5rem 1rem;
+            }
+
+            .guide-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar (Simplified from original) -->
+    <nav class="navbar scrolled">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html">
+                    <img src="../assets/images/logo.png" alt="EduBridge Logo" class="logo-image"
+                        style="width:70px;height:70px;">
+                    <div class="brand-text">
+                        <span class="logo" style="font-size:1.5rem;">EduBridge BD</span>
+                    </div>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="post-offer-guide.html" class="nav-link active">Success Guide</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-hero">
+        <div class="hero-inner">
+            <div class="section-badge badge-1">Congratulations!</div>
+            <h1 class="page-title">The Student Success Guide</h1>
+            <p class="page-subtitle">From accepting your university offer to thriving in your new home. Everything you
+                need in one place.</p>
+        </div>
+    </header>
+
+    <nav class="guide-nav">
+        <div class="guide-nav-inner">
+            <a href="#acceptance" class="nav-tab active-1">1. Acceptance</a>
+            <a href="#departure" class="nav-tab active-2">2. Departure</a>
+            <a href="#thrive" class="nav-tab active-3">3. Arrival</a>
+        </div>
+    </nav>
+
+    <main class="guide-container">
+        <!-- Section 1: Acceptance -->
+        <section id="acceptance" class="guide-section">
+            <div class="section-header">
+                <span class="section-badge badge-1">Step 4</span>
+                <h2>After Receiving Your Offer</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-card card-1">
+                    <h3><i class="fas fa-file-signature"></i> Accept Your Offer</h3>
+                    <p>Read your offer letter carefully. Some offers are 'Conditional' (subject to meeting specific
+                        requirements) while others are 'Unconditional'.</p>
+                    <ul class="checklist checklist-1">
+                        <li>Check deadlines for acceptance</li>
+                        <li>Submit required documents</li>
+                        <li>Pay the minimum tuition deposit</li>
+                    </ul>
+                </div>
+                <div class="info-card card-1">
+                    <h3><i class="fas fa-passport"></i> Start Your Visa</h3>
+                    <p>Once you have your Confirmation of Acceptance (CAS/COE), begin your student visa application
+                        immediately.</p>
+                    <ul class="checklist checklist-1">
+                        <li>Gather financial evidence</li>
+                        <li>Complete medical checks</li>
+                        <li>Schedule biometric exams</li>
+                    </ul>
+                </div>
+                <div class="info-card card-1">
+                    <h3><i class="fas fa-home"></i> Secure Housing</h3>
+                    <p>Popular on-campus residences fill up fast. Research your options early to avoid stress later.</p>
+                    <ul class="checklist checklist-1">
+                        <li>Apply for halls of residence</li>
+                        <li>Or research private rentals</li>
+                        <li>Choose a location near campus</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Departure -->
+        <section id="departure" class="guide-section">
+            <div class="section-header">
+                <span class="section-badge badge-2">Step 5</span>
+                <h2>Preparing to Depart</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-card card-2">
+                    <h3><i class="fas fa-briefcase"></i> Packing Essentials</h3>
+                    <p>Don't overpack! Focus on essentials and items that are expensive or hard to find in your
+                        destination.</p>
+                    <ul class="checklist checklist-2">
+                        <li>Original documents (Passport, Offer)</li>
+                        <li>Universal power adapters</li>
+                        <li>Appropriate seasonal clothing</li>
+                    </ul>
+                </div>
+                <div class="info-card card-2">
+                    <h3><i class="fas fa-heartbeat"></i> Health & Safety</h3>
+                    <p>Ensure you have appropriate health insurance and mandatory vaccinations before traveling.</p>
+                    <ul class="checklist checklist-2">
+                        <li>Student Health Cover (OSHC/IHS)</li>
+                        <li>Recent medical records</li>
+                        <li>Fill necessary prescriptions</li>
+                    </ul>
+                </div>
+                <div class="info-card card-2">
+                    <h3><i class="fas fa-wallet"></i> Financial Planning</h3>
+                    <p>Set up a temporary budget and ensure you have access to funds upon arrival.</p>
+                    <ul class="checklist checklist-2">
+                        <li>Carry small amount of local currency</li>
+                        <li>Check international bank fees</li>
+                        <li>Prepare for initial living costs</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Thrive -->
+        <section id="thrive" class="guide-section">
+            <div class="section-header">
+                <span class="section-badge badge-3">Step 6</span>
+                <h2>Arrive & Thrive</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-card card-3">
+                    <h3><i class="fas fa-map-marker-alt"></i> First 48 Hours</h3>
+                    <p>Collect your BRP/student ID, register with a local doctor, and set up your local bank account.
+                    </p>
+                    <ul class="checklist checklist-3">
+                        <li>Get a local SIM card</li>
+                        <li>Register for orientation week</li>
+                        <li>Explore the local campus area</li>
+                    </ul>
+                </div>
+                <div class="info-card card-3">
+                    <h3><i class="fas fa-university"></i> Academic Success</h3>
+                    <p>Familiarize yourself with the library, online portals, and study support services early on.</p>
+                    <ul class="checklist checklist-3">
+                        <li>Check your course timetable</li>
+                        <li>Join student societies</li>
+                        <li>Introduce yourself to tutors</li>
+                    </ul>
+                </div>
+                <div class="info-card card-3">
+                    <h3><i class="fas fa-users"></i> Community Life</h3>
+                    <p>Study abroad is about more than just classes. Build your network and explore your new
+                        surroundings.</p>
+                    <ul class="checklist checklist-3">
+                        <li>Attend social mixers</li>
+                        <li>Look for part-time work limits</li>
+                        <li>Visit local cultural landmarks</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 EduBridge Bangladesh. Your Bridge to Global Education.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/header-manager.js"></script>
+    <script src="../assets/js/idp-simple.js"></script>
+</body>
+
+</html>
+
+

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Tracker - EduBridge Bangladesh</title>
+    <meta name="description" content="Track your university and scholarship applications in one place with our powerful application tracker.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/idp-style.css?v=2025.1.9">
+    <link rel="stylesheet" href="../assets/css/advanced-features.css?v=2025.1.9">
+    <link rel="stylesheet" href="../assets/css/globe-hero.css?v=2025.1.9">
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <style>
+        :root { --primary: #d97706; --primary-dark: #b45309; --secondary: #10b981; --accent: #f59e0b; --surface: #ffffff; --background: #f8fafc; --text: #0f172a; --text-muted: #64748b; --border: #e2e8f0; --success: #22c55e; --warning: #f59e0b; --danger: #ef4444; --info: #3b82f6; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--background); color: var(--text); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Custom Amber/Orange Hero Theme */
+        .globe-hero { background: linear-gradient(135deg, #451a03 0%, #78350f 50%, #b45309 100%) !important; }
+        .globe-hero::before { background: radial-gradient(circle at 30% 20%, rgba(245, 158, 11, 0.15) 0%, transparent 50%) !important; }
+        .globe-hero-badge { background: rgba(245, 158, 11, 0.2) !important; border-color: rgba(245, 158, 11, 0.3) !important; }
+        .globe-hero-badge span { color: #fcd34d !important; }
+        .globe-hero-title .subtitle { color: rgba(255,255,255,0.8) !important; background: none !important; -webkit-background-clip: unset !important; background-clip: unset !important; -webkit-text-fill-color: rgba(255,255,255,0.8) !important; }
+        .globe-hero-title .main-title, .globe-hero-title .main-title span { color: #ffffff !important; background: none !important; -webkit-background-clip: unset !important; background-clip: unset !important; -webkit-text-fill-color: #ffffff !important; }
+        .globe-hero-description p { color: rgba(255,255,255,0.9) !important; }
+        .globe-hero-description .highlight { color: #fcd34d !important; background: none !important; -webkit-text-fill-color: #fcd34d !important; }
+        .btn-globe-primary { background: linear-gradient(135deg, #f59e0b, #d97706) !important; color: #fff !important; }
+        .btn-globe-primary:hover { background: linear-gradient(135deg, #d97706, #b45309) !important; }
+        .btn-globe-secondary { background: rgba(255,255,255,0.1) !important; border-color: rgba(255,255,255,0.3) !important; color: #fff !important; }
+        .globe-stat { background: rgba(255,255,255,0.1) !important; border-color: rgba(255,255,255,0.2) !important; }
+        .globe-stat-number { color: #fcd34d !important; background: none !important; -webkit-text-fill-color: #fcd34d !important; }
+        .globe-stat-label { color: rgba(255,255,255,0.8) !important; }
+        .globe-scroll-indicator span { color: rgba(255,255,255,0.6) !important; }
+        
+        /* Stats Cards Section */
+        .stats-section { background: var(--surface); padding: 60px 0; border-bottom: 1px solid var(--border); }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .stat-card { background: linear-gradient(135deg, var(--surface) 0%, #f8fafc 100%); border-radius: 20px; padding: 28px; border: 2px solid var(--border); transition: all 0.3s; position: relative; overflow: hidden; }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1); border-color: var(--primary); }
+        .stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+        .stat-card.in-progress::before { background: linear-gradient(90deg, var(--accent), #f97316); }
+        .stat-card.submitted::before { background: linear-gradient(90deg, var(--info), #06b6d4); }
+        .stat-card.accepted::before { background: linear-gradient(90deg, var(--success), #86efac); }
+        .stat-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 16px; }
+        .stat-card:nth-child(1) .stat-icon { background: #e0e7ff; }
+        .stat-card:nth-child(2) .stat-icon { background: #fef3c7; }
+        .stat-card:nth-child(3) .stat-icon { background: #dbeafe; }
+        .stat-card:nth-child(4) .stat-icon { background: #dcfce7; }
+        .stat-number { font-size: 2.5rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+        .stat-label { font-size: 0.95rem; color: var(--text-muted); font-weight: 500; }
+        
+        /* Main Dashboard Layout */
+        .tracker-section { padding: 60px 0; }
+        .dashboard-layout { display: grid; grid-template-columns: 1fr 340px; gap: 32px; }
+        
+        /* Actions Bar */
+        .actions-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
+        .action-buttons { display: flex; gap: 12px; }
+        .btn-action { padding: 12px 24px; border-radius: 12px; font-size: 0.95rem; font-weight: 700; border: none; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 8px; }
+        .btn-action.primary { background: var(--primary); color: #fff; }
+        .btn-action.primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-action.secondary { background: var(--surface); color: var(--text); border: 2px solid var(--border); }
+        .btn-action.secondary:hover { border-color: var(--primary); color: var(--primary); }
+        
+        .filter-group { display: flex; gap: 12px; }
+        .filter-select { padding: 12px 16px; border-radius: 12px; border: 2px solid var(--border); font-size: 0.9rem; font-family: inherit; background: var(--surface); color: var(--text); cursor: pointer; }
+        .filter-select:focus { outline: none; border-color: var(--primary); }
+        
+        /* Application Cards */
+        .applications-list { display: flex; flex-direction: column; gap: 20px; }
+        .application-card { background: var(--surface); border-radius: 20px; border: 2px solid var(--border); overflow: hidden; transition: all 0.3s; }
+        .application-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1); border-color: var(--primary); }
+        
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 24px 24px 16px; gap: 16px; }
+        .card-title-group h3 { font-size: 1.2rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+        .card-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+        .badge { padding: 6px 14px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+        .badge.university { background: #e0e7ff; color: var(--primary); }
+        .badge.scholarship { background: #dcfce7; color: var(--success); }
+        .badge.visa { background: #fef3c7; color: #d97706; }
+        
+        .status-badge { padding: 8px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 700; }
+        .status-badge.draft { background: #f1f5f9; color: #64748b; }
+        .status-badge.in-progress { background: #fef3c7; color: #d97706; }
+        .status-badge.submitted { background: #dbeafe; color: #2563eb; }
+        .status-badge.accepted { background: #dcfce7; color: #16a34a; }
+        .status-badge.rejected { background: #fee2e2; color: #dc2626; }
+        .status-badge.waitlisted { background: #fae8ff; color: #a855f7; }
+        
+        .card-content { padding: 0 24px 24px; }
+        .details-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+        .detail-label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
+        .detail-value { font-weight: 600; color: var(--text); font-size: 0.95rem; }
+        .detail-value.urgent { color: var(--danger); }
+        .detail-value.warning { color: var(--warning); }
+        
+        .progress-section { margin-bottom: 20px; }
+        .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.9rem; }
+        .progress-header span:first-child { font-weight: 700; color: var(--text); }
+        .progress-header span:last-child { color: var(--text-muted); }
+        .progress-bar { height: 10px; background: var(--border); border-radius: 50px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); border-radius: 50px; transition: width 0.5s ease; }
+        .progress-fill.low { background: linear-gradient(90deg, #ef4444, #f97316); }
+        .progress-fill.medium { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+        .progress-fill.complete { background: linear-gradient(90deg, #22c55e, #86efac); }
+        
+        .checklist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .checklist-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; font-size: 0.9rem; font-weight: 500; }
+        .checklist-item.completed { background: #f0fdf4; color: #16a34a; }
+        .checklist-item.pending { background: #fefce8; color: #ca8a04; }
+        .checklist-item i { font-size: 0.85rem; }
+        
+        .card-actions { display: flex; gap: 10px; padding: 16px 24px; background: var(--background); border-top: 1px solid var(--border); }
+        .btn-card { flex: 1; padding: 12px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; border: none; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-card.edit { background: transparent; color: var(--primary); border: 2px solid var(--border); }
+        .btn-card.edit:hover { border-color: var(--primary); background: #eef2ff; }
+        .btn-card.view { background: var(--primary); color: #fff; }
+        .btn-card.view:hover { background: var(--primary-dark); }
+        .btn-card.reminder { background: transparent; color: var(--accent); border: 2px solid var(--border); }
+        .btn-card.reminder:hover { border-color: var(--accent); background: #fffbeb; }
+        
+        /* Sidebar */
+        .sidebar { display: flex; flex-direction: column; gap: 24px; }
+        .sidebar-widget { background: var(--surface); border-radius: 20px; border: 2px solid var(--border); overflow: hidden; }
+        .widget-header { padding: 20px 24px; border-bottom: 1px solid var(--border); }
+        .widget-header h3 { font-size: 1.1rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 10px; }
+        .widget-content { padding: 24px; }
+        
+        /* Deadlines Widget */
+        .deadline-list { display: flex; flex-direction: column; gap: 12px; }
+        .deadline-item { display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: 12px; background: var(--background); border: 1px solid var(--border); transition: all 0.3s; }
+        .deadline-item:hover { border-color: var(--primary); }
+        .deadline-item.urgent { border-left: 4px solid var(--danger); }
+        .deadline-item.warning { border-left: 4px solid var(--warning); }
+        .deadline-item.normal { border-left: 4px solid var(--info); }
+        .deadline-date { background: var(--surface); padding: 8px 12px; border-radius: 10px; text-align: center; min-width: 60px; border: 1px solid var(--border); }
+        .deadline-date .day { font-size: 1.25rem; font-weight: 800; color: var(--text); display: block; }
+        .deadline-date .month { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
+        .deadline-info h4 { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+        .deadline-info p { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+        
+        /* Tips Widget */
+        .tips-list { display: flex; flex-direction: column; gap: 12px; }
+        .tip-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px; border-radius: 10px; background: var(--background); }
+        .tip-icon { width: 36px; height: 36px; border-radius: 10px; background: #e0e7ff; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+        .tip-text { font-size: 0.85rem; color: var(--text); line-height: 1.5; }
+        
+        /* Footer */
+        .modern-footer { background: #0f172a; padding: 60px 0 24px; color: #94a3b8; }
+        .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 48px; margin-bottom: 48px; }
+        .footer-brand h3 { font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 12px; }
+        .footer-column h4 { color: #fff; font-size: 0.95rem; font-weight: 600; margin-bottom: 16px; }
+        .footer-column ul { list-style: none; padding: 0; }
+        .footer-column li { margin-bottom: 10px; }
+        .footer-column a { color: #94a3b8; text-decoration: none; transition: color 0.3s; font-size: 0.9rem; }
+        .footer-column a:hover { color: #fff; }
+        .footer-bottom { border-top: 1px solid #1e293b; padding-top: 24px; text-align: center; color: #64748b; font-size: 0.9rem; }
+        
+        @media (max-width: 1024px) { .dashboard-layout { grid-template-columns: 1fr; } .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .stats-grid { grid-template-columns: 1fr; } .details-grid { grid-template-columns: 1fr; } .checklist { grid-template-columns: 1fr; } .actions-bar { flex-direction: column; align-items: stretch; } .filter-group { flex-wrap: wrap; } .footer-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="destination-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html" style="display: flex; align-items: center; text-decoration: none;">
+                    <div class="logo-icon"><img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image" style="width:90px;height:90px;"></div>
+                    <div class="brand-text"><span class="logo" style="font-size:2rem;font-weight:800;color:#005A9C;">EduBridge BD</span><span class="tagline" style="font-size:1rem;color:#6C757D;">Bridge to Global Education</span></div>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="study-abroad-steps.html" class="nav-link">Study abroad steps</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Study destinations <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="study-in-usa.html"><i class="fas fa-flag-usa"></i> Study in USA</a>
+                        <a href="study-in-uk.html"><i class="fas fa-flag"></i> Study in UK</a>
+                        <a href="study-in-canada.html"><i class="fas fa-leaf"></i> Study in Canada</a>
+                        <a href="study-in-australia.html"><i class="fas fa-globe-oceania"></i> Study in Australia</a>
+                        <a href="destinations.html"><i class="fas fa-globe"></i> All Destinations</a>
+                    </div>
+                </li>
+                <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Find a course</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">IELTS <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="what-is-ielts.html"><i class="fas fa-question-circle"></i> What is IELTS?</a>
+                        <a href="why-edubridge-ielts.html"><i class="fas fa-star"></i> Why EduBridge IELTS?</a>
+                        <a href="ielts-preparation.html"><i class="fas fa-graduation-cap"></i> IELTS Preparation</a>
+                    </div>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link active">Student Essentials <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu mega-dropdown student-essentials">
+                        
+                        <div class="dropdown-section"><h4><i class="fas fa-money-bill-wave"></i> Funding & Scholarships</h4><a href="scholarship-finder.html"><i class="fas fa-search-dollar"></i> Scholarship Finder</a><a href="application-tracker.html"><i class="fas fa-tasks"></i> Application Tracker</a><a href="scholarships.html"><i class="fas fa-graduation-cap"></i> All Scholarships</a></div>
+                        <div class="dropdown-section"><h4><i class="fas fa-university"></i> University Selection</h4><a href="university-matcher.html"><i class="fas fa-university"></i> University Matcher</a><a href="find-courses.html"><i class="fas fa-search"></i> Find Courses</a></div>
+                        <div class="dropdown-section"><h4><i class="fas fa-robot"></i> Smart Assistance</h4></div>
+                    </div>
+                </li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-secondary" onclick="openWishlist()" title="Wishlist"><i class="fas fa-heart"></i> <span class="wishlist-count">0</span></button>
+                <button class="btn-secondary" onclick="openLogin()" title="Login"><i class="fas fa-user-circle"></i> Login</button>
+                <button class="btn-primary" title="Get Started"><i class="fas fa-rocket"></i> GET STARTED</button>
+                <div class="mobile-menu-toggle" onclick="toggleMobileMenu()"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Globe Hero Section -->
+    <section class="globe-hero">
+        <div class="globe-hero-overlay"></div>
+        <div class="globe-canvas-container" id="globeCanvas"></div>
+        
+        <div class="globe-hero-content">
+            <div class="globe-hero-badge globe-hero-animate">
+                <span class="badge-dot"></span>
+                <span>Track Your Progress</span>
+                <span class="badge-dot"></span>
+            </div>
+            
+            <div class="globe-hero-title globe-hero-animate delay-1">
+                <span class="subtitle">Manage</span>
+                <span class="main-title"><span>Application Tracker</span></span>
+                <span class="title-underline"></span>
+            </div>
+            
+            <div class="globe-hero-description globe-hero-animate delay-2">
+                <p>Monitor your <span class="highlight">university and scholarship applications</span></p>
+                <p>Stay organized with deadlines, documents, and status updates</p>
+            </div>
+            
+            <div class="globe-hero-stats globe-hero-animate delay-3">
+                <div class="globe-stat"><span class="globe-stat-number" data-target="5">0</span><span class="globe-stat-label">Applications</span></div>
+                <div class="globe-stat"><span class="globe-stat-number" data-target="3">0</span><span class="globe-stat-label">In Progress</span></div>
+                <div class="globe-stat"><span class="globe-stat-number" data-target="2">0</span><span class="globe-stat-label">Submitted</span></div>
+                <div class="globe-stat"><span class="globe-stat-number" data-target="0">0</span><span class="globe-stat-label">Accepted</span></div>
+            </div>
+            
+            <div class="globe-hero-actions globe-hero-animate delay-4">
+                <button class="btn-globe-primary" onclick="document.getElementById('tracker').scrollIntoView({behavior:'smooth'})">
+                    View Applications <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn-globe-secondary" onclick="addNewApplication()">
+                    <i class="fas fa-plus"></i> Add Application
+                </button>
+            </div>
+        </div>
+        
+        <div class="globe-scroll-indicator"><div class="scroll-mouse"><div class="scroll-wheel"></div></div><span>Scroll</span></div>
+    </section>
+
+    <!-- Stats Overview -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"></div>
+                    <div class="stat-number" id="totalApps">5</div>
+                    <div class="stat-label">Total Applications</div>
+                </div>
+                <div class="stat-card in-progress">
+                    <div class="stat-icon"><i class="fas fa-star"></i>³</div>
+                    <div class="stat-number" id="inProgressApps">3</div>
+                    <div class="stat-label">In Progress</div>
+                </div>
+                <div class="stat-card submitted">
+                    <div class="stat-icon"><i class="fas fa-star"></i>œ…</div>
+                    <div class="stat-number" id="submittedApps">2</div>
+                    <div class="stat-label">Submitted</div>
+                </div>
+                <div class="stat-card accepted">
+                    <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="stat-number" id="acceptedApps">0</div>
+                    <div class="stat-label">Accepted</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Tracker Section -->
+    <section id="tracker" class="tracker-section">
+        <div class="container">
+            <div class="dashboard-layout">
+                <div class="main-content">
+                    <!-- Actions Bar -->
+                    <div class="actions-bar">
+                        <div class="action-buttons">
+                            <button class="btn-action primary" onclick="addNewApplication()"><i class="fas fa-plus"></i> Add Application</button>
+                            <button class="btn-action secondary"><i class="fas fa-download"></i> Export</button>
+                        </div>
+                        <div class="filter-group">
+                            <select class="filter-select" id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="draft">Draft</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="submitted">Submitted</option>
+                                <option value="accepted">Accepted</option>
+                            </select>
+                            <select class="filter-select" id="typeFilter">
+                                <option value="">All Types</option>
+                                <option value="university">University</option>
+                                <option value="scholarship">Scholarship</option>
+                                <option value="visa">Visa</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Applications List -->
+                    <div class="applications-list" id="applicationsList">
+                        <!-- Card 1: In Progress -->
+                        <div class="application-card">
+                            <div class="card-header">
+                                <div class="card-title-group">
+                                    <h3>University of Toronto - Computer Science</h3>
+                                    <div class="card-badges">
+                                        <span class="badge university"><i class="fas fa-university"></i> University</span>
+                                        <span class="badge" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-flag"></i> Canada</span>
+                                    </div>
+                                </div>
+                                <span class="status-badge in-progress"><i class="fas fa-spinner"></i> In Progress</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="details-grid">
+                                    <div class="detail-item"><span class="detail-label">Program</span><span class="detail-value">MSc Computer Science</span></div>
+                                    <div class="detail-item"><span class="detail-label">Deadline</span><span class="detail-value warning">March 15, 2025</span></div>
+                                    <div class="detail-item"><span class="detail-label">Fee</span><span class="detail-value">CAD $120</span></div>
+                                </div>
+                                <div class="progress-section">
+                                    <div class="progress-header"><span>Progress: 75%</span><span>3 of 4 steps complete</span></div>
+                                    <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+                                </div>
+                                <div class="checklist">
+                                    <div class="checklist-item completed"><i class="fas fa-check-circle"></i> Personal Statement</div>
+                                    <div class="checklist-item completed"><i class="fas fa-check-circle"></i> Transcripts</div>
+                                    <div class="checklist-item completed"><i class="fas fa-check-circle"></i> Recommendations</div>
+                                    <div class="checklist-item pending"><i class="fas fa-clock"></i> IELTS Score</div>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn-card edit"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn-card view"><i class="fas fa-eye"></i> View Details</button>
+                                <button class="btn-card reminder"><i class="fas fa-bell"></i> Reminder</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Card 2: Submitted -->
+                        <div class="application-card">
+                            <div class="card-header">
+                                <div class="card-title-group">
+                                    <h3>Vanier Canada Graduate Scholarship</h3>
+                                    <div class="card-badges">
+                                        <span class="badge scholarship"><i class="fas fa-award"></i> Scholarship</span>
+                                        <span class="badge" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-flag"></i> Canada</span>
+                                    </div>
+                                </div>
+                                <span class="status-badge submitted"><i class="fas fa-paper-plane"></i> Submitted</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="details-grid">
+                                    <div class="detail-item"><span class="detail-label">Award</span><span class="detail-value">CAD $50,000/year</span></div>
+                                    <div class="detail-item"><span class="detail-label">Submitted</span><span class="detail-value">Jan 10, 2025</span></div>
+                                    <div class="detail-item"><span class="detail-label">Result</span><span class="detail-value">April 2025</span></div>
+                                </div>
+                                <div class="progress-section">
+                                    <div class="progress-header"><span>Progress: 100%</span><span>Application Complete</span></div>
+                                    <div class="progress-bar"><div class="progress-fill complete" style="width:100%"></div></div>
+                                </div>
+                                <div class="checklist">
+                                    <div class="checklist-item completed"><i class="fas fa-check-circle"></i> Research Proposal</div>
+                                    <div class="checklist-item completed"><i class="fas fa-check-circle"></i> CV/Resume</div>
+                                    <div class="checklist-item completed"><i class="fas fa-check-circle"></i> Reference Letters</div>
+                                    <div class="checklist-item completed"><i class="fas fa-check-circle"></i> Transcripts</div>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn-card edit"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn-card view"><i class="fas fa-eye"></i> View Details</button>
+                                <button class="btn-card reminder"><i class="fas fa-envelope"></i> Track Status</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Card 3: Draft -->
+                        <div class="application-card">
+                            <div class="card-header">
+                                <div class="card-title-group">
+                                    <h3>Harvard University - Data Science</h3>
+                                    <div class="card-badges">
+                                        <span class="badge university"><i class="fas fa-university"></i> University</span>
+                                        <span class="badge" style="background:#fee2e2;color:#dc2626;"><i class="fas fa-flag"></i> USA</span>
+                                    </div>
+                                </div>
+                                <span class="status-badge draft"><i class="fas fa-file-alt"></i> Draft</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="details-grid">
+                                    <div class="detail-item"><span class="detail-label">Program</span><span class="detail-value">Master in Data Science</span></div>
+                                    <div class="detail-item"><span class="detail-label">Deadline</span><span class="detail-value urgent">Feb 28, 2025</span></div>
+                                    <div class="detail-item"><span class="detail-label">Fee</span><span class="detail-value">USD $105</span></div>
+                                </div>
+                                <div class="progress-section">
+                                    <div class="progress-header"><span>Progress: 25%</span><span>1 of 4 steps complete</span></div>
+                                    <div class="progress-bar"><div class="progress-fill low" style="width:25%"></div></div>
+                                </div>
+                                <div class="checklist">
+                                    <div class="checklist-item completed"><i class="fas fa-check-circle"></i> Application Form</div>
+                                    <div class="checklist-item pending"><i class="fas fa-clock"></i> Statement of Purpose</div>
+                                    <div class="checklist-item pending"><i class="fas fa-clock"></i> Transcripts</div>
+                                    <div class="checklist-item pending"><i class="fas fa-clock"></i> GRE Scores</div>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn-card edit"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn-card view"><i class="fas fa-eye"></i> View Details</button>
+                                <button class="btn-card reminder" style="color: var(--danger);"><i class="fas fa-fire"></i> Priority</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <!-- Upcoming Deadlines -->
+                    <div class="sidebar-widget">
+                        <div class="widget-header"><h3><i class="fas fa-calendar-alt"></i> Upcoming Deadlines</h3></div>
+                        <div class="widget-content">
+                            <div class="deadline-list">
+                                <div class="deadline-item urgent">
+                                    <div class="deadline-date"><span class="day">28</span><span class="month">Feb</span></div>
+                                    <div class="deadline-info"><h4>Harvard University</h4><p>Application Deadline</p></div>
+                                </div>
+                                <div class="deadline-item warning">
+                                    <div class="deadline-date"><span class="day">15</span><span class="month">Mar</span></div>
+                                    <div class="deadline-info"><h4>University of Toronto</h4><p>Application Deadline</p></div>
+                                </div>
+                                <div class="deadline-item normal">
+                                    <div class="deadline-date"><span class="day">01</span><span class="month">Apr</span></div>
+                                    <div class="deadline-info"><h4>Vanier Scholarship</h4><p>Results Expected</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Tips -->
+                    <div class="sidebar-widget">
+                        <div class="widget-header"><h3><i class="fas fa-lightbulb"></i> Quick Tips</h3></div>
+                        <div class="widget-content">
+                            <div class="tips-list">
+                                <div class="tip-item">
+                                    <div class="tip-icon"></div>
+                                    <div class="tip-text">Keep all documents organized in one place</div>
+                                </div>
+                                <div class="tip-item">
+                                    <div class="tip-icon"><i class="fas fa-star"></i>°</div>
+                                    <div class="tip-text">Submit 2-3 days before the deadline</div>
+                                </div>
+                                <div class="tip-item">
+                                    <div class="tip-icon"></div>
+                                    <div class="tip-text">Track status and respond promptly</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="modern-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand"><h3>EduBridge BD</h3><p>Your trusted partner for study abroad success.</p></div>
+                <div class="footer-column"><h4>Tools</h4><ul><li><a href="application-tracker.html">Application Tracker</a></li><li><a href="scholarship-finder.html">Scholarship Finder</a></li></ul></div>
+                <div class="footer-column"><h4>Destinations</h4><ul><li><a href="study-in-usa.html">United States</a></li><li><a href="study-in-uk.html">United Kingdom</a></li><li><a href="study-in-canada.html">Canada</a></li><li><a href="study-in-australia.html">Australia</a></li></ul></div>
+                <div class="footer-column"><h4>Support</h4><ul><li><a href="contact.html">Contact Us</a></li><li><a href="about.html">About</a></li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2025 EduBridge Bangladesh. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/idp-simple.js"></script>
+    <script src="../assets/js/header-manager.js?v=1.1"></script>
+    <script>
+        // Globe Animation
+        function initGlobe() {
+            const container = document.getElementById('globeCanvas');
+            if (!container || typeof THREE === 'undefined') return;
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+            const geometry = new THREE.SphereGeometry(5, 64, 64);
+            const material = new THREE.MeshBasicMaterial({ color: 0x6366f1, wireframe: true, transparent: true, opacity: 0.15 });
+            const globe = new THREE.Mesh(geometry, material);
+            scene.add(globe);
+            camera.position.z = 12;
+            function animate() { requestAnimationFrame(animate); globe.rotation.y += 0.002; globe.rotation.x += 0.0005; renderer.render(scene, camera); }
+            animate();
+            window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+        }
+
+        function initHeroAnimations() {
+            document.querySelectorAll('.globe-hero-animate').forEach((el, i) => setTimeout(() => el.classList.add('visible'), i * 100));
+            setTimeout(animateStats, 500);
+        }
+
+        function animateStats() {
+            document.querySelectorAll('.globe-stat-number').forEach(stat => {
+                const target = parseInt(stat.dataset.target);
+                const suffix = stat.dataset.suffix || '';
+                let current = 0;
+                const increment = Math.max(target / 30, 1);
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) { current = target; clearInterval(timer); }
+                    stat.textContent = Math.floor(current) + suffix;
+                }, 50);
+            });
+        }
+
+        // Application Functions
+        function addNewApplication() {
+            alert('Add New Application modal would open here');
+        }
+
+        // Filter functionality
+        document.getElementById('statusFilter').addEventListener('change', filterApplications);
+        document.getElementById('typeFilter').addEventListener('change', filterApplications);
+
+        function filterApplications() {
+            // Placeholder filter logic
+            console.log('Filtering applications...');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initGlobe();
+            initHeroAnimations();
+        });
+    </script>
+    <script src="../assets/js/chatbot.js?v=4.0"></script>
+</body>
+</html>
+
+
+
+
+

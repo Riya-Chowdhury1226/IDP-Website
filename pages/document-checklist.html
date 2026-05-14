@@ -1,0 +1,2819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Checklist Generator | EduBridge BD 2026</title>
+    <meta name="description" content="AI-powered document checklist generator. Get a personalized, country-specific checklist for your study abroad application in 2026.">
+    <meta name="keywords" content="study abroad documents, visa checklist, university application documents, student visa requirements">
+    <meta name="author" content="EduBridge Bangladesh">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Document Checklist Generator | EduBridge BD">
+    <meta property="og:description" content="Generate your personalized study abroad document checklist">
+    <meta property="og:type" content="website">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Flag Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/idp-style.css">
+    <link rel="stylesheet" href="../assets/css/new-features.css">
+    
+    <!-- Three.js for Globe -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <style>
+        /* ============================================
+           2026 DOCUMENT CHECKLIST - PREMIUM STYLES
+           ============================================ */
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --danger: #ef4444;
+            --info: #0ea5e9;
+            --bg-soft: #f8fafc;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --glass-surface: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --card-shadow-hover: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+            --radius-sm: 12px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(ellipse at 0% 0%, rgba(99,102,241,0.08) 0px, transparent 50%),
+                        radial-gradient(ellipse at 100% 0%, rgba(139,92,246,0.08) 0px, transparent 50%),
+                        radial-gradient(ellipse at 50% 100%, rgba(14,165,233,0.06) 0px, transparent 50%),
+                        #f8fafc;
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           GLOBE HERO SECTION
+           ============================================ */
+        .globe-hero {
+            position: relative !important;
+            width: 100% !important;
+            min-height: 100vh !important;
+            overflow: hidden !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            background: #ECF4E5 !important;
+        }
+
+        .globe-hero::before {
+            content: '' !important;
+            position: absolute !important;
+            inset: 0 !important;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(0,0,0,0.02) 0%, transparent 40%),
+                radial-gradient(circle at 70% 60%, rgba(0,0,0,0.02) 0%, transparent 40%) !important;
+            pointer-events: none !important;
+        }
+
+        .globe-hero-overlay {
+            position: absolute !important;
+            inset: 0 !important;
+            background: radial-gradient(ellipse at center, transparent 30%, rgba(236,244,229,0.5) 100%) !important;
+            pointer-events: none !important;
+            z-index: 1 !important;
+        }
+
+        .globe-canvas-container {
+            position: absolute !important;
+            inset: 0 !important;
+            z-index: 0 !important;
+            pointer-events: none !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        /* Globe Hero Content */
+        .globe-hero-content {
+            position: relative !important;
+            z-index: 10 !important;
+            text-align: center !important;
+            max-width: 900px !important;
+            padding: 2rem !important;
+            color: #0F172A !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        /* Badge - Gray pill style */
+        .globe-hero-badge {
+            display: inline-flex !important;
+            visibility: visible !important;
+            align-items: center !important;
+            gap: 0.75rem !important;
+            padding: 0.75rem 1.5rem !important;
+            background: rgba(0, 0, 0, 0.08) !important;
+            backdrop-filter: blur(10px) !important;
+            -webkit-backdrop-filter: blur(10px) !important;
+            border: 1px solid rgba(0, 0, 0, 0.1) !important;
+            border-radius: 100px !important;
+            margin-bottom: 2rem !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
+        }
+
+        .globe-hero-badge .badge-dot {
+            width: 6px !important;
+            height: 6px !important;
+            background: #6B7280 !important;
+            border-radius: 50% !important;
+            animation: pulse-dot 2s ease-in-out infinite !important;
+        }
+
+        .globe-hero-badge span {
+            font-size: 0.8rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.12em !important;
+            text-transform: uppercase !important;
+            color: #374151 !important;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        /* Title - Elegant Typography */
+        .globe-hero-title {
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important;
+            margin-bottom: 1.5rem !important;
+        }
+
+        .globe-hero-title .subtitle {
+            display: block !important;
+            visibility: visible !important;
+            font-size: clamp(1.75rem, 5vw, 3rem) !important;
+            font-weight: 300 !important;
+            color: #6B7280 !important;
+            margin-bottom: 0.25rem !important;
+            font-style: italic !important;
+            letter-spacing: -0.02em !important;
+        }
+
+        .globe-hero-title .main-title {
+            display: block !important;
+            font-size: clamp(2.75rem, 9vw, 5.5rem) !important;
+            font-weight: 900 !important;
+            line-height: 1 !important;
+            position: relative !important;
+            letter-spacing: -0.03em !important;
+            color: #0F172A !important;
+        }
+
+        .globe-hero-title .main-title span {
+            color: #0F172A !important;
+            -webkit-text-fill-color: #0F172A !important;
+        }
+
+        .globe-hero-title .title-underline {
+            display: block !important;
+            width: 0 !important;
+            height: 3px !important;
+            background: linear-gradient(90deg, #0F172A, #64748B, transparent) !important;
+            border-radius: 2px !important;
+            margin: 1.25rem auto 0 !important;
+            animation: expand-line 1.5s ease-out 0.8s forwards !important;
+        }
+
+        @keyframes expand-line {
+            to { width: 280px; }
+        }
+
+        /* Description - Clean text */
+        .globe-hero-description {
+            max-width: 650px !important;
+            margin: 0 auto 2rem !important;
+            visibility: visible !important;
+        }
+
+        .globe-hero-description p {
+            font-size: clamp(1rem, 2vw, 1.125rem) !important;
+            line-height: 1.8 !important;
+            color: #374151 !important;
+            margin-bottom: 0.5rem !important;
+            visibility: visible !important;
+        }
+
+        .globe-hero-description .highlight {
+            display: inline !important;
+            background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.08) 60%) !important;
+            padding: 0 0.25rem !important;
+            font-weight: 600 !important;
+            color: #0F172A !important;
+        }
+
+        .globe-hero-description p:last-child {
+            font-size: 0.9375rem !important;
+            color: #94A3B8 !important;
+        }
+
+        /* Stats - Minimal style */
+        .globe-hero-stats {
+            display: flex !important;
+            justify-content: center !important;
+            gap: 2rem !important;
+            margin-bottom: 2.5rem !important;
+            flex-wrap: wrap !important;
+        }
+
+        .globe-stat {
+            text-align: center !important;
+            padding: 1rem 1.25rem !important;
+            background: rgba(255, 255, 255, 0.8) !important;
+            backdrop-filter: blur(10px) !important;
+            border-radius: 12px !important;
+            border: 1px solid rgba(0, 0, 0, 0.05) !important;
+            min-width: 110px !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .globe-stat:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06) !important;
+        }
+
+        .globe-stat-number {
+            display: block !important;
+            font-size: 1.75rem !important;
+            font-weight: 800 !important;
+            color: #0F172A !important;
+            line-height: 1.2 !important;
+        }
+
+        .globe-stat-label {
+            font-size: 0.75rem !important;
+            color: #94A3B8 !important;
+            font-weight: 500 !important;
+            margin-top: 0.25rem !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.05em !important;
+        }
+
+        /* Buttons - Dark primary, White secondary */
+        .globe-hero-actions {
+            display: flex !important;
+            justify-content: center !important;
+            gap: 1rem !important;
+            flex-wrap: wrap !important;
+        }
+
+        .btn-globe-primary {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 0.625rem !important;
+            padding: 1rem 2rem !important;
+            background: #0F172A !important;
+            color: #FFFFFF !important;
+            font-size: 1rem !important;
+            font-weight: 600 !important;
+            border: none !important;
+            border-radius: 12px !important;
+            cursor: pointer !important;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+            overflow: hidden !important;
+            position: relative !important;
+        }
+
+        .btn-globe-primary:hover {
+            background: #1E293B !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+        }
+
+        .btn-globe-primary:hover i {
+            transform: translateX(4px) !important;
+        }
+
+        .btn-globe-primary i {
+            transition: transform 0.3s ease !important;
+        }
+
+        .btn-globe-secondary {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 0.625rem !important;
+            padding: 1rem 2rem !important;
+            background: #FFFFFF !important;
+            color: #0F172A !important;
+            font-size: 1rem !important;
+            font-weight: 600 !important;
+            border: 1px solid rgba(0, 0, 0, 0.1) !important;
+            border-radius: 12px !important;
+            cursor: pointer !important;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
+        }
+
+        .btn-globe-secondary:hover {
+            background: #F8FAFC !important;
+            border-color: rgba(0, 0, 0, 0.15) !important;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        /* Scroll Indicator */
+        .globe-scroll-indicator {
+            position: absolute !important;
+            bottom: 2rem !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            gap: 0.5rem !important;
+            z-index: 10 !important;
+        }
+
+        .scroll-mouse {
+            width: 24px !important;
+            height: 38px !important;
+            border: 2px solid rgba(0, 0, 0, 0.2) !important;
+            border-radius: 12px !important;
+            position: relative !important;
+        }
+
+        .scroll-wheel {
+            position: absolute !important;
+            top: 6px !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            width: 4px !important;
+            height: 8px !important;
+            background: rgba(0, 0, 0, 0.3) !important;
+            border-radius: 2px !important;
+            animation: scroll-wheel 2s ease-in-out infinite !important;
+        }
+
+        @keyframes scroll-wheel {
+            0%, 100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            50% { opacity: 0.5; transform: translateX(-50%) translateY(10px); }
+        }
+
+        .globe-scroll-indicator span {
+            font-size: 0.75rem !important;
+            color: rgba(0, 0, 0, 0.4) !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.1em !important;
+        }
+
+        /* Animation classes */
+        .globe-hero-animate {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            animation: fadeInUp 0.8s ease-out !important;
+        }
+
+        .delay-1 { animation-delay: 0.2s !important; }
+        .delay-2 { animation-delay: 0.4s !important; }
+        .delay-3 { animation-delay: 0.6s !important; }
+        .delay-4 { animation-delay: 0.8s !important; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================
+           MAIN CONTENT
+           ============================================ */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+            background: transparent !important;
+        }
+
+        .breadcrumb {
+            display: none;
+        }
+
+        /* ============================================
+           WIZARD STEPPER
+           ============================================ */
+        .wizard-container { max-width: 900px; margin: 0 auto; }
+
+        .wizard-stepper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0;
+            margin-bottom: 48px;
+            padding: 20px;
+            background: var(--glass-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+        }
+
+        .wizard-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .step-indicator {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            background: #e2e8f0;
+            color: var(--text-muted);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-indicator i { font-size: 18px; }
+
+        .wizard-step.active .step-indicator {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2), 0 8px 20px rgba(99, 102, 241, 0.3);
+            transform: scale(1.1);
+        }
+
+        .wizard-step.completed .step-indicator {
+            background: var(--success);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .step-info { display: flex; flex-direction: column; }
+
+        .step-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .step-sublabel {
+            font-size: 12px;
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+
+        .wizard-step.active .step-label { color: var(--primary); }
+        .wizard-step.completed .step-label { color: var(--success); }
+
+        .step-connector {
+            width: 80px;
+            height: 3px;
+            background: #e2e8f0;
+            margin: 0 16px;
+            border-radius: 2px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-connector::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+            transition: width 0.4s ease;
+        }
+
+        .step-connector.active::after { width: 100%; }
+
+        .step-connector.completed::after {
+            width: 100%;
+            background: var(--success);
+        }
+
+        /* ============================================
+           WIZARD PANELS
+           ============================================ */
+        .wizard-panel {
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .wizard-panel.active { display: block; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-card {
+            background: var(--glass-surface);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--card-shadow);
+        }
+
+        .panel-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .panel-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0 0 8px;
+        }
+
+        .panel-header p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .option-card {
+            padding: 28px 20px;
+            border-radius: var(--radius-md);
+            border: 2px solid rgba(0, 0, 0, 0.06);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-align: center;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .option-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px rgba(99, 102, 241, 0.2);
+        }
+
+        .option-card:hover .country-flag,
+        .option-card:hover .program-icon {
+            transform: scale(1.1);
+        }
+
+        .option-card:hover::before { transform: scaleX(1); }
+
+        .option-card.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.04);
+        }
+
+        .option-card.selected::before { transform: scaleX(1); }
+
+        .option-card.selected::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 24px;
+            height: 24px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .option-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        /* Country Flag Styles */
+        .country-flag {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .country-flag .fi {
+            font-size: 48px;
+            border-radius: 50%;
+        }
+
+        .country-flag.usa { background: linear-gradient(135deg, #002868, #bf0a30); }
+        .country-flag.uk { background: linear-gradient(135deg, #012169, #C8102E); }
+        .country-flag.canada { background: linear-gradient(135deg, #FF0000, #FFFFFF); }
+        .country-flag.australia { background: linear-gradient(135deg, #00008B, #FF0000); }
+
+        .country-code {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        .option-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .option-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .option-badge {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 14px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 20px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        /* Program Icon Styles */
+        .program-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .program-icon.bachelor {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        }
+
+        .program-icon.master {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .program-icon.phd {
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+        }
+
+        .program-icon.mba {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+
+        .panel-actions {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-secondary);
+            border: 2px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        /* ============================================
+           CHECKLIST RESULTS
+           ============================================ */
+        .checklist-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .checklist-title-area h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 4px;
+        }
+
+        .checklist-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .meta-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 20px;
+        }
+
+        /* Sticky Progress Bar */
+        .sticky-progress {
+            position: sticky;
+            top: 72px;
+            z-index: 100;
+            background: white;
+            padding: 12px 20px;
+            margin: -20px -24px 24px;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            display: none;
+        }
+
+        .sticky-progress.visible {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sticky-progress-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sticky-progress-bar {
+            width: 200px;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .sticky-progress-fill {
+            height: 100%;
+            background: var(--primary-gradient);
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
+        .sticky-progress-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .sticky-progress-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+        }
+
+        .sticky-progress-stats span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sticky-progress-stats .done { color: var(--success); }
+        .sticky-progress-stats .pending { color: var(--warning); }
+        .sticky-progress-stats .missing { color: var(--danger); }
+
+        .progress-card {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 24px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.06), rgba(139, 92, 246, 0.03));
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(99, 102, 241, 0.12);
+            margin-bottom: 24px;
+        }
+
+        .progress-ring-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .progress-ring { transform: rotate(-90deg); }
+
+        .progress-ring-bg {
+            fill: none;
+            stroke: #e2e8f0;
+            stroke-width: 8;
+        }
+
+        .progress-ring-fill {
+            fill: none;
+            stroke: url(#progressGradient);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 251.2;
+            stroke-dashoffset: 251.2;
+            transition: stroke-dashoffset 0.8s ease;
+        }
+
+        .progress-percentage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .progress-info { flex: 1; }
+
+        .progress-info h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0 0 8px;
+        }
+
+        .progress-info p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin: 0 0 12px;
+        }
+
+        .progress-stats {
+            display: flex;
+            gap: 24px;
+        }
+
+        .progress-stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .progress-stat i {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .progress-stat.completed i {
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .progress-stat.pending i {
+            background: var(--warning-light);
+            color: var(--warning);
+        }
+
+        .progress-stat span {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .checklist-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            margin-bottom: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .checklist-section.recommended {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .checklist-section.recommended .section-header {
+            background: rgba(99, 102, 241, 0.06);
+        }
+
+        .checklist-section.collapsed .section-items {
+            display: none;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: rgba(248, 250, 252, 0.6);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .section-header:hover { background: rgba(99, 102, 241, 0.05); }
+
+        .section-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .section-header .section-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .section-header .toggle-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            background: rgba(0,0,0,0.04);
+            transition: transform 0.25s ease;
+        }
+
+        .checklist-section.collapsed .toggle-icon {
+            transform: rotate(-90deg);
+        }
+
+        .section-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-badge {
+            padding: 4px 10px;
+            background: rgba(99, 102, 241, 0.08);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 6px;
+        }
+
+        .section-badge.recommended-badge {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .section-items {
+            padding: 8px 12px 12px;
+            animation: expandSection 0.25s ease;
+        }
+
+        @keyframes expandSection {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 16px;
+            background: white;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(0,0,0,0.04);
+            margin-bottom: 8px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .checklist-item:last-child { margin-bottom: 0; }
+
+        .checklist-item:hover {
+            background: rgba(99, 102, 241, 0.03);
+            border-color: rgba(99, 102, 241, 0.12);
+            transform: translateX(4px);
+        }
+
+        .checklist-item.checked {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.04), rgba(16, 185, 129, 0.08));
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .checklist-item.checked:hover {
+            transform: none;
+        }
+
+        .check-box {
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            border: 2px solid #d1d5db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .check-box:hover {
+            border-color: var(--primary);
+        }
+
+        .check-box i {
+            font-size: 11px;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.2s;
+        }
+
+        .checklist-item.checked .check-box {
+            background: var(--success);
+            border-color: var(--success);
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Info tooltip */
+        .item-info-btn {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.04);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: var(--text-muted);
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .item-info-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .item-tooltip {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            right: 16px;
+            background: #1e293b;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.5;
+            max-width: 260px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(4px);
+            transition: all 0.2s ease;
+            z-index: 50;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .item-tooltip::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            right: 20px;
+            width: 12px;
+            height: 12px;
+            background: #1e293b;
+            transform: rotate(45deg);
+        }
+
+        .checklist-item:hover .item-tooltip,
+        .item-info-btn:focus + .item-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .checklist-item.checked .check-box i {
+            opacity: 1;
+            transform: scale(1);
+            color: white;
+        }
+
+        .item-content { flex: 1; }
+
+        .item-content h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0 0 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .checklist-item.checked .item-content h4 {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .item-content p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .required-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .required-badge.required {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .required-badge.optional {
+            background: #fefce8;
+            color: #ca8a04;
+            border: 1px solid #fef08a;
+        }
+
+        .required-badge.completed {
+            background: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+        }
+
+        .tips-card {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-top: 32px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .tips-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(245, 158, 11, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .tips-content h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #92400e;
+            margin: 0 0 8px;
+        }
+
+        .tips-content p {
+            font-size: 14px;
+            color: #b45309;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 32px;
+            padding: 24px;
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(0,0,0,0.06);
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .action-btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+        }
+
+        .action-btn-primary:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+        }
+
+        .action-btn-secondary {
+            background: white;
+            color: var(--text-secondary);
+            border: 2px solid rgba(0,0,0,0.08);
+        }
+
+        .action-btn-secondary:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .action-btn-tertiary {
+            background: transparent;
+            color: var(--text-muted);
+            padding: 14px 20px;
+        }
+
+        .action-btn-tertiary:hover {
+            color: var(--danger);
+        }
+
+        /* Loading state */
+        .action-btn.loading {
+            pointer-events: none;
+            position: relative;
+        }
+
+        .action-btn.loading::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            border: 2px solid currentColor;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-left: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Success state */
+        .action-btn.success {
+            background: var(--success);
+            color: white;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background: #0f172a;
+            color: white;
+            padding: 64px 0 24px;
+            margin-top: 80px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0 0 12px;
+        }
+
+        .footer-brand p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0 0 20px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-socials a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.2s;
+        }
+
+        .footer-socials a:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .footer-column h4 {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 20px;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column ul li { margin-bottom: 12px; }
+
+        .footer-column ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-column ul li a:hover { color: white; }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-bottom p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: white; }
+
+        /* ============================================
+           TOAST NOTIFICATIONS
+           ============================================ */
+        .toast-notification {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #1e293b;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
+
+        .toast-notification.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast-notification.toast-success i { color: #4ade80; }
+        .toast-notification.toast-error i { color: #f87171; }
+        .toast-notification.toast-info i { color: #60a5fa; }
+
+        /* ============================================
+           MODERN MODAL
+           ============================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-container {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .modal-icon i {
+            font-size: 28px;
+            color: #d97706;
+        }
+
+        .modal-icon.danger {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+        }
+
+        .modal-icon.danger i {
+            color: #dc2626;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .modal-message {
+            font-size: 1rem;
+            color: #64748b;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            min-width: 120px;
+        }
+
+        .modal-btn-cancel {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .modal-btn-cancel:hover {
+            background: #e2e8f0;
+        }
+
+        .modal-btn-confirm {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.3);
+        }
+
+        .modal-btn-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+        }
+
+        @media (max-width: 480px) {
+            .modal-container {
+                padding: 24px;
+            }
+            .modal-actions {
+                flex-direction: column;
+            }
+            .modal-btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .toast-notification {
+                bottom: 100px;
+                left: 16px;
+                right: 16px;
+                transform: translateX(0) translateY(20px);
+            }
+            .toast-notification.visible {
+                transform: translateX(0) translateY(0);
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 900px) {
+            .nav-menu { display: none; }
+            .mobile-toggle { display: flex; }
+        }
+
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .main-content { padding: 20px 16px 100px; }
+
+            .globe-hero {
+                min-height: auto !important;
+                padding: 100px 20px 60px !important;
+            }
+
+            .globe-hero-title .subtitle { font-size: 1.5rem !important; }
+            .globe-hero-title .main-title { font-size: 2.25rem !important; }
+            .globe-hero-title .title-underline { width: 150px !important; }
+            .globe-hero-description p { font-size: 14px !important; }
+
+            .globe-hero-actions { flex-direction: column; gap: 12px; }
+            .btn-globe-primary, .btn-globe-secondary { width: 100%; justify-content: center; padding: 14px 20px !important; }
+
+            .globe-hero-stats { gap: 12px !important; }
+            .globe-stat { min-width: 100px !important; padding: 12px 16px !important; }
+            .globe-stat-number { font-size: 1.25rem !important; }
+            .globe-stat-label { font-size: 9px !important; }
+            
+            .globe-scroll-indicator { display: none !important; }
+
+            .option-grid { grid-template-columns: 1fr; gap: 12px; }
+            .option-card { padding: 20px 16px; }
+
+            .wizard-stepper {
+                flex-direction: column;
+                gap: 12px;
+                padding: 16px;
+            }
+
+            .step-connector {
+                width: 3px;
+                height: 24px;
+                margin: 0;
+            }
+
+            .wizard-step {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .panel-card { padding: 20px 16px; }
+
+            .progress-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 16px;
+                gap: 16px;
+            }
+
+            .progress-stats { justify-content: center; flex-wrap: wrap; }
+
+            .section-header { padding: 14px 16px; }
+            .section-items { padding: 8px; }
+
+            .checklist-item {
+                padding: 14px 12px;
+                gap: 12px;
+            }
+
+            .check-box {
+                width: 32px;
+                height: 32px;
+                border-radius: 10px;
+            }
+
+            .item-content h4 { font-size: 14px; }
+            .item-content p { font-size: 12px; }
+
+            .action-bar {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                margin: 0;
+                padding: 16px;
+                border-radius: 0;
+                border-top: 1px solid rgba(0,0,0,0.08);
+                background: white;
+                box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+                z-index: 100;
+                flex-direction: row;
+                gap: 8px;
+            }
+
+            .action-btn {
+                flex: 1;
+                justify-content: center;
+                padding: 12px 16px;
+                font-size: 13px;
+            }
+
+            .action-btn-tertiary { display: none; }
+
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer { margin-top: 40px; }
+
+            .sticky-progress { display: none !important; }
+        }
+
+        @media (max-width: 480px) {
+            .page-header .subtitle { font-size: 13px; }
+            .stats-bar { flex-wrap: nowrap; justify-content: space-between; }
+            .stat-item { flex: 1; min-width: auto; padding: 8px 10px; }
+            .stat-item .stat-value { font-size: 16px; }
+            .stat-item .stat-label { font-size: 9px; }
+        }
+
+        @media print {
+            .navbar, .footer, .action-bar, .wizard-stepper, .breadcrumb, .tips-card { display: none !important; }
+            body { background: white !important; }
+            .main-content { padding: 0; }
+            .checklist-section { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-brand">
+            <a href="../index.html" style="display: flex; align-items: center; text-decoration: none; cursor: pointer;">
+                <div class="logo-icon">
+                    <img src="../assets/images/logo.png" alt="EduBridge Bangladesh Logo" class="logo-image" style="width:90px;height:90px;">
+                </div>
+                <div class="brand-text">
+                    <span class="logo" style="font-size:2rem;font-weight:800;color:#005A9C;">EduBridge BD</span>
+                    <span class="tagline" style="font-size:1rem;color:#6C757D;">Bridge to Global Education</span>
+                </div>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="study-abroad-steps.html" class="nav-link">Study abroad steps</a></li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link">Study destinations <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="study-in-usa.html"><i class="fas fa-flag-usa"></i> Study in USA</a>
+                    <a href="study-in-uk.html"><i class="fas fa-flag"></i> Study in UK</a>
+                    <a href="study-in-canada.html"><i class="fas fa-leaf"></i> Study in Canada</a>
+                    <a href="study-in-australia.html"><i class="fas fa-globe-oceania"></i> Study in Australia</a>
+                    <a href="destinations.html"><i class="fas fa-globe"></i> All Destinations</a>
+                </div>
+            </li>
+            <li><a href="find-courses.html" class="nav-link"><i class="fas fa-search"></i> Find a course</a></li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link">IELTS <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="what-is-ielts.html"><i class="fas fa-question-circle"></i> What is IELTS?</a>
+                    <a href="why-edubridge-ielts.html"><i class="fas fa-star"></i> Why EduBridge IELTS?</a>
+                    <a href="ielts-preparation.html"><i class="fas fa-graduation-cap"></i> IELTS Preparation</a>
+                </div>
+            </li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link active">Student Essentials <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu mega-dropdown student-essentials">
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-bullseye"></i> Planning Tools</h4>
+                        <a href="document-checklist.html"><i class="fas fa-clipboard-list"></i> Document Checklist</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-money-bill-wave"></i> Funding & Scholarships</h4>
+                        <a href="scholarship-finder.html"><i class="fas fa-search-dollar"></i> Scholarship Finder</a>
+                        <a href="application-tracker.html"><i class="fas fa-tasks"></i> Application Tracker</a>
+                        <a href="scholarships.html"><i class="fas fa-graduation-cap"></i> All Scholarships</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-university"></i> University Selection</h4>
+                        <a href="university-matcher.html"><i class="fas fa-university"></i> University Matcher</a>
+                        <a href="find-courses.html"><i class="fas fa-search"></i> Find Courses</a>
+                    </div>
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-robot"></i> Smart Assistance</h4>
+                        </div>
+                </div>
+            </li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <button class="btn-secondary" onclick="openWishlist()" title="Wishlist">
+                <i class="fas fa-heart"></i> <span class="wishlist-count">0</span>
+            </button>
+            <button class="btn-secondary" onclick="openLogin()" title="Login">
+                <i class="fas fa-user-circle"></i> Login
+            </button>
+            <button class="btn-primary" onclick="openSignup()" title="Get Started">
+                <i class="fas fa-rocket"></i> GET STARTED
+            </button>
+            
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Globe Hero Section -->
+    <section class="globe-hero">
+        <div class="globe-hero-overlay"></div>
+        <div class="globe-canvas-container" id="globeCanvas"></div>
+        
+        <div class="globe-hero-content">
+            <div class="globe-hero-badge globe-hero-animate">
+                <span class="badge-dot"></span>
+                <span>Smart Document Tool</span>
+                <span class="badge-dot"></span>
+            </div>
+            
+            <div class="globe-hero-title globe-hero-animate delay-1">
+                <span class="subtitle">Discover</span>
+                <span class="main-title"><span>Document Checklist</span></span>
+                <span class="title-underline"></span>
+            </div>
+            
+            <div class="globe-hero-description globe-hero-animate delay-2">
+                <p>The <span class="highlight">Personalized Document Checklist</span> Generator</p>
+                <p>Your gateway to organized, stress-free study abroad applications.</p>
+            </div>
+            
+            <div class="globe-hero-stats globe-hero-animate delay-3">
+                <div class="globe-stat"><span class="globe-stat-number">15K+</span><span class="globe-stat-label">Students Helped</span></div>
+                <div class="globe-stat"><span class="globe-stat-number">50+</span><span class="globe-stat-label">Documents</span></div>
+                <div class="globe-stat"><span class="globe-stat-number">4</span><span class="globe-stat-label">Countries</span></div>
+                <div class="globe-stat"><span class="globe-stat-number">99%</span><span class="globe-stat-label">Accuracy</span></div>
+            </div>
+            
+            <div class="globe-hero-actions globe-hero-animate delay-4">
+                <button class="btn-globe-primary" onclick="scrollToWizard()">
+                    Get Started <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn-globe-secondary" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">
+                    <i class="fas fa-info-circle"></i> Learn More
+                </button>
+            </div>
+        </div>
+        
+        <div class="globe-scroll-indicator"><div class="scroll-mouse"><div class="scroll-wheel"></div></div><span>Scroll</span></div>
+    </section>
+
+<!-- Main Content -->
+<main class="main-content" role="main">
+    <!-- Wizard Container -->
+    <div class="wizard-container">
+        <!-- Wizard Stepper -->
+        <div class="wizard-stepper" role="navigation" aria-label="Progress steps">
+            <div class="wizard-step active" data-step="1">
+                <div class="step-indicator" aria-current="step">1</div>
+                <div class="step-info">
+                    <span class="step-label">Select Country</span>
+                    <span class="step-sublabel">Destination</span>
+                </div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="wizard-step" data-step="2">
+                <div class="step-indicator">2</div>
+                <div class="step-info">
+                    <span class="step-label">Program Level</span>
+                    <span class="step-sublabel">Degree type</span>
+                </div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="wizard-step" data-step="3">
+                <div class="step-indicator">3</div>
+                <div class="step-info">
+                    <span class="step-label">Your Checklist</span>
+                    <span class="step-sublabel">Track progress</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 1: Country Selection -->
+        <div class="wizard-panel active" id="step1" role="tabpanel">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2><i class="fas fa-globe-americas" style="color: var(--primary); margin-right: 8px;"></i> Select Your Destination Country</h2>
+                    <p>Each country has specific document requirements and visa processes</p>
+                </div>
+
+                <div class="option-grid" id="countryOptions" role="radiogroup" aria-label="Country selection">
+                    <div class="option-card" onclick="selectCountry('usa', this)" role="radio" aria-checked="false" tabindex="0">
+                        <div class="country-flag usa">
+                            <span class="fi fi-us fis"></span>
+                        </div>
+                        <div class="option-title">United States</div>
+                        <div class="option-desc">F-1 Student Visa</div>
+                        <div class="option-badge"><i class="fas fa-star"></i> Most Popular</div>
+                    </div>
+                    <div class="option-card" onclick="selectCountry('uk', this)" role="radio" aria-checked="false" tabindex="0">
+                        <div class="country-flag uk">
+                            <span class="fi fi-gb fis"></span>
+                        </div>
+                        <div class="option-title">United Kingdom</div>
+                        <div class="option-desc">Student Visa (Tier 4)</div>
+                        <div class="option-badge"><i class="fas fa-bolt"></i> Fast Processing</div>
+                    </div>
+                    <div class="option-card" onclick="selectCountry('canada', this)" role="radio" aria-checked="false" tabindex="0">
+                        <div class="country-flag canada">
+                            <span class="fi fi-ca fis"></span>
+                        </div>
+                        <div class="option-title">Canada</div>
+                        <div class="option-desc">Study Permit</div>
+                        <div class="option-badge"><i class="fas fa-briefcase"></i> Work Permit</div>
+                    </div>
+                    <div class="option-card" onclick="selectCountry('australia', this)" role="radio" aria-checked="false" tabindex="0">
+                        <div class="country-flag australia">
+                            <span class="fi fi-au fis"></span>
+                        </div>
+                        <div class="option-title">Australia</div>
+                        <div class="option-desc">Subclass 500 Visa</div>
+                        <div class="option-badge"><i class="fas fa-user-graduate"></i> Post-Study Work</div>
+                    </div>
+                </div>
+
+                <div class="panel-actions">
+                    <button class="btn btn-primary" onclick="goToStep(2)" id="nextBtn1" disabled>
+                        Continue to Program Selection
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Program Selection -->
+        <div class="wizard-panel" id="step2" role="tabpanel">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2><i class="fas fa-graduation-cap" style="color: var(--primary); margin-right: 8px;"></i> Select Your Program Level</h2>
+                    <p>Document requirements vary significantly by program type</p>
+                </div>
+
+                <div class="option-grid" id="programOptions" role="radiogroup" aria-label="Program selection">
+                    <div class="option-card" onclick="selectProgram('bachelor', this)" role="radio" aria-checked="false" tabindex="0">
+                        <div class="program-icon bachelor">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="option-title">Bachelor's Degree</div>
+                        <div class="option-desc">3-4 year undergraduate programs</div>
+                        <div class="option-badge"><i class="fas fa-clock"></i> 3-4 Years</div>
+                    </div>
+                    <div class="option-card" onclick="selectProgram('master', this)" role="radio" aria-checked="false" tabindex="0">
+                        <div class="program-icon master">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="option-title">Master's Degree</div>
+                        <div class="option-desc">1-2 year postgraduate programs</div>
+                        <div class="option-badge"><i class="fas fa-clock"></i> 1-2 Years</div>
+                    </div>
+                    <div class="option-card" onclick="selectProgram('phd', this)" role="radio" aria-checked="false" tabindex="0">
+                        <div class="program-icon phd">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <div class="option-title">PhD / Doctoral</div>
+                        <div class="option-desc">Research degree programs</div>
+                        <div class="option-badge"><i class="fas fa-clock"></i> 3-5 Years</div>
+                    </div>
+                    <div class="option-card" onclick="selectProgram('mba', this)" role="radio" aria-checked="false" tabindex="0">
+                        <div class="program-icon mba">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="option-title">MBA</div>
+                        <div class="option-desc">Business administration programs</div>
+                        <div class="option-badge"><i class="fas fa-clock"></i> 1-2 Years</div>
+                    </div>
+                </div>
+
+                <div class="panel-actions">
+                    <button class="btn btn-secondary" onclick="goToStep(1)">Back</button>
+                    <button class="btn btn-primary" onclick="generateChecklist()" id="nextBtn2" disabled>
+                        Generate My Checklist
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Generated Checklist -->
+        <div class="wizard-panel" id="step3" role="tabpanel">
+            <div class="checklist-header">
+                <div class="checklist-title-area">
+                    <h3 id="checklistTitle">Your Personalized Document Checklist</h3>
+                    <div class="checklist-meta" id="checklistMeta"></div>
+                </div>
+            </div>
+
+            <!-- SVG Gradient Definition -->
+            <svg width="0" height="0">
+                <defs>
+                    <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#6366f1"/>
+                        <stop offset="50%" style="stop-color:#8b5cf6"/>
+                        <stop offset="100%" style="stop-color:#d946ef"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+
+            <!-- Progress Card -->
+            <div class="progress-card">
+                <div class="progress-ring-container">
+                    <svg class="progress-ring" width="100" height="100">
+                        <circle class="progress-ring-bg" cx="50" cy="50" r="40"/>
+                        <circle class="progress-ring-fill" id="progressRing" cx="50" cy="50" r="40"/>
+                    </svg>
+                    <div class="progress-percentage" id="progressPct">0%</div>
+                </div>
+                <div class="progress-info">
+                    <h4>Checklist Progress</h4>
+                    <p id="progressText">Start checking off documents as you gather them</p>
+                    <div class="progress-stats">
+                        <div class="progress-stat completed">
+                            <i class="fas fa-check"></i>
+                            <span id="completedCount">0 completed</span>
+                        </div>
+                        <div class="progress-stat pending">
+                            <i class="fas fa-clock"></i>
+                            <span id="pendingCount">0 remaining</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="checklistContent" role="list"></div>
+
+            <div class="tips-card">
+                <div class="tips-icon"><i class="fas fa-lightbulb"></i></div>
+                <div class="tips-content">
+                    <h4>Pro Tips for Document Preparation</h4>
+                    <p>Start gathering documents at least 3-4 months before your application deadline. Keep both physical and digital copies. Get certified English translations from approved translators. Your progress is saved automatically.</p>
+                </div>
+            </div>
+
+            <!-- Sticky Progress Bar (appears on scroll) -->
+            <div class="sticky-progress" id="stickyProgress">
+                <div class="sticky-progress-info">
+                    <div class="sticky-progress-bar">
+                        <div class="sticky-progress-fill" id="stickyProgressFill" style="width: 0%"></div>
+                    </div>
+                    <span class="sticky-progress-text"><span id="stickyProgressPercent">0</span>% Complete</span>
+                </div>
+                <div class="sticky-progress-stats">
+                    <span class="done"><i class="fas fa-check"></i> <span id="stickyDoneCount">0</span> Done</span>
+                    <span class="pending"><i class="fas fa-clock"></i> <span id="stickyPendingCount">0</span> Pending</span>
+                </div>
+            </div>
+
+            <div class="action-bar" id="actionBar">
+                <button class="action-btn action-btn-primary" onclick="downloadChecklist()" id="downloadBtn" disabled>
+                    <i class="fas fa-download"></i> Download PDF
+                </button>
+                <button class="action-btn action-btn-secondary" onclick="printChecklist()" id="printBtn" disabled>
+                    <i class="fas fa-print"></i> Print Checklist
+                </button>
+                <button class="action-btn action-btn-tertiary" onclick="resetChecklist()">
+                    <i class="fas fa-redo"></i> Start Over
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer" role="contentinfo">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>EduBridge BD</h3>
+                <p>Your trusted partner for study abroad success. We've helped over 15,000 Bangladeshi students achieve their dreams of studying at world-renowned universities.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Destinations</h4>
+                <ul>
+                    <li><a href="study-in-usa.html">United States</a></li>
+                    <li><a href="study-in-uk.html">United Kingdom</a></li>
+                    <li><a href="study-in-canada.html">Canada</a></li>
+                    <li><a href="study-in-australia.html">Australia</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="find-courses.html">Course Selection</a></li>
+                    <li><a href="application-tracker.html">Application Support</a></li>
+                    <li><a href="visa-tracker.html">Visa Assistance</a></li>
+                    <li><a href="ielts-preparation.html">Test Preparation</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Tools</h4>
+                <ul>
+                    <li><a href="scholarship-finder.html">Scholarship Finder</a></li>
+                    <li><a href="university-matcher.html">University Matcher</a></li>
+                    <li><a href="cost-calculator.html">Cost Calculator</a></li>
+                    <li><a href="document-checklist.html">Document Checklist</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Help Center</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 EduBridge Bangladesh. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Confirmation Modal -->
+<div class="modal-overlay" id="confirmModal" onclick="if(event.target === this) closeModal()">
+    <div class="modal-container">
+        <div class="modal-icon danger">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <h3 class="modal-title">Start Over?</h3>
+        <p class="modal-message">This will clear all your progress and selections. You'll need to start fresh from the beginning.</p>
+        <div class="modal-actions">
+            <button class="modal-btn modal-btn-cancel" onclick="closeModal()">Cancel</button>
+            <button class="modal-btn modal-btn-confirm" onclick="confirmReset()">Yes, Start Over</button>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<!-- Chatbot disabled to prevent API rate limiting errors
+<script src="../assets/js/chatbot.js?v=4.0"></script>
+-->
+
+<script>
+    // ============================================
+    // DOCUMENT CHECKLIST - 2026 ENHANCED LOGIC
+    // ============================================
+
+    let selectedCountry = null;
+    let selectedProgram = null;
+    let checkedItems = new Set();
+    const STORAGE_KEY = 'edubridge_checklist_progress';
+    let collapsedSections = new Set();
+
+    // Scroll to wizard section
+    function scrollToWizard() {
+        const wizard = document.querySelector('.wizard-container');
+        if (wizard) {
+            wizard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    // Toggle section collapse
+    function toggleSection(sectionId) {
+        const section = document.getElementById(sectionId);
+        if (!section) return;
+        
+        section.classList.toggle('collapsed');
+        
+        if (section.classList.contains('collapsed')) {
+            collapsedSections.add(sectionId);
+        } else {
+            collapsedSections.delete(sectionId);
+        }
+        
+        // Save collapsed state
+        localStorage.setItem('edubridge_collapsed_sections', JSON.stringify([...collapsedSections]));
+    }
+
+    // Sticky progress bar scroll handler
+    function handleStickyProgress() {
+        const stickyProgress = document.querySelector('.sticky-progress');
+        const progressCard = document.querySelector('.progress-card');
+        
+        if (!stickyProgress || !progressCard) return;
+        
+        const progressCardTop = progressCard.getBoundingClientRect().top;
+        
+        if (progressCardTop < 80) {
+            stickyProgress.classList.add('visible');
+        } else {
+            stickyProgress.classList.remove('visible');
+        }
+    }
+
+    // Debounced scroll handler
+    let scrollTimeout;
+    window.addEventListener('scroll', () => {
+        if (scrollTimeout) cancelAnimationFrame(scrollTimeout);
+        scrollTimeout = requestAnimationFrame(handleStickyProgress);
+    });
+
+    // Show toast notification
+    function showToast(message, type = 'success') {
+        const existing = document.querySelector('.toast-notification');
+        if (existing) existing.remove();
+
+        const toast = document.createElement('div');
+        toast.className = `toast-notification toast-${type}`;
+        toast.innerHTML = `
+            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+            <span>${message}</span>
+        `;
+        document.body.appendChild(toast);
+
+        setTimeout(() => toast.classList.add('visible'), 10);
+        setTimeout(() => {
+            toast.classList.remove('visible');
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+
+    const countryConfig = {
+        usa: { name: 'United States', flag: '<span class="fi fi-us fis"></span>', visa: 'F-1 Student Visa', specificDocs: ['I-20 Form', 'SEVIS Fee Receipt', 'DS-160 Confirmation'] },
+        uk: { name: 'United Kingdom', flag: '<span class="fi fi-gb fis"></span>', visa: 'Student Visa', specificDocs: ['CAS (Confirmation of Acceptance)', 'TB Test Certificate', 'ATAS Certificate (if required)'] },
+        canada: { name: 'Canada', flag: '<span class="fi fi-ca fis"></span>', visa: 'Study Permit', specificDocs: ['Letter of Acceptance', 'Custodian Declaration (if minor)', 'Provincial Attestation Letter'] },
+        australia: { name: 'Australia', flag: '<span class="fi fi-au fis"></span>', visa: 'Subclass 500', specificDocs: ['CoE (Confirmation of Enrolment)', 'OSHC (Health Insurance)', 'GTE Statement'] }
+    };
+
+    const programNames = {
+        bachelor: "Bachelor's Degree",
+        master: "Master's Degree",
+        phd: 'PhD / Doctoral',
+        mba: 'MBA Program'
+    };
+
+    const checklistData = {
+        academic: {
+            title: 'Academic Documents',
+            icon: '<i class="fas fa-book"></i>',
+            color: '#3b82f6',
+            items: [
+                { id: 'a1', text: 'Academic Transcripts (All Semesters)', desc: 'Certified copies with official English translation.', required: true },
+                { id: 'a2', text: 'Degree Certificate / Provisional Certificate', desc: 'Original degree or provisional certificate with attested copies', required: true },
+                { id: 'a3', text: 'IELTS / TOEFL / PTE Score Report', desc: 'Test taken within last 2 years. Most universities require IELTS 6.5+ or equivalent.', required: true },
+                { id: 'a4', text: 'GRE / GMAT Score Report', desc: 'Required for many graduate programs, especially in USA.', required: false, programs: ['master', 'mba', 'phd'] },
+                { id: 'a5', text: 'Statement of Purpose (SOP)', desc: '500-1000 words explaining your academic goals and career plans', required: true },
+                { id: 'a6', text: 'Letters of Recommendation (2-3)', desc: 'From professors or employers who can speak to your abilities', required: true },
+                { id: 'a7', text: 'Research Proposal', desc: 'Detailed research plan for doctoral studies (2000-3000 words)', required: false, programs: ['phd'] }
+            ]
+        },
+        identity: {
+            title: 'Identity Documents',
+            icon: '<i class="fas fa-id-card"></i>',
+            color: '#10b981',
+            items: [
+                { id: 'i1', text: 'Valid Passport', desc: 'Must be valid for at least 6 months beyond your intended stay.', required: true },
+                { id: 'i2', text: 'Passport-size Photographs (8 copies)', desc: 'White background, recent (within 6 months)', required: true },
+                { id: 'i3', text: 'National ID Card / NID', desc: 'Smart NID card or old NID with birth certificate copy', required: true },
+                { id: 'i4', text: 'Birth Certificate', desc: 'Official birth certificate with English translation', required: true }
+            ]
+        },
+        financial: {
+            title: 'Financial Documents',
+            icon: '<i class="fas fa-money-bill-wave"></i>',
+            color: '#f59e0b',
+            items: [
+                { id: 'f1', text: 'Bank Statement (Last 6-12 months)', desc: 'Showing sufficient funds for first year tuition + living expenses', required: true },
+                { id: 'f2', text: 'Bank Solvency Certificate', desc: 'Official letter confirming account balance and standing', required: true },
+                { id: 'f3', text: 'Sponsor\'s Affidavit of Support', desc: 'Notarized statement if financially supported by family', required: false },
+                { id: 'f4', text: 'Sponsor\'s Tax Returns (Last 2-3 years)', desc: 'Income tax returns and salary certificates of sponsor', required: true },
+                { id: 'f5', text: 'Scholarship Award Letter', desc: 'If you have received scholarship or financial aid', required: false },
+                { id: 'f6', text: 'Education Loan Sanction Letter', desc: 'If applying for education loan from bank', required: false }
+            ]
+        },
+        visa: {
+            title: 'Visa & Immigration Documents',
+            icon: '<i class="fas fa-passport"></i>',
+            color: '#8b5cf6',
+            items: [
+                { id: 'v1', text: 'Visa Application Form', desc: 'Completed online application form with payment receipt', required: true },
+                { id: 'v2', text: 'University Offer Letter', desc: 'Unconditional offer letter from the university', required: true },
+                { id: 'v3', text: 'Tuition Fee Payment Receipt', desc: 'First semester tuition payment or deposit confirmation', required: true },
+                { id: 'v4', text: 'Health Insurance Certificate', desc: 'Health coverage meeting country requirements', required: true },
+                { id: 'v5', text: 'Medical Examination Report', desc: 'From approved panel physician', required: true },
+                { id: 'v6', text: 'Police Clearance Certificate', desc: 'From local police station or online', required: true },
+                { id: 'v7', text: 'Accommodation Proof', desc: 'University housing or rental agreement', required: false }
+            ]
+        },
+        additional: {
+            title: 'Additional Documents',
+            icon: '<i class="fas fa-file-alt"></i>',
+            color: '#ec4899',
+            items: [
+                { id: 'x1', text: 'Updated CV / Resume', desc: 'Professional CV highlighting achievements and experience', required: true },
+                { id: 'x2', text: 'Work Experience Letters', desc: 'Reference letters from employers (if applicable)', required: false },
+                { id: 'x3', text: 'Portfolio', desc: 'For art, design, architecture programs', required: false, programs: ['bachelor', 'master'] },
+                { id: 'x4', text: 'Certificates & Awards', desc: 'Extracurricular achievements and certifications', required: false }
+            ]
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+        loadSavedProgress();
+        
+        // Add keyboard support for option cards
+        document.querySelectorAll('.option-card').forEach(card => {
+            card.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.click();
+                }
+            });
+        });
+    });
+
+    function selectCountry(country, el) {
+        selectedCountry = country;
+        document.querySelectorAll('#countryOptions .option-card').forEach(c => {
+            c.classList.remove('selected');
+            c.setAttribute('aria-checked', 'false');
+        });
+        el.classList.add('selected');
+        el.setAttribute('aria-checked', 'true');
+        document.getElementById('nextBtn1').disabled = false;
+        saveProgress();
+    }
+
+    function selectProgram(program, el) {
+        selectedProgram = program;
+        document.querySelectorAll('#programOptions .option-card').forEach(c => {
+            c.classList.remove('selected');
+            c.setAttribute('aria-checked', 'false');
+        });
+        el.classList.add('selected');
+        el.setAttribute('aria-checked', 'true');
+        document.getElementById('nextBtn2').disabled = false;
+        saveProgress();
+    }
+
+    function goToStep(step) {
+        document.querySelectorAll('.wizard-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(`step${step}`).classList.add('active');
+
+        document.querySelectorAll('.wizard-step').forEach((s, i) => {
+            s.classList.remove('active', 'completed');
+            const indicator = s.querySelector('.step-indicator');
+            if (i + 1 < step) {
+                s.classList.add('completed');
+                indicator.innerHTML = '<i class="fas fa-check"></i>';
+            } else if (i + 1 === step) {
+                s.classList.add('active');
+                indicator.textContent = i + 1;
+            } else {
+                indicator.textContent = i + 1;
+            }
+        });
+
+        document.querySelectorAll('.step-connector').forEach((c, i) => {
+            c.classList.remove('active', 'completed');
+            if (i + 1 < step) c.classList.add('completed');
+            if (i + 1 === step - 1) c.classList.add('active');
+        });
+
+        // Scroll to wizard container instead of top of page
+        const wizardContainer = document.querySelector('.wizard-container');
+        if (wizardContainer) {
+            wizardContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function generateChecklist() {
+        goToStep(3);
+        
+        const savedData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        const key = `${selectedCountry}_${selectedProgram}`;
+        checkedItems = new Set(savedData[key]?.checked || []);
+        
+        // Load collapsed sections state
+        const savedCollapsed = JSON.parse(localStorage.getItem('edubridge_collapsed_sections') || '[]');
+        collapsedSections = new Set(savedCollapsed);
+        
+        const container = document.getElementById('checklistContent');
+        const config = countryConfig[selectedCountry];
+        
+        document.getElementById('checklistMeta').innerHTML = `
+            <span class="meta-tag"><span>${config.flag}</span> ${config.name}</span>
+            <span class="meta-tag"><i class="fas fa-graduation-cap"></i> ${programNames[selectedProgram]}</span>
+            <span class="meta-tag"><i class="fas fa-passport"></i> ${config.visa}</span>
+        `;
+        
+        let html = '';
+        let isFirst = true;
+        
+        Object.keys(checklistData).forEach(sectionKey => {
+            const section = checklistData[sectionKey];
+            let items = [...section.items].filter(item => !item.programs || item.programs.includes(selectedProgram));
+            
+            if (items.length === 0) return;
+            
+            const sectionId = `section-${sectionKey}`;
+            const isCollapsed = collapsedSections.has(sectionId);
+            const isRecommended = isFirst;
+            isFirst = false;
+            
+            html += `
+                <div class="checklist-section ${isRecommended ? 'recommended' : ''} ${isCollapsed ? 'collapsed' : ''}" id="${sectionId}">
+                    <div class="section-header" onclick="toggleSection('${sectionId}')">
+                        <h3>
+                            <div class="section-icon" style="background: ${section.color}15; color: ${section.color};">${section.icon}</div>
+                            ${section.title}
+                        </h3>
+                        <div class="section-meta">
+                            ${isRecommended ? '<span class="section-badge recommended-badge"><i class="fas fa-star"></i> Start Here</span>' : ''}
+                            <span class="section-badge">${items.length} items</span>
+                            <div class="toggle-icon"><i class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+                    <div class="section-items">
+                        ${items.map(item => `
+                            <div class="checklist-item ${checkedItems.has(item.id) ? 'checked' : ''}" 
+                                 id="item-${item.id}" 
+                                 onclick="event.stopPropagation(); toggleCheck('${item.id}')"
+                                 role="checkbox"
+                                 aria-checked="${checkedItems.has(item.id)}"
+                                 tabindex="0">
+                                <div class="check-box"><i class="fas fa-check"></i></div>
+                                <div class="item-content">
+                                    <h4>
+                                        ${item.text} 
+                                        <span class="required-badge ${item.required ? 'required' : 'optional'}">${item.required ? 'Required' : 'Optional'}</span>
+                                    </h4>
+                                    <p>${item.desc}</p>
+                                </div>
+                                <button class="item-info-btn" onclick="event.stopPropagation();" title="Why is this required?">
+                                    <i class="fas fa-question"></i>
+                                </button>
+                                <div class="item-tooltip">${item.required ? 'This document is mandatory for your visa application. Missing it may result in delays or rejection.' : 'This document can strengthen your application but is not strictly required.'}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        });
+        
+        // Country-specific documents
+        if (config.specificDocs?.length) {
+            const sectionId = 'section-country-specific';
+            const isCollapsed = collapsedSections.has(sectionId);
+            
+            html += `
+                <div class="checklist-section ${isCollapsed ? 'collapsed' : ''}" id="${sectionId}">
+                    <div class="section-header" onclick="toggleSection('${sectionId}')">
+                        <h3>
+                            <div class="section-icon" style="background: #6366f115; color: #6366f1;">${config.flag}</div>
+                            ${config.name}-Specific Documents
+                        </h3>
+                        <div class="section-meta">
+                            <span class="section-badge">${config.specificDocs.length} items</span>
+                            <div class="toggle-icon"><i class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+                    <div class="section-items">
+                        ${config.specificDocs.map((doc, i) => {
+                            const id = `cs${i}`;
+                            return `
+                                <div class="checklist-item ${checkedItems.has(id) ? 'checked' : ''}" 
+                                     id="item-${id}" 
+                                     onclick="event.stopPropagation(); toggleCheck('${id}')"
+                                     role="checkbox"
+                                     aria-checked="${checkedItems.has(id)}"
+                                     tabindex="0">
+                                    <div class="check-box"><i class="fas fa-check"></i></div>
+                                    <div class="item-content">
+                                        <h4>${doc} <span class="required-badge required">Required</span></h4>
+                                        <p>Specific requirement for ${config.name} ${config.visa}</p>
+                                    </div>
+                                    <button class="item-info-btn" onclick="event.stopPropagation();" title="Why is this required?">
+                                        <i class="fas fa-question"></i>
+                                    </button>
+                                    <div class="item-tooltip">This is a country-specific document required by ${config.name} immigration authorities.</div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        
+        container.innerHTML = html;
+        
+        // Add keyboard support to checklist items
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            item.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.click();
+                }
+            });
+        });
+        
+        updateProgress();
+        showToast('Checklist generated! Start checking off your documents.', 'success');
+    }
+
+    function toggleCheck(id) {
+        if (checkedItems.has(id)) {
+            checkedItems.delete(id);
+        } else {
+            checkedItems.add(id);
+        }
+        
+        const el = document.getElementById(`item-${id}`);
+        const isChecked = checkedItems.has(id);
+        el.classList.toggle('checked', isChecked);
+        el.setAttribute('aria-checked', isChecked);
+        
+        updateProgress();
+        saveProgress();
+    }
+
+    function updateProgress() {
+        const total = document.querySelectorAll('.checklist-item').length;
+        const done = checkedItems.size;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const pending = total - done;
+
+        // Update main progress ring
+        document.getElementById('progressPct').textContent = pct + '%';
+        
+        const ring = document.getElementById('progressRing');
+        const circumference = 2 * Math.PI * 40;
+        ring.style.strokeDashoffset = circumference - (pct / 100 * circumference);
+        
+        document.getElementById('progressText').textContent = 
+            pct === 100 ? 'Congratulations! All documents ready!' : 
+            pct > 50 ? 'Great progress! Keep going!' : 
+            'Start checking off documents as you gather them';
+        
+        document.getElementById('completedCount').textContent = `${done} completed`;
+        document.getElementById('pendingCount').textContent = `${pending} remaining`;
+
+        // Update sticky progress bar
+        const stickyFill = document.getElementById('stickyProgressFill');
+        const stickyPercent = document.getElementById('stickyProgressPercent');
+        const stickyDone = document.getElementById('stickyDoneCount');
+        const stickyPending = document.getElementById('stickyPendingCount');
+        
+        if (stickyFill) stickyFill.style.width = pct + '%';
+        if (stickyPercent) stickyPercent.textContent = pct;
+        if (stickyDone) stickyDone.textContent = done;
+        if (stickyPending) stickyPending.textContent = pending;
+
+        // Enable/disable action buttons based on progress
+        const downloadBtn = document.getElementById('downloadBtn');
+        const printBtn = document.getElementById('printBtn');
+        
+        if (downloadBtn) downloadBtn.disabled = done === 0;
+        if (printBtn) printBtn.disabled = done === 0;
+
+        // Auto-save progress
+        saveProgress();
+    }
+
+    function resetChecklist() {
+        // Show modern modal instead of browser confirm
+        document.getElementById('confirmModal').classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('confirmModal').classList.remove('active');
+    }
+
+    function confirmReset() {
+        closeModal();
+        
+        selectedCountry = null;
+        selectedProgram = null;
+        checkedItems.clear();
+        
+        // Remove saved progress
+        const savedData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        delete savedData.lastCountry;
+        delete savedData.lastProgram;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedData));
+        
+        // Reset UI
+        document.querySelectorAll('.option-card').forEach(card => {
+            card.classList.remove('selected');
+            card.setAttribute('aria-checked', 'false');
+        });
+        
+        document.getElementById('nextBtn1').disabled = true;
+        document.getElementById('nextBtn2').disabled = true;
+        
+        goToStep(1);
+        showToast('Progress reset. Start fresh!', 'info');
+    }
+
+    function saveProgress() {
+        const key = `${selectedCountry}_${selectedProgram}`;
+        const savedData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        savedData.lastCountry = selectedCountry;
+        savedData.lastProgram = selectedProgram;
+        savedData[key] = { checked: Array.from(checkedItems), lastUpdated: new Date().toISOString() };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedData));
+    }
+
+    function loadSavedProgress() {
+        const savedData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        
+        if (savedData.lastCountry) {
+            selectedCountry = savedData.lastCountry;
+            const cards = document.querySelectorAll('#countryOptions .option-card');
+            const countries = ['usa', 'uk', 'canada', 'australia'];
+            const idx = countries.indexOf(selectedCountry);
+            if (idx >= 0 && cards[idx]) {
+                cards[idx].classList.add('selected');
+                cards[idx].setAttribute('aria-checked', 'true');
+                document.getElementById('nextBtn1').disabled = false;
+            }
+        }
+        
+        if (savedData.lastProgram) {
+            selectedProgram = savedData.lastProgram;
+            const cards = document.querySelectorAll('#programOptions .option-card');
+            const programs = ['bachelor', 'master', 'phd', 'mba'];
+            const idx = programs.indexOf(selectedProgram);
+            if (idx >= 0 && cards[idx]) {
+                cards[idx].classList.add('selected');
+                cards[idx].setAttribute('aria-checked', 'true');
+                document.getElementById('nextBtn2').disabled = false;
+            }
+        }
+    }
+
+    function printChecklist() { 
+        showToast('Preparing print view...', 'info');
+        setTimeout(() => window.print(), 300);
+    }
+
+    function downloadChecklist() {
+        const btn = document.getElementById('downloadBtn');
+        btn.classList.add('loading');
+        
+        setTimeout(() => {
+            btn.classList.remove('loading');
+            btn.classList.add('success');
+            
+            const config = countryConfig[selectedCountry];
+            showToast('Opening print dialog - select "Save as PDF"', 'success');
+            
+            setTimeout(() => {
+                window.print();
+                btn.classList.remove('success');
+            }, 500);
+        }, 800);
+    }
+
+    function emailChecklist() {
+        const config = countryConfig[selectedCountry];
+        const subject = encodeURIComponent(`My Document Checklist - ${config.name} ${programNames[selectedProgram]}`);
+        const body = encodeURIComponent(`Here's my document checklist for studying in ${config.name}.\n\nCompleted: ${checkedItems.size} items\nGenerated by EduBridge BD`);
+        window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    }
+
+    function toggleMobileMenu() {
+        document.querySelector('.nav-menu').classList.toggle('mobile-open');
+    }
+
+    // Globe Animation
+    function initGlobe() {
+        const container = document.getElementById('globeCanvas');
+        if (!container || typeof THREE === 'undefined') return;
+        
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+        
+        const geometry = new THREE.SphereGeometry(5, 64, 64);
+        const material = new THREE.MeshBasicMaterial({ 
+            color: 0x4ade80, 
+            wireframe: true, 
+            transparent: true, 
+            opacity: 0.12 
+        });
+        const globe = new THREE.Mesh(geometry, material);
+        scene.add(globe);
+        camera.position.z = 12;
+        
+        function animate() { 
+            requestAnimationFrame(animate); 
+            globe.rotation.y += 0.002; 
+            globe.rotation.x += 0.0005; 
+            renderer.render(scene, camera); 
+        }
+        animate();
+        
+        window.addEventListener('resize', () => { 
+            camera.aspect = window.innerWidth / window.innerHeight; 
+            camera.updateProjectionMatrix(); 
+            renderer.setSize(window.innerWidth, window.innerHeight); 
+        });
+    }
+
+    // Initialize globe on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        initGlobe();
+    });
+</script>
+
+</body>
+</html>
+
+
+

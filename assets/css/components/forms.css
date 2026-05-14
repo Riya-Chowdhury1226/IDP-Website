@@ -1,0 +1,457 @@
+/* =============================================================================
+   EDUBRIDGE BD - UNIFIED FORM COMPONENTS
+   Consistent form styles across the platform
+============================================================================= */
+
+/* =============================================================================
+   FORM LAYOUT
+============================================================================= */
+
+.form-group {
+    margin-bottom: var(--space-5);
+}
+
+.form-row {
+    display: grid;
+    gap: var(--space-5);
+}
+
+.form-row-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.form-row-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 768px) {
+    .form-row-2,
+    .form-row-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =============================================================================
+   LABELS
+============================================================================= */
+
+.form-label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+}
+
+.form-label-required::after {
+    content: ' *';
+    color: var(--color-error-500);
+}
+
+.form-hint {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+/* =============================================================================
+   BASE INPUT STYLES
+============================================================================= */
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+    color: var(--color-text-primary);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: var(--color-text-muted);
+}
+
+.form-input:hover,
+.form-select:hover,
+.form-textarea:hover {
+    border-color: var(--color-border-hover);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--color-primary-500);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Disabled State */
+.form-input:disabled,
+.form-select:disabled,
+.form-textarea:disabled {
+    background-color: var(--color-neutral-100);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+}
+
+/* =============================================================================
+   INPUT SIZES
+============================================================================= */
+
+.form-input-sm {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-sm);
+}
+
+.form-input-lg {
+    padding: var(--space-4) var(--space-5);
+    font-size: var(--font-size-lg);
+}
+
+/* =============================================================================
+   SELECT
+============================================================================= */
+
+.form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236B7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right var(--space-3) center;
+    background-repeat: no-repeat;
+    background-size: 20px;
+    padding-right: var(--space-10);
+    cursor: pointer;
+}
+
+/* =============================================================================
+   TEXTAREA
+============================================================================= */
+
+.form-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-textarea-sm {
+    min-height: 80px;
+}
+
+.form-textarea-lg {
+    min-height: 200px;
+}
+
+/* =============================================================================
+   VALIDATION STATES
+============================================================================= */
+
+/* Success */
+.form-input.is-valid,
+.form-select.is-valid,
+.form-textarea.is-valid {
+    border-color: var(--color-success-500);
+}
+
+.form-input.is-valid:focus,
+.form-select.is-valid:focus,
+.form-textarea.is-valid:focus {
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+/* Error */
+.form-input.is-invalid,
+.form-select.is-invalid,
+.form-textarea.is-invalid {
+    border-color: var(--color-error-500);
+    background-color: var(--color-error-50);
+}
+
+.form-input.is-invalid:focus,
+.form-select.is-invalid:focus,
+.form-textarea.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.form-error {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--color-error-600);
+}
+
+.form-error i {
+    font-size: var(--font-size-xs);
+}
+
+.form-success {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--color-success-600);
+}
+
+/* =============================================================================
+   INPUT WITH ICON
+============================================================================= */
+
+.input-group {
+    position: relative;
+}
+
+.input-group .form-input {
+    padding-left: var(--space-10);
+}
+
+.input-icon {
+    position: absolute;
+    left: var(--space-4);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    pointer-events: none;
+}
+
+.input-group .form-input:focus + .input-icon,
+.input-group .form-input:focus ~ .input-icon {
+    color: var(--color-primary-500);
+}
+
+/* Input with right icon/button */
+.input-group-right .form-input {
+    padding-right: var(--space-12);
+    padding-left: var(--space-4);
+}
+
+.input-action {
+    position: absolute;
+    right: var(--space-2);
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* =============================================================================
+   CHECKBOX & RADIO
+============================================================================= */
+
+.form-check {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+}
+
+.form-check-input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    appearance: none;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+.form-check-input[type="radio"] {
+    border-radius: var(--radius-full);
+}
+
+.form-check-input:hover {
+    border-color: var(--color-primary-400);
+}
+
+.form-check-input:checked {
+    background-color: var(--color-primary-600);
+    border-color: var(--color-primary-600);
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+    background-size: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.form-check-input[type="radio"]:checked {
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+}
+
+.form-check-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.form-check-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+}
+
+/* =============================================================================
+   TOGGLE SWITCH
+============================================================================= */
+
+.form-switch {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.switch-input {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    appearance: none;
+    background-color: var(--color-neutral-300);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: background-color var(--transition-fast) var(--ease-in-out);
+}
+
+.switch-input::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--color-neutral-0);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast) var(--ease-in-out);
+}
+
+.switch-input:checked {
+    background-color: var(--color-primary-600);
+}
+
+.switch-input:checked::before {
+    transform: translateX(20px);
+}
+
+.switch-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.switch-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+/* =============================================================================
+   SEARCH INPUT
+============================================================================= */
+
+.search-input-wrapper {
+    position: relative;
+}
+
+.search-input {
+    padding-left: var(--space-10);
+    padding-right: var(--space-4);
+    border-radius: var(--radius-full);
+}
+
+.search-input-wrapper .search-icon {
+    position: absolute;
+    left: var(--space-4);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+}
+
+.search-input:focus + .search-icon {
+    color: var(--color-primary-500);
+}
+
+/* =============================================================================
+   FILE INPUT
+============================================================================= */
+
+.file-input-wrapper {
+    position: relative;
+}
+
+.file-input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.file-input-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-neutral-50);
+    cursor: pointer;
+    transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+.file-input-label:hover {
+    border-color: var(--color-primary-400);
+    background-color: var(--color-primary-50);
+}
+
+.file-input-icon {
+    font-size: var(--font-size-3xl);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+}
+
+.file-input-text {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+
+.file-input-text strong {
+    color: var(--color-primary-600);
+}
+
+/* =============================================================================
+   FORM CONTAINER / CARD
+============================================================================= */
+
+.form-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8);
+}
+
+.form-card-header {
+    text-align: center;
+    margin-bottom: var(--space-6);
+}
+
+.form-card-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.form-card-subtitle {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+}
+
+@media (max-width: 768px) {
+    .form-card {
+        padding: var(--space-5);
+    }
+}
